@@ -1,20 +1,24 @@
 # Servos: the models on the arms and the replacements on hand
 
-**Version:** 1.0
+**Version:** 1.1
 **Status:** ACTIVE
 **Updated:** 2026-12-08
+**Changes in 1.1:** what the two 35 kg servos on hand have printed on them (photographed 2026-12-08): the blue one is labelled DS3235SG and has no voltage on it; the red one is labelled DS3235MG and has 4.8 to 6.8 V on it.
 **Applies to:** Sir Pinch-a-lot (ROT3U arm A, Rev B); any ROT3U-type arm built with standard-size servos (25-tooth spline)
 
 Figures for the servo models this project uses, so a joint's servo can be chosen and its numbers in
-`robot_config.h` set without going back to the sellers' pages. The two DS3235 columns are copied from the
-listings the servos were bought from (read 2026-12-08); they have not been measured here.
+`robot_config.h` set without going back to the sellers' pages. For the two 35 kg servos on hand, the first row is what
+is printed on the servos themselves (photographed 2026-12-08); the rest is copied from the listings they
+were bought from (read 2026-12-08). None of it has been measured here.
 
 ## 1. The three models
 
-| | MG996R | DS3235, blue label ("35KG Coreless Digital Servo") | DS3235SG, red label ("35Kg DC4.8~6.8V") |
+| | MG996R | Blue case, labelled DS3235SG | Red case, labelled DS3235MG |
 | --- | --- | --- | --- |
+| Printed on the servo | | top: "DS3235SG Coreless Digital Servo"; side: "35Kg WATERPROOF DSSERVO Coreless Digital Servo"; **no voltage** | top: "DS3235MG Digital Servo"; side: "35Kg Dc4.8~6.8v DSSERVO DIGITAL SERVO" |
+| Listing it was bought from | | "DS3235 - 35KG Coreless Digital Servo (180°)" | HiRCgo, "DSSERVO DS3235SG Servo DC4.8-6.8V" |
 | Where | all six joints of both arms as built | 2 on hand, not fitted | 2 on hand, not fitted |
-| Operating voltage | 4.8 to 7.2 V | **5 to 7.4 V** | **4.8 to 6.8 V** |
+| Operating voltage | 4.8 to 7.2 V | 5 to 7.4 V by its listing; not printed on the servo (see below) | **4.8 to 6.8 V**, printed on the case and in the listing |
 | Motor | brushed | coreless | brushed |
 | Stall torque | 9.4 kg·cm at 4.8 V, 11 at 6 V | 29 kg·cm at 5 V, 32 at 6 V, 35 at 7.4 V | 33 kg·cm at 5 V, 42 at 6.8 V |
 | Stall current | 2.5 A at 6 V | 1.9 A at 5 V, 2.1 at 6 V, 2.3 at 7.4 V | 3.1 A at 5 V, 3.9 at 6.8 V |
@@ -32,23 +36,25 @@ listings the servos were bought from (read 2026-12-08); they have not been measu
 | Weight | 55 g | 60 g | |
 | Lead | | 45 cm | brown −, red +, orange signal; JR 3-pin, 2.54 mm |
 
-The MG996R column is the commonly published datasheet. An empty cell means the listing does not say.
+The MG996R column is the commonly published datasheet. An empty cell means the listing does not say. Below the first two rows, the blue column is its listing's figures.
 
-**Telling the two DS3235 apart.** The blue-labelled one bought here is the coreless **DS3235** for
-**5 to 7.4 V**. DSSERVO also sells a blue-labelled DS3235SG for 5 to 8.4 V, which is weak at 5.6 V; that
-is a different part and is not what is on hand. Go by the voltage range printed on the label, not by the
-color. The drawing on the blue listing shows a label reading "DS3245sg" on the servo's top, which does
-not match the listing's title; read the label on the servo itself before fitting it.
+**The blue servo's rating is not certain.** Its listing says 5 to 7.4 V and 29 kg·cm at 5 V. Its label,
+"DS3235SG Coreless", is also the name DSSERVO uses for its blue coreless model rated 5 to 8.4 V (23 kg·cm
+at 5 V, 30 at 7.4 V, 35 at 8.4 V; stall current 2.2 A at 5 V), and nothing on the servo says which it is.
+Either rating takes this bench's 5.6 V, and either gives about three times the shoulder's need (section 2).
+
+**The red servo's name.** Its case says DS3235**MG**; its listing calls it DS3235SG. The voltage printed on
+the case (4.8 to 6.8 V) matches the listing, so the listing's figures are used for it.
 
 ## 2. At this bench's 5.6 V
 
 Interpolated in a straight line between the listed voltages; not measured.
 
-| | MG996R | DS3235 (blue, coreless) | DS3235SG (red) |
+| | MG996R | Blue, DS3235SG (by its listing / by the 5 to 8.4 V rating) | Red, DS3235MG |
 | --- | --- | --- | --- |
-| Stall torque | about 10.5 kg·cm | about 31 kg·cm | about 36 kg·cm |
-| Stall current | about 2.3 A | about 2.0 A | about 3.4 A |
-| Against the shoulder's 8.1 kg·cm with the arm level | 1.3 times | 3.8 times | 4.4 times |
+| Stall torque | about 10.5 kg·cm | about 31 / 25 kg·cm | about 36 kg·cm |
+| Stall current | about 2.3 A | about 2.0 A / over 2.2 A | about 3.4 A |
+| Against the shoulder's 8.1 kg·cm with the arm level | 1.3 times | 3.8 / 3.1 times | 4.4 times |
 
 The shoulder's 8.1 kg·cm (0.79 N·m) is the gravity torque with the arm stretched out level, from the
 arm's mass model. A servo held near its stall torque heats up and can let go: on 2026-12-08
@@ -67,13 +73,15 @@ The supply (5.6 V, 20 A) covers either replacement at stall on several joints at
 - **MIN and MAX:** found again by stepping out slowly (`docs/joint-mapping.md`).
 - **Direction:** check on the bench, before the horn goes on, that a rising pulse turns the new servo
   the same way as the old one.
-- **Height:** the DS3235 cases are 2.4 mm (red) and 4.4 mm (blue) shorter than the MG996R's. Compare
+- **Height:** by the listings the cases are 2.4 mm (red) and 4.4 mm (blue) shorter than the MG996R's. Compare
   the tab-to-spline height of the old servo with the new one and shim with M3 washers if the horn
   would sit lower in the bracket.
 
 ## 4. Sources
 
-- DS3235 (blue): the seller's listing, "DS3235 - 35KG Coreless Digital Servo (180°)", pack of 2 with
+- Labels on the two 35 kg servos: Tico's photographs, 2026-12-08.
+- Blue (DS3235SG on its label): the seller's listing, "DS3235 - 35KG Coreless Digital Servo (180°)", pack of 2 with
   25-tooth arms, read 2026-12-08.
-- DS3235SG (red): the HiRCgo listing, "DSSERVO DS3235SG Servo DC4.8-6.8V", read 2026-12-08.
+- Red (DS3235MG on its label): the HiRCgo listing, "DSSERVO DS3235SG Servo DC4.8-6.8V", read 2026-12-08.
+- Blue DS3235SG rated 5 to 8.4 V: DSSERVO's figures as given by aifitlab (DS3235SG product page).
 - MG996R: published datasheet values.
