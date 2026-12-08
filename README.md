@@ -22,7 +22,7 @@ versions with more tracking joints (`demo4-3servo`, `demo4-4servo`, `demo4-5serv
 | `firmware/servo_tester/` | Joint mapping: measure each joint's pulse-to-angle line and safe range, export a `robot_config.h` block | v3.0, from `ticohannan/rot3u-robots`; mapping commands not yet run on hardware |
 | `robots/` | One `robot_config.h` per arm: `sir_pinch_a_lot_revB/` (Tico's arm A), `template/` for a new arm | |
 | `tools/apriltag-checkerboard/` | Checkers play mat v2.0.0: 25 mm board placed for the arm's reach, storage slots for captured pieces, corner tags 0-3 and small tags 200-255 in every square a piece never uses, layout JSON with every tag corner, 3D preview page; v1.0.0 board kept. Letter or A4 pages, folded and taped; directions in its README | v2.0.0 tested on the PC; not yet printed or run on WinPython |
-| `docs/` | `GETTING-STARTED.md`, `joint-mapping.md` (full mapping reference), `rot3u-conventions.md` (DH model and angle conventions) | |
+| `docs/` | `GETTING-STARTED.md`, `joint-mapping.md` (full mapping reference), `rot3u-conventions.md` (DH model and angle conventions), `servos.md` (MG996R and the DS3235 replacements: voltage, torque, size, what a swap changes) | |
 
 Related repositories: [`ticohannan/rot3u-robots`](https://github.com/ticohannan/rot3u-robots) (firmware,
 `ik_demo`, the host link and the design documents these tools come from) and
