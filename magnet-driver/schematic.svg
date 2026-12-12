@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="390" viewBox="0 0 640 390">
+<rect width="640" height="390" fill="#ffffff"/>
+<rect x="26" y="200" width="60" height="110" rx="3" fill="none" stroke="#333333" stroke-width="1.6"/>
+<text x="56" y="188" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333333" text-anchor="middle" dominant-baseline="central">J1</text>
+<text x="34" y="230" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">1</text>
+<text x="80" y="230" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">PWM</text>
+<text x="34" y="255" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">2</text>
+<text x="80" y="255" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">V+</text>
+<text x="34" y="280" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">3</text>
+<text x="80" y="280" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">GND</text>
+<text x="56" y="345" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">from PCA9685</text>
+<text x="56" y="359" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">channel 6</text>
+<polyline points="86,230 140,230" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="140,230 145.83333333333334,224 157.5,236 169.16666666666666,224 180.83333333333331,236 192.5,224 204.16666666666666,236 210,230" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="210,230 330,230" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="175" y="210" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">R1 220</text>
+<circle cx="260" cy="230" r="3.5" fill="#333333"/>
+<polyline points="260,250 254,254.16666666666666 266,262.5 254,270.8333333333333 266,279.1666666666667 254,287.5 266,295.8333333333333 260,300" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="260,230 260,250" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="260,300 260,315" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="250" y1="315" x2="270" y2="315" stroke="#333333" stroke-width="1.6"/><line x1="254" y1="320" x2="266" y2="320" stroke="#333333" stroke-width="1.6"/><line x1="258" y1="325" x2="262" y2="325" stroke="#333333" stroke-width="1.6"/>
+<text x="272" y="275" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">R2 100k</text>
+<polyline points="86,255 110,255" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="114" y="255" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">V+</text>
+<polyline points="86,280 110,280 110,315" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="100" y1="315" x2="120" y2="315" stroke="#333333" stroke-width="1.6"/><line x1="104" y1="320" x2="116" y2="320" stroke="#333333" stroke-width="1.6"/><line x1="108" y1="325" x2="112" y2="325" stroke="#333333" stroke-width="1.6"/>
+<line x1="330" y1="208" x2="330" y2="252" stroke="#333333" stroke-width="2"/>
+<line x1="340" y1="205" x2="340" y2="255" stroke="#333333" stroke-width="2.5"/>
+<polyline points="340,212 400,212 400,170" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="340,248 400,248 400,315" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="390" y1="315" x2="410" y2="315" stroke="#333333" stroke-width="1.6"/><line x1="394" y1="320" x2="406" y2="320" stroke="#333333" stroke-width="1.6"/><line x1="398" y1="325" x2="402" y2="325" stroke="#333333" stroke-width="1.6"/>
+<polygon points="342,248 352,243 352,253" fill="#333333"/>
+<text x="316" y="222" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">G</text>
+<text x="412" y="200" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">D</text>
+<text x="412" y="262" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">S</text>
+<text x="430" y="222" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333333" text-anchor="start" dominant-baseline="central">Q1</text>
+<text x="430" y="238" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">IRLB3813PBF</text>
+<polyline points="360,40 520,40" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="356" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">V+ (5.6 V)</text>
+<circle cx="400" cy="40" r="3.5" fill="#333333"/>
+<polyline points="400,40 400,70" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="400" cy="170" r="3.5" fill="#333333"/>
+<polyline points="400,150 400,170" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="400,170 520,170 520,125" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="520,40 520,85" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M400 76 a 8 8 0 0 1 0 16 a 8 8 0 0 1 0 16 a 8 8 0 0 1 0 16 a 8 8 0 0 1 0 16" fill="none" stroke="#333333" stroke-width="1.6"/>
+<polyline points="400,140 400,150" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="400" cy="72" r="3" fill="#ffffff" stroke="#333333"/>
+<circle cx="400" cy="144" r="3" fill="#ffffff" stroke="#333333"/>
+<text x="392" y="72" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">J2-1 M+</text>
+<text x="392" y="144" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">J2-2 M-</text>
+<text x="392" y="100" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">magnet</text>
+<text x="392" y="114" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">(off board)</text>
+<polygon points="508,121 532,121 520,97" fill="none" stroke="#333333" stroke-width="1.6"/>
+<line x1="508" y1="95" x2="532" y2="95" stroke="#333333" stroke-width="2"/>
+<polyline points="520,85 520,95" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="520,121 520,125" fill="none" stroke="#333333" stroke-width="1.6" stroke-linejoin="round"/>
+<text x="540" y="102" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" fill="#333333" text-anchor="start" dominant-baseline="central">D1</text>
+<text x="540" y="118" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">1N4007</text>
+<text x="330" y="378" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">All parts on the board except the magnet. Pin order of J1 matches the PCA9685 header.</text>
+</svg>

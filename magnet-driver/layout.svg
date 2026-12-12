@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="430" viewBox="0 0 680 430">
+<rect width="680" height="430" fill="#ffffff"/>
+<text x="174" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#333333" text-anchor="middle" dominant-baseline="central">Component side</text>
+<text x="504" y="22" font-family="Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" fill="#333333" text-anchor="middle" dominant-baseline="central">Solder side (board flipped left to right)</text>
+<circle cx="90" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="74" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">A</text>
+<circle cx="90" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="102" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">B</text>
+<circle cx="90" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="130" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">C</text>
+<circle cx="90" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="158" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">D</text>
+<circle cx="90" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="186" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">E</text>
+<circle cx="90" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">F</text>
+<circle cx="90" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">G</text>
+<circle cx="90" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="270" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">H</text>
+<circle cx="90" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">I</text>
+<circle cx="90" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="118" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="146" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="174" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="202" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="230" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="258" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="64" y="326" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">J</text>
+<text x="90" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="118" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="146" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="174" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="202" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="230" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="258" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="90" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">PWM</text>
+<text x="118" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">V+</text>
+<text x="146" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">GND</text>
+<text x="90" y="346" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">G</text>
+<text x="118" y="346" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="146" y="346" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">S</text>
+<circle cx="588" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="74" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="74" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">A</text>
+<circle cx="588" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="102" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="102" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">B</text>
+<circle cx="588" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="130" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="130" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">C</text>
+<circle cx="588" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="158" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="158" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">D</text>
+<circle cx="588" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="186" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="186" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">E</text>
+<circle cx="588" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="214" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">F</text>
+<circle cx="588" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="242" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="242" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">G</text>
+<circle cx="588" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="270" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="270" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">H</text>
+<circle cx="588" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="298" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="298" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">I</text>
+<circle cx="588" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="560" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="532" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="504" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="476" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="448" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<circle cx="420" cy="326" r="2.5" fill="none" stroke="#9a9a9a" stroke-width="0.8"/>
+<text x="396" y="326" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">J</text>
+<text x="588" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="560" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="532" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="504" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="476" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="448" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="420" y="58" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="588" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">PWM</text>
+<text x="560" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">V+</text>
+<text x="532" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">GND</text>
+<text x="588" y="346" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">G</text>
+<text x="560" y="346" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">D</text>
+<text x="532" y="346" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">S</text>
+<rect x="78" y="91" width="80" height="22" rx="3" fill="none" stroke="#333333"/>
+<text x="44" y="102" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">J1</text>
+<line x1="90" y1="130" x2="90" y2="242" stroke="#333333" stroke-width="1"/>
+<rect x="84" y="164" width="12" height="44" rx="3" fill="#e4e4e4" stroke="#333333" stroke-width="0.6"/>
+<text x="102" y="200" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">R1 220</text>
+<line x1="90" y1="270" x2="202" y2="270" stroke="#333333" stroke-width="1"/>
+<rect x="124" y="264" width="44" height="12" rx="3" fill="#e4e4e4" stroke="#333333" stroke-width="0.6"/>
+<text x="178" y="284" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">R2 100k</text>
+<rect x="80" y="282" width="76" height="24" rx="2" fill="#e4e4e4" stroke="#333333" stroke-width="0.6"/>
+<line x1="80" y1="282" x2="156" y2="282" stroke="#333333" stroke-width="3"/>
+<text x="162" y="314" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">Q1, tab toward J1</text>
+<line x1="230" y1="158" x2="230" y2="270" stroke="#333333" stroke-width="1"/>
+<rect x="224" y="186" width="12" height="56" rx="3" fill="#e4e4e4" stroke="#333333" stroke-width="0.6"/>
+<rect x="224" y="186" width="12" height="7" fill="#333333"/>
+<text x="220" y="228" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="end" dominant-baseline="central">D1</text>
+<rect x="250" y="176" width="16" height="48" rx="3" fill="none" stroke="#333333"/>
+<text x="272" y="186" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">M+</text>
+<text x="272" y="214" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">M-</text>
+<text x="272" y="240" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">J2</text>
+<circle cx="90" cy="102" r="4" fill="#333333"/>
+<circle cx="118" cy="102" r="4" fill="#333333"/>
+<circle cx="146" cy="102" r="4" fill="#333333"/>
+<circle cx="90" cy="130" r="4" fill="#333333"/>
+<circle cx="90" cy="242" r="4" fill="#333333"/>
+<circle cx="90" cy="270" r="4" fill="#333333"/>
+<circle cx="202" cy="270" r="4" fill="#333333"/>
+<circle cx="90" cy="298" r="4" fill="#333333"/>
+<circle cx="118" cy="298" r="4" fill="#333333"/>
+<circle cx="146" cy="298" r="4" fill="#333333"/>
+<circle cx="230" cy="158" r="4" fill="#333333"/>
+<circle cx="230" cy="270" r="4" fill="#333333"/>
+<circle cx="258" cy="186" r="4" fill="#333333"/>
+<circle cx="258" cy="214" r="4" fill="#333333"/>
+<circle cx="588" cy="102" r="4" fill="#333333"/>
+<circle cx="560" cy="102" r="4" fill="#333333"/>
+<circle cx="532" cy="102" r="4" fill="#333333"/>
+<circle cx="588" cy="130" r="4" fill="#333333"/>
+<circle cx="588" cy="242" r="4" fill="#333333"/>
+<circle cx="588" cy="270" r="4" fill="#333333"/>
+<circle cx="476" cy="270" r="4" fill="#333333"/>
+<circle cx="588" cy="298" r="4" fill="#333333"/>
+<circle cx="560" cy="298" r="4" fill="#333333"/>
+<circle cx="532" cy="298" r="4" fill="#333333"/>
+<circle cx="448" cy="158" r="4" fill="#333333"/>
+<circle cx="448" cy="270" r="4" fill="#333333"/>
+<circle cx="420" cy="186" r="4" fill="#333333"/>
+<circle cx="420" cy="214" r="4" fill="#333333"/>
+<polyline points="588,102 588,130" fill="none" stroke="#BA7517" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<polyline points="588,242 588,270 588,298" fill="none" stroke="#BA7517" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<polyline points="532,102 532,130 476,130 476,298 532,298" fill="none" stroke="#6f6f6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<polyline points="560,102 560,74 448,74 448,158 420,158 420,186" fill="none" stroke="#E24B4A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<polyline points="560,298 560,326 448,326 448,270 420,270 420,214" fill="none" stroke="#378ADD" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+<line x1="60" y1="384" x2="84" y2="384" stroke="#BA7517" stroke-width="4" stroke-linecap="round"/>
+<text x="92" y="384" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">PWM, gate</text>
+<line x1="200" y1="384" x2="224" y2="384" stroke="#E24B4A" stroke-width="4" stroke-linecap="round"/>
+<text x="232" y="384" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">V+ to magnet +</text>
+<line x1="360" y1="384" x2="384" y2="384" stroke="#6f6f6f" stroke-width="4" stroke-linecap="round"/>
+<text x="392" y="384" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">GND</text>
+<line x1="450" y1="384" x2="474" y2="384" stroke="#378ADD" stroke-width="4" stroke-linecap="round"/>
+<text x="482" y="384" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="start" dominant-baseline="central">Drain to magnet -</text>
+<text x="340" y="412" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" fill="#333333" text-anchor="middle" dominant-baseline="central">0.1 in grid. Filled holes: part leads. Colored paths: solder bridges or bare wire on the back.</text>
+</svg>
