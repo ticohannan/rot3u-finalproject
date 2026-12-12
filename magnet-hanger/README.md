@@ -45,6 +45,12 @@ magnet on the piece or 30 mm above it, and the gripper camera's picture there (o
 4. Put the rubber band round both fingers and set the jaw pulse that leaves the pads 25 mm apart.
 5. Check by hand that the hanger swings freely and slides up its slot.
 
+## First print
+
+`plates/first_print.3mf`: tip bracket, hanger, cup and two T40 pieces on one plate in print orientation (PLA, one
+filament, 0.2 mm layers, 3 walls, no supports). Afterwards drill the bracket's tip-screw hole 3.4 mm and the hanger's
+magnet hole 4.4 mm (both print sideways); the T40 hole is a pilot for the #8 screw.
+
 ## Pieces: T40
 
 \#8-32 x 1/2 in zinc-plated truss-head screws (head 9.66 mm across, 2.60 mm tall, 13.65 mm overall; stainless and
