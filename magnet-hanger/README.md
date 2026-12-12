@@ -4,6 +4,8 @@
 **Updated:** 2026-12-12
 **Status:** checked on Sir Pinch-a-lot's arm model on the PC. Parts not yet printed; nothing run on the arm yet.
 
+Design description, measured parts and versions: [DESIGN.md](DESIGN.md). 3D files of each version: `releases/`.
+
 Printed parts that hang the P20/15 electromagnet (Adafruit 3872) from the left jaw tip of Sir Pinch-a-lot's
 gripper (left as the gripper camera sees it), so the arm picks up checkers by a steel screw in their tip instead of
 gripping them. The gripper, camera and camera bracket stay as they are. The magnet is switched by the
@@ -53,7 +55,7 @@ magnet hole 4.4 mm (both print sideways); the T40 hole is a pilot for the #8 scr
 
 ## Pieces: T40
 
-\#8-32 x 1/2 in zinc-plated truss-head screws (head 9.66 mm across, 2.60 mm tall, 13.65 mm overall; stainless and
+\#8-32 x 1/2 in zinc-plated truss-head screws, Everbilt 1006 548 011 (head 9.66 mm across, 2.60 mm tall, 13.65 mm overall; stainless and
 brass do not work), **head up**, so the head sits over the magnet's center pole.
 
 [T40](t40_view/index.html) (T for the truss head, 40 for the cone) is the S40 from `stackable-checkers/` reshaped for
