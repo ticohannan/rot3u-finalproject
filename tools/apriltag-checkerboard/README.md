@@ -1,9 +1,10 @@
 # AprilTag checkerboard (printable)
 
-**Version:** 2.0.0
-**Updated:** 2026-11-30
+**Version:** 2.1.0
+**Updated:** 2026-12-11
 
-**Use [v2.0.0](v2.0.0/README.md)** for the checkers final project: a play mat sized to Sir Pinch-a-lot's reach,
+**Use [v2.1.0](v2.1.0/README.md)** for the checkers final project with the magnet pick-up: v2.0.0 plus 12 tags in
+the far margin. [v2.0.0](v2.0.0/README.md) is the full description: a play mat sized to Sir Pinch-a-lot's reach,
 with storage slots for captured pieces, corner tags 0–3 and small tags in every square a piece never uses, a
 layout JSON, a reach and camera check, and a [preview page](v2.0.0/preview/index.html) with 3D views of the arm.
 The rest of this page describes v1.0.0.
@@ -17,6 +18,7 @@ The same copy of this tool is kept in `ticohannan/rot3u-robots` (`tools/apriltag
 
 | Version | Date | File | Change |
 | --- | --- | --- | --- |
+| 2.1.0 | 2026-12-11 | [`v2.1.0/checkers_board.py`](v2.1.0/checkers_board.py) | Square numbers in the dark squares, row numbers beside the left storage column, two rows of six 20 mm tags (IDs 256–267) in the far margin, for the magnet hanger's far-row picks ([`magnet-hanger/`](../../magnet-hanger/README.md)). Everything of v2.0.0 unchanged |
 | 2.0.0 | 2026-11-30 | [`v2.0.0/checkers_board.py`](v2.0.0/checkers_board.py) | Play mat: 25 mm board placed for the arm's reach, 3 storage columns a side, corner tags 40 mm with 10 mm white borders, 14 mm tags (IDs 200–255) in light squares and storage cells, layout JSON, `reach_check.py`, preview page |
 | 1.0.0 | 2026-11-16 | [`v1.0.0/checkers_board.py`](v1.0.0/checkers_board.py) | First version: US Letter or A4, selectable tag size (2.0 to 2.4 cm), optional tag border, orientation arrows, one `SETTINGS` block |
 
