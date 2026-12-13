@@ -1,0 +1,16 @@
+{
+ "inside_bed": true,
+ "size_mm": [
+  94.1,
+  25.0,
+  20.3
+ ],
+ "closest_gap_mm": 10.0,
+ "all_watertight": true,
+ "volumes_mm3": {
+  "magnet_cup": 3020.2,
+  "t40b_1": 6350.3,
+  "t40b_2": 6350.3
+ },
+ "objects_read_back": 3
+}

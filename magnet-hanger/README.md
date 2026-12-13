@@ -1,77 +1,168 @@
-# Magnet hanger
+# Magnet hanger for Sir Pinch-a-lot
 
-**Version:** 0.3.0
+**Version:** 0.4.0
 **Updated:** 2026-12-12
-**Status:** checked on Sir Pinch-a-lot's arm model on the PC. Parts not yet printed; nothing run on the arm yet.
+**Status:** 0.3.0 printed and bench-tested by Tico. 0.4.0 (cone cup, T40 rev B; [DESIGN.md](DESIGN.md) section 0) is
+designed and checked in the solids, not yet printed: `plates/second_print.3mf`. Nothing run on the arm yet.
 
 Design description, measured parts and versions: [DESIGN.md](DESIGN.md). 3D files of each version: `releases/`.
 
-Printed parts that hang the P20/15 electromagnet (Adafruit 3872) from the left jaw tip of Sir Pinch-a-lot's
-gripper (left as the gripper camera sees it), so the arm picks up checkers by a steel screw in their tip instead of
-gripping them. The gripper, camera and camera bracket stay as they are. The magnet is switched by the
-[driver board](../magnet-driver/README.md) on PCA9685 channel 6, switched by `MAG 1` / `MAG 0` in `servo_bridge` 0.5 (kept in `ticohannan/rot3u-robots` under
-`studies/arm-precision/firmware/servo_bridge`; the copy in `firmware/` here is older and has no `MAG`).
+The P20/15 electromagnet (Adafruit 3872) hangs from the left jaw tip (left as the gripper camera sees it) of
+Sir Pinch-a-lot's gripper, so the arm can pick up checkers with a steel screw in their tip. The gripper,
+camera, camera bracket, joint zeros and roll trim all stay as they are.
 
-The parts fit Sir Pinch-a-lot's gripper. On another ROT3U arm, check the jaw tip's screw, the tip's width and the
-jaws' opening first. The design code, which works the parts out from the arm model, is in
-[`ticohannan/rot3u-robots`](https://github.com/ticohannan/rot3u-robots) under `studies/magnet-pickup/hanger`.
+3D view of the arm with the hanger at any square, and the camera's picture there (in the 30 mm above view the piece hangs under the magnet, as just after a pick): `view/index.html`.
 
-[3D view](view/index.html): the arm with the hanger over the play mat at any square or storage slot, with the
-magnet on the piece or 30 mm above it, and the gripper camera's picture there (open the file in a browser).
+## The parts
 
-## Parts (`stl/`)
-
-| Part | File | Print (PLA, as saved) | What it does |
+| Part | File | Print | Holds |
 | --- | --- | --- | --- |
-| Tip bracket | `magnet_tip_bracket.stl` | tab flat on the bed, 3 walls or solid; about 2.7 g | a plate under the head of the left jaw tip's screw and a tab along the jaw's outer face that reaches 30 mm ahead of the tip to an axle across the jaws, so the magnet hangs straight down at any gripper pitch |
-| Magnet hanger | `magnet_hanger.stl` | strip flat on the bed; about 1.1 g | a strip with a 14 mm slot on the axle and a foot the magnet screws to. The slot lets the magnet ride up when it lands, so the arm can be sent a little low without pushing the piece |
-| Magnet cup | `magnet_cup.stl` | funnel mouth on the bed, no support; about 1.6 g | a short sleeve over the magnet (5 mm up its side, below the leads; 0.6 mm loose, held with tape or a drop of glue) with a 3 mm funnel under its face. Only the screw head passes the throat (head + 1.6 mm, loose for a rough print) to the magnet's 8 mm center pole, and a head up to about 3.5 mm off center is led onto it, so a piece is lifted straight. Sized for the 9.66 mm truss head |
-| T40 piece | `t40.stl` | base on the bed | the checker for the magnet, below |
+| Tip bracket | `stl/magnet_tip_bracket.stl` | PLA, as saved (tab flat on the bed), 3 walls or solid; about 2.7 g | a plate under the head of the left jaw tip's screw and a tab along the jaw's outer face that reaches 30 mm ahead of the tip to the axle. The tab bears on the jaw's side behind and ahead of the screw, so the bracket cannot turn about the screw |
+| Magnet hanger | `stl/magnet_hanger.stl` | PLA, as saved (strip flat on the bed); about 1.1 g | a strip with a 14 mm slot for the axle, and a foot the magnet screws to. The magnet's axis is 11 mm from the strip, toward the gripper's axis |
+| Magnet cup | `stl/magnet_cup.stl` (0.4.0) | PLA, as saved (the cone's mouth on the bed, no support); about 3.8 g | a snug sleeve over the magnet (5 mm up its side, below the leads; drawn 20.34 mm for the measured 19.94 mm magnet, so about 0.2 mm loose as printed: no shims) and, under its face, a pocket for the screw head and an inner 40 deg cone, 8.4 mm deep, that fits the T40's cone with 0.35 mm of play. The magnet pulls the head onto its center pole and the piece's own cone holds it square and centered; a piece up to about 5 mm off center is led in. Fits T40 rev A and rev B |
+| T40 piece | `stl/t40.stl` | PLA, base on the bed | the checker for the magnet: see below and `t40_view/index.html` |
 
-## Hardware
+Hardware:
 
-- the left jaw tip's screw, replaced by one of the same size 3 mm longer (M3: the plate's hole is 3.4 mm);
-- axle: M3 x 12, a nylon-insert nut and one washer between the bracket and the hanger;
-- magnet: M4 x 6 through the foot (an M3 x 6 with a washer also fits);
-- a rubber band around both fingers, back from the tips: it pulls the jaws closed against the servo and takes out
-  their play, with nothing between the jaws to hide a lifted piece from the camera;
-- an extension for the magnet's 270 mm leads, with a loose loop at the axle.
+- the left jaw tip's screw, replaced by one of the same size **3 mm longer** (the plate goes between its head and
+  the finger). The plate's hole is 3.4 mm, for M3: **check that the tip screw is M3**;
+- the axle: M3 x 12 with a nylon-insert nut and one washer between the bracket's tab and the hanger. Tighten only
+  until the hanger still swings and slides in its slot without play;
+- the magnet: M4 x 6 through the foot (4.4 mm hole). **Check the thread in the magnet's back**; an M3 x 6 with a
+  washer also fits the hole;
+- a rubber band around both fingers, back from the tips: it pulls the jaws closed against the servo and so takes out
+  their play (about 7 mm). Nothing sits between the jaws, so the camera sees a lifted piece. With the band on, find the
+  pulse at which the pads stand 25 mm apart (the geometry assumes 25 mm);
+- the magnet's leads are 270 mm: extend them to the driver (a servo extension cable works) and leave a loose loop
+  at the axle, so the leads do not pull the magnet off plumb.
 
 ## Assembly
 
-1. Take the screw out of the left jaw tip. Put the bracket's plate under the tip with the tab against the jaw's
-   outer face, and fit the longer screw.
-2. Axle through the tab, a washer, the hanger's slot, then the nut: tight enough that the hanger swings and slides
-   without play.
-3. Screw the magnet to the foot, leads up; slide the cup over it, funnel down (a drop of glue or a wrap of tape).
-4. Put the rubber band round both fingers and set the jaw pulse that leaves the pads 25 mm apart.
-5. Check by hand that the hanger swings freely and slides up its slot.
+1. Print the three parts.
+2. Take the screw out of the left jaw tip. Put the bracket's plate under the tip, the tab against the jaw's outer
+   face, and fit the longer screw through the plate and the finger.
+3. Put the M3 x 12 through the tab's axle hole from the jaw's side, a washer on it, then the hanger's slot, then the
+   nylon-insert nut.
+4. Screw the magnet to the foot, leads up, and slide the cup over the magnet, funnel down.
+5. Put the rubber band round both fingers and set the jaw pulse that leaves the pads 25 mm apart.
+6. Check that the hanger swings freely when the gripper pitch changes and slides up the slot when the magnet is
+   pushed up.
 
-## First print
+## Printing (Bambu Lab X2D)
 
-`plates/first_print.3mf`: tip bracket, hanger, cup and two T40 pieces on one plate in print orientation (PLA, one
-filament, 0.2 mm layers, 3 walls, no supports). Afterwards drill the bracket's tip-screw hole 3.4 mm and the hanger's
-magnet hole 4.4 mm (both print sideways); the T40 hole is a pilot for the #8 screw.
+`plates/second_print.3mf` (`python plate.py second`): the 0.4.0 cup and two T40 rev B, to print next; the bracket and hanger from the first print stay. `plates/first_print.3mf` (made by `python plate.py`): tip bracket, hanger, cup and two T40 pieces on one plate, already
+in print orientation, 10 mm apart, centered on the bed (170 x 28 x 20 mm). One filament, PLA, left head.
 
-## Pieces: T40
+1. Bambu Studio: File > Import > Import 3MF/STL, `first_print.3mf` (geometry only if asked). Five objects.
+2. Printer X2D, process preset `kit 0.20 functional` (in `sw-parts` `fab/bambu/presets/`: 0.2 mm layers, 3 walls, no
+   hole compensation), supports off, PLA.
+3. Slice and look at layer 47 (z 9.4) of the T40 pieces: the socket's roof is a 10.66 mm bridge around the screw hole.
+   If it sags badly, print the T40 pair again with "Thick bridges" on.
+4. After printing:
+   - the bracket's tip-screw hole prints sideways: run a 3.4 mm drill through it;
+   - the axle hole (3.3 mm, printed upright) should take the M3 snugly; drill 3.3 if it does not;
+   - the hanger's magnet hole prints sideways: drill 4.4 mm for M4 (or use M3 with a washer);
+   - the T40 hole (3.5 mm, printed upright) is a pilot: drive the #8 screw in so it cuts its thread.
 
-\#8-32 x 1/2 in zinc-plated truss-head screws, Everbilt 1006 548 011 (head 9.66 mm across, 2.60 mm tall, 13.65 mm overall; stainless and
-brass do not work), **head up**, so the head sits over the magnet's center pole.
+The full set, if the two T40 pieces work: 12 white with a red ring and 12 red with a white ring, the ring the 2 mm
+under the shoulder (z 11.40 to 13.40, layers 58 to 67), set in Bambu Studio with a Height range Modifier on each
+piece, as for `checker_s40_band` in `sw-parts`.
 
-[T40](t40_view/index.html) (T for the truss head, 40 for the cone) is the S40 from `stackable-checkers/` reshaped for
-the screw: same 25 mm diameter, 40 deg cone and 2 mm shoulder; tip flat 10.26 mm for the head; band 13.35 mm (the
-screw's length less 0.3); cone 6.40 mm tall (S40: 10.13); a 3.5 mm hole down the axis, in which the screw cuts 10.35 mm
-of thread; a recess at the top of the socket for the head of the piece below. In a king the upper shank end lands on
-the lower head, steel to steel, and the upper piece rests on the screws 0.3 mm above its shoulder. A stack catches a
-piece set up to about 5.9 mm off center (S40: about 9). Head top 22.35 mm, king 36.0 mm.
+## The pieces: T40
 
-For a quick test, an S40 takes the screw too: drill 3.4 mm (or #29) down the axis from the tip.
+\#8-32 x 1/2 in zinc-plated truss-head screws (Everbilt 1006 548 011), measured: head 9.66 mm across and 2.60 mm tall, 13.65 mm overall,
+thread 4.08 mm. **Head up**: the head sits over the magnet's 8 mm center pole. Head down does not fit the S40: its
+socket narrows to a 4 mm roof, where the piece below's cone goes.
 
-## What the model says
+Today's S40 takes the screw for a bench test: drill 3.4 mm (or #29) down the axis from the tip and let the screw cut
+its thread. The head overhangs the 4 mm tip flat, and the shank stops 0.45 mm short of the socket roof, so a stack
+rests on the head with no steel contact.
 
-Mat v2.1.0 (`tools/apriltag-checkerboard/v2.1.0`), its near edge 124 mm from the arm's base axis:
+T40 (`t40.py`; T for the truss head, 40 for the cone) is the S40 reshaped for the screw, for the full set:
 
-- every square and every usable storage slot can be reached with the magnet on a piece, also on a king;
-- the gripper stays about 30 mm above a king on any neighbouring square;
-- the gripper camera reads 3 or more tags at every square (8 or more except square 4); storage slots R3, R6 and R12
-  are weak, so fill them last.
+| | S40 | T40 |
+| --- | --- | --- |
+| Diameter, cone angle, shoulder | 25, 40 deg, 2 | same |
+| Band = stack pitch | 12.00 | 13.90 (rev B: the screw's 13.65 plus 0.25, a king stands on its shoulders; rev A 13.35) |
+| Tip flat | 4.00 | 10.26 (head + 0.6) |
+| Cone height | 10.13 | 6.40 |
+| Top (T40: head top) | 22.13 | 22.90 (rev A 22.35) |
+| Socket | cone to a 4 mm roof at 10.63 | cone, then a 10.66 mm recess for the head below, roof at 9.40 |
+| Stack catch (socket mouth less tip flat, radius) | 9.0 | 5.9 |
+| King height | 34.1 | 36.0 |
+
+A 3.5 mm hole runs down the axis into the socket; the screw cuts 10.35 mm of thread and its end stands 0.70 mm out of
+the roof. In a king that end lands on the lower head, so the upper piece rests on the screws 0.3 mm above its
+shoulder: steel to steel, with 0.50 mm all round the lower cone and head and 0.70 mm over the head. The cost is the
+shorter cone: a stack catches a piece set up to about 5.9 mm off center, where the S40 caught about 9; the magnet
+cup centers the piece on the magnet to about 0.8 mm.
+
+## The geometry and why
+
+All in DH frame 5 of the arm model (x5 toward the camera, y5 across the jaws, picture right; z5 toward the tips).
+
+| Number | Value | Why |
+| --- | --- | --- |
+| Axle | 30 mm ahead of the jaw tip, at the bracket plate's bottom face, beside the jaw's outer face | With the axle under the gripper (the first tries, 6-18 mm ahead) the magnet hung below the camera's picture and the far row was out of reach. 30 mm ahead puts the magnet and the piece in the lower left of the picture at every square, and the longer tool reaches the far row |
+| Axle direction | across the jaws (y5) | the roll trim keeps y5 level, so the magnet hangs straight down at any gripper pitch. A screw square to the finger plates would swing sideways instead |
+| Magnet face below the axle | 38 mm (hanging free) | the shortest the 14 mm slot and the 3 mm foot allow: at full slot travel the foot stops 0.5 mm under the bracket's axle boss. Every gripper point stays about 30 mm (29.6 or more) above a king on any neighbouring place |
+| Slot | 14 mm; the arm is sent 7 mm below where the magnet lands | the magnet pulls only within about 1 mm, and the arm's height may be several mm off. The magnet rides up the slot instead of pushing the piece |
+| Jaws | 25 mm apart, a rubber band pulling them closed | takes the play out without anything between the jaws; the jaw model is calibrated at 25 mm |
+
+Checked on the arm model (`hanger.py`, mat as laid: near edge 124 mm, face 9.35 mm above the table) for each of the
+32 squares and 24 storage slots, at gripper pitches from -90 to -10 deg in 5 deg steps, keeping the pitch with the
+most tags in view:
+
+- every pose within the joint ranges (2 deg margin) and clear of the arm's own parts (`armprec.safety`), with the
+  magnet on the piece and hanging free 30 mm higher;
+- the gripper, camera, fingers and bracket at least 4 mm above a king (T40: 36.0 mm) on every neighbouring place
+  (it is 29.6 mm or more everywhere);
+- the hanger at 10 to 100 deg from straight under the gripper (it is 25 to 50 deg); the hanger and magnet clear the
+  bracket at every angle from 0 to 120 deg, hanging free or pushed to the top of the slot;
+- the piece and the magnet inside the picture;
+- tags readable: shortest side 18 px or more, inside the picture, not behind the magnet, the hanger, the
+  bracket or the cup.
+
+Result: all 32 squares and all 22 usable slots, also with the magnet on a king and when setting a piece on a king.
+
+| Mat | Squares | Usable slots | Fewest tags at a square | Mean | Fewest tags at a slot |
+| --- | --- | --- | --- | --- | --- |
+| v2.0.0 | 32 | 22 | 1 (squares 1 and 2) | 16 | 0 (L1, R3) |
+| v2.1.0 (12 tags added in the far margin) | 32 | 22 | 3 (square 4: 5 with the magnet on the piece, 3 at 30 mm above); every other square 8 or more | 22 | 0 (R3), then 2 (R6), 3 (R12, R4, R2) |
+
+The tag counts are the lower of the two poses (on the piece, 30 mm above).
+
+So print the mat v2.1.0 (`tools/apriltag-checkerboard/v2.1.0`) and fill the right-hand storage slots R3, R6, R12,
+R4 and R2 last. Square 4 (far right corner) has the fewest tags, just the 3 the correction needs: check it early on
+the arm. The hanger is on the left jaw, so the right side of the mat is the weaker side.
+
+Left out of the model: the lens distortion in the 3D view's camera picture (the tag counts use it), the swing
+(5-11 mm and several seconds by the study's estimate: wait before setting down, and set down before switching off),
+the pull of the leads, the arm's own errors (repeat 9-12 mm, height up to 10 mm: the reason for the tag
+correction and the slot).
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `hanger.py` | the design numbers (`Design`), the arm and mat model (`Rig`), the check per square (`Rig.evaluate`) and the search over designs (`search`) |
+| `parts.py` | the printed hanger parts as solids; `python parts.py` writes the STL files |
+| `plate.py`, `plates/first_print.3mf`, `plates/first_print.json` | the first print plate and its checks (inside the bed, 10 mm gaps, every object watertight) |
+| `t40.py`, `t40_view.py`, `t40_view_template.html`, `t40_view/index.html` | the T40 piece: sizes, fit checks, STL; half-sections of today's S40 with a screw, the T40 with the magnet's cup, and a T40 king, with a 3D cutaway |
+| `view.py`, `view_template.html`, `view/index.html` | the 3D view: the arm (its collision boxes), the hanger hanging straight down and the gripper camera's picture at any square or slot, with the magnet on the piece or 30 mm above it. Three.js loads from cdnjs and jsDelivr |
+| `tests/test_hanger.py` | checks of the parts and the chosen design |
+
+Run (WinPython 3.12, from this folder):
+
+```
+pip install manifold3d trimesh
+python parts.py
+python view.py
+python tests/test_hanger.py
+```
+
+`manifold3d` and `trimesh` install from wheels; no build tools.
+
+## License
+
+Author: Tico Hannan. BSD-3-Clause, see `../LICENSE`.

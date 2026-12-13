@@ -1,9 +1,21 @@
 # Magnet pick-up for Sir Pinch-a-lot: hanger and T40 checker
 
-**Version:** 0.3.0
+**Version:** 0.4.0
 **Updated:** 2026-12-12
-**Status:** designed and checked on the arm model and in the solids on the PC; parts not yet printed; nothing run on
-the arm. 3D files of this version: [`releases/v0.3.0/`](releases/v0.3.0/). The design code is in `ticohannan/rot3u-robots` (`studies/magnet-pickup/hanger`).
+**Status:** 0.3.0 printed and bench-tested by Tico (lifts one piece and a stack of two; see section 0). The 0.4.0 cup
+and T40 rev B are designed and checked in the solids; not yet printed. 3D files: [`releases/v0.4.0/`](releases/v0.4.0/)
+(the cup and T40 rev B, with the second print plate) and [`releases/v0.3.0/`](releases/v0.3.0/).
+
+## 0. What the first print showed, and what 0.4.0 changes
+
+| Found on the bench (0.3.0) | Cause | 0.4.0 |
+| --- | --- | --- |
+| The magnet was loose in the cup; paper shims were needed | sleeve drawn 20.60 mm for a nominal 20.0 magnet; it printed 20.40 and the magnet measures 19.94 | sleeve drawn from the measured 19.94 mm, 0.20 mm of play as printed, with the measured 0.20 mm the X2D takes off a hole: drawn 20.34 |
+| A lifted piece hung at a visible tilt | the 3 mm funnel only caught the screw head: the piece could swing about the head on the pole | the cup reaches 8.4 mm below the magnet's face: a pocket for the head, then an inner 40 deg cone fitting the piece's own cone with 0.35 mm of play as printed. The head is pulled onto the pole and the cone holds the piece square (at most about 2.4 deg) and centered. Its mouth leads in a piece up to about 5 mm off center (0.3.0: 3.5 mm) |
+| A stack of two did not sit evenly, and tilted | rev A stands the upper piece on the lower one's domed screw head, 0.3 mm above the shoulder, with 0.5 mm of play round the cone: it rocks on the dome | T40 rev B: the band is the screw's length plus 0.25 mm, so the upper piece stands flat on the lower one's shoulder and its shank end stops 0.25 mm above the lower head. Lifted, the magnet pulls the lower head up across that gap onto the shank end (steel to steel). Socket play 0.30 mm |
+
+The new cup also fits the two rev A pieces already printed: the cone and the head are the same. Rev B is 0.55 mm
+taller (head top 22.90 mm, band 13.90 mm, king 36.80 mm); `armprec.piecevision.T40` has the rev B sizes.
 
 ## 1. Why the change
 
@@ -51,13 +63,13 @@ at the axle.
 | Slot | 14 mm; the arm is sent 7 mm below where the magnet lands | the magnet pulls only within about 1 mm, and the arm's height may be several mm off: the magnet rides up the slot instead of pushing the piece |
 | Jaws | 25 mm apart, rubber band | the jaw model is calibrated at 25 mm; the band takes the play out. An earlier spacer bar between the jaws (0.2.0) hid a lifted piece from the camera and was dropped |
 
-Checked on the arm model (`hanger.py` in rot3u-robots) at every square and storage slot of mat v2.1.0, near edge 124 mm from the
+Checked on the arm model (`hanger.py`) at every square and storage slot of mat v2.1.0, near edge 124 mm from the
 base axis, gripper pitch -90 to -10 deg: every square and every usable slot reachable with the magnet on a single
 T40 and on a king; the gripper about 30 mm (29.6 mm or more) above a king on any neighbouring place; piece and
 magnet in the camera's picture; 3 or more tags readable at every square (8 or more except square 4); slots R3, R6
 and R12 weak (fill them last). With no spacer between the jaws, a lifted piece hangs in view under the magnet
 (checked at squares 1, 4, 30 and 31). The hanger, magnet and cup clear the bracket at every swing angle from 0 to
-120 deg, hanging free or pushed to the top of the slot (`tests/test_hanger.py` in rot3u-robots).
+120 deg, hanging free or pushed to the top of the slot (`tests/test_hanger.py`).
 
 ## 4. The T40 checker
 
@@ -70,15 +82,15 @@ not fit the S40, whose socket narrows to a 4 mm roof where the piece below's con
 | Diameter, cone angle, shoulder | 25, 40 deg, 2 | same | the cup's 40 deg funnel matches; same footprint on the board |
 | Tip flat | 4.00 | 10.26 | head + 0.6, so the head sits flat |
 | Cone height | 10.13 | 6.40 | follows from the wider tip flat at 40 deg |
-| Band (= stack pitch) | 12.00 | 13.35 | the screw's 13.65 overall less 0.3: in a king the upper shank end lands on the lower head |
-| Top | 22.13 (tip) | 22.35 (head top) | |
+| Band (= stack pitch) | 12.00 | 13.90 (rev A 13.35) | rev B: the screw's 13.65 overall plus 0.25, so a king stands on its shoulders (rev A: 0.3 less, and it rocked on the head) |
+| Top | 22.13 (tip) | 22.90 (head top; rev A 22.35) | |
 | Socket | cone to a 4 mm roof at 10.63 | cone, then a 10.66 mm recess for the head below, roof at 9.40 | room for the lower head: 0.50 round it, 0.70 over it |
 | Hole | none | 3.5 mm down the axis into the socket | a pilot: the #8 screw cuts 10.35 mm of thread; its end stands 0.70 mm out of the roof |
 | Stack catch (socket mouth less tip flat, radius) | about 9 | about 5.9 | the cost of the shorter cone; the cup holds the piece to about 0.8 mm on the magnet |
-| King height | 34.1 | 36.0 | the upper piece rests on the screws 0.3 mm above its shoulder |
+| King height | 34.1 | 36.8 (rev A 36.0) | rev B: on the shoulders; rev A rested on the screws |
 | Mass (solid PLA, no screw) | | 7.5 g | plus about 1.7 g of screw |
 
-Fit checks (`t40.py` in rot3u-robots): thread in plastic 10.35 mm (8 or more); shank end 0.70 below the roof; lower head 0.70 under
+Fit checks (`t40.py`): thread in plastic 10.35 mm (8 or more); shank end 0.70 below the roof; lower head 0.70 under
 the upper roof and 0.50 from the recess wall; lower cone 0.50 from the upper socket all round; band wall 1.50 at the
 base. Half-sections and a 3D cutaway: `t40_view/index.html`.
 
@@ -114,6 +126,7 @@ on the 256 x 256 bed (170 x 28 x 20 mm). PLA, one filament, left head, process p
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.4.0 | 2026-12-12 | after the first print: cone cup (snug sleeve from the measured magnet, inner cone that holds the piece square); T40 rev B stands on its shoulders in a stack; second print plate |
 | 0.3.0 | 2026-12-12 | T40 piece for the measured Everbilt truss head; rubber band instead of the jaw spacer; cup shorter (below the leads) and looser; first print plate |
 | 0.2.0 | 2026-12-12 | magnet cup; screws head up |
 | 0.1.0 | 2026-12-11 | tip bracket, slotted hanger, jaw spacer; mat v2.1.0 with far-margin tags |
@@ -122,12 +135,10 @@ on the 256 x 256 bed (170 x 28 x 20 mm). PLA, one filament, left head, process p
 
 | File | What |
 | --- | --- |
-| `releases/v0.3.0/` | this version's 3D files: `magnet_tip_bracket_v0.3.0.stl`, `magnet_hanger_v0.3.0.stl`, `magnet_cup_v0.3.0.stl`, `t40_v0.3.0.stl`, `first_print_v0.3.0.3mf`, and `MANIFEST.md` (sizes, volumes, SHA-256) |
-| `stl/`, `plates/` | the current files (same as the newest release) |
+| `releases/v0.4.0/` | `magnet_cup_v0.4.0.stl`, `t40b_v0.4.0.stl`, `second_print_v0.4.0.3mf`, `MANIFEST.md`; the bracket and hanger are unchanged from v0.3.0 |
+| `releases/v0.3.0/` | the first print's 3D files: `magnet_tip_bracket_v0.3.0.stl`, `magnet_hanger_v0.3.0.stl`, `magnet_cup_v0.3.0.stl`, `t40_v0.3.0.stl`, `first_print_v0.3.0.3mf`, and `MANIFEST.md` (sizes, volumes, SHA-256) |
+| `hanger.py`, `parts.py`, `t40.py`, `plate.py` | the design code: arm model and checks, the hanger parts, the T40, the plate |
 | `view/index.html`, `t40_view/index.html` | 3D view of the arm and camera at every square; T40 sections and cutaway |
-
-The design code (`hanger.py`, `parts.py`, `t40.py`, `plate.py`) and its tests are in
-[`ticohannan/rot3u-robots`](https://github.com/ticohannan/rot3u-robots) under `studies/magnet-pickup/hanger`; the
-paths in this document that start with `studies/` are in that repository.
+| `tests/test_hanger.py` | checks of the parts, the T40 and the arm model |
 
 Author: Tico Hannan. BSD-3-Clause.
