@@ -100,7 +100,8 @@ steel contact.
 
 ### Colors for the full set
 
-12 white with a red ring and 12 red with a white ring. The ring is the 2 mm under the shoulder, z 11.40 to 13.40
+12 white with a red ring and 12 red with a white ring. The ring is the 2 mm under the shoulder: rev B z 11.90 to 13.90
+(rev A 11.40 to 13.40)
 (layers 58 to 67 at 0.2 mm), set in Bambu Studio with a Height range Modifier on each piece.
 
 ## 5. Printing (Bambu Lab X2D)

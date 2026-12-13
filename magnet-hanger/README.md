@@ -65,7 +65,7 @@ in print orientation, 10 mm apart, centered on the bed (170 x 28 x 20 mm). One f
    - the T40 hole (3.5 mm, printed upright) is a pilot: drive the #8 screw in so it cuts its thread.
 
 The full set, if the two T40 pieces work: 12 white with a red ring and 12 red with a white ring, the ring the 2 mm
-under the shoulder (z 11.40 to 13.40, layers 58 to 67), set in Bambu Studio with a Height range Modifier on each
+under the shoulder (rev B: z 11.90 to 13.90, layers 60 to 69 at 0.2 mm; rev A 11.40 to 13.40), set in Bambu Studio with a Height range Modifier on each
 piece, as for `checker_s40_band` in `sw-parts`.
 
 ## The pieces: T40
