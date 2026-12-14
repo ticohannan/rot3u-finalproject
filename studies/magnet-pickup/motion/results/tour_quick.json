@@ -1,0 +1,155 @@
+{
+ "summary": {
+  "moves": 11,
+  "done": 11,
+  "placed_error_mm": {
+   "median": 1.7390428111003255,
+   "max": 4.664767305596633,
+   "measured": 9
+  },
+  "retried": [],
+  "board_views": 5,
+  "not_checked": [
+   "30",
+   "31",
+   "32"
+  ],
+  "magnet_hot_cutouts": false,
+  "sim_minutes": 7.5,
+  "wall_s": 7
+ },
+ "moves": [
+  {
+   "n": 1,
+   "a": 22,
+   "b": 1,
+   "ok": true,
+   "error_mm": 1.653544681327606,
+   "phi_pick": -50,
+   "phi_place": -30,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 42.7
+  },
+  {
+   "n": 2,
+   "a": 1,
+   "b": 4,
+   "ok": true,
+   "error_mm": 1.7390428111003255,
+   "phi_pick": -35,
+   "phi_place": -30,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 42.3
+  },
+  {
+   "n": 3,
+   "a": 4,
+   "b": 29,
+   "ok": true,
+   "error_mm": 1.5417677848377385,
+   "phi_pick": -30,
+   "phi_place": -45,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 45.9
+  },
+  {
+   "n": 4,
+   "a": 29,
+   "b": 32,
+   "ok": true,
+   "error_mm": null,
+   "phi_pick": -50,
+   "phi_place": -45,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 38.0
+  },
+  {
+   "n": 5,
+   "a": 32,
+   "b": 31,
+   "ok": true,
+   "error_mm": null,
+   "phi_pick": -45,
+   "phi_place": -50,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 27.3
+  },
+  {
+   "n": 6,
+   "a": 31,
+   "b": "L1",
+   "ok": true,
+   "error_mm": 2.3944493169949594,
+   "phi_pick": -50,
+   "phi_place": -30,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 33.3
+  },
+  {
+   "n": 7,
+   "a": "L1",
+   "b": "L12",
+   "ok": true,
+   "error_mm": 2.6988417856012563,
+   "phi_pick": -30,
+   "phi_place": -45,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 43.0
+  },
+  {
+   "n": 8,
+   "a": "L12",
+   "b": "R2",
+   "ok": true,
+   "error_mm": 0.7376081445109575,
+   "phi_pick": -50,
+   "phi_place": -30,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 47.3
+  },
+  {
+   "n": 9,
+   "a": "R2",
+   "b": "R12",
+   "ok": true,
+   "error_mm": 1.5518160602841167,
+   "phi_pick": -35,
+   "phi_place": -45,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 49.2
+  },
+  {
+   "n": 10,
+   "a": "R12",
+   "b": "R3",
+   "ok": true,
+   "error_mm": 4.664767305596633,
+   "phi_pick": -50,
+   "phi_place": -30,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 39.5
+  },
+  {
+   "n": 11,
+   "a": "R3",
+   "b": 22,
+   "ok": true,
+   "error_mm": 3.3273444887836354,
+   "phi_pick": -30,
+   "phi_place": -45,
+   "attempts": 1,
+   "check": [],
+   "sim_s": 42.8
+  }
+ ]
+}

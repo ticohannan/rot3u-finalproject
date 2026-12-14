@@ -1,0 +1,70 @@
+{
+ "source": "<sandbox>\\exports\\elp_camera_bracket_part.stl",
+ "source_info": {
+  "unit": "mm (STL has no units; from --input-unit)"
+ },
+ "file": "<sandbox>\\exports\\elp_camera_bracket.3mf",
+ "unit": "millimeter",
+ "orient": {
+  "down": "-Y",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "machine": "x2d",
+ "head": "left",
+ "mesh": {
+  "triangles": 3132,
+  "min": [
+   -9.0,
+   -17.6,
+   0.0
+  ],
+  "max": [
+   19.53,
+   17.6,
+   38.6
+  ],
+  "size": [
+   28.53,
+   35.2,
+   38.6
+  ],
+  "volume_mm3": 3060.123,
+  "longest_edge_mm": 38.6745,
+  "bed_contact_mm2": 503.9
+ },
+ "checks": [
+  {
+   "check": "volume",
+   "ok": true,
+   "detail": "mesh 3060.123 mm³ vs SolidWorks 3060.290 (-0.005 %, limit ±0.5 %)"
+  },
+  {
+   "check": "envelope",
+   "ok": true,
+   "detail": "part 28.5 × 35.2 × 38.6 mm vs x2d left head 256 × 256 × 260 mm"
+  }
+ ],
+ "ok": true,
+ "stl": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "file": "<sandbox>\\exports\\elp_camera_bracket_part.stl"
+ },
+ "settings": {
+  "fab": {
+   "extensions": [],
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-Y",
+    "spin_deg": 0,
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none",
+   "check_dims": []
+  }
+ }
+}

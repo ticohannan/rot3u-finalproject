@@ -1,0 +1,70 @@
+{
+ "source": "<sandbox>\\exports\\pinch_bracket_clip_part.stl",
+ "source_info": {
+  "unit": "mm (STL has no units; from --input-unit)"
+ },
+ "file": "<sandbox>\\exports\\pinch_bracket_clip.3mf",
+ "unit": "millimeter",
+ "orient": {
+  "down": "-X",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "machine": "x2d",
+ "head": "left",
+ "mesh": {
+  "triangles": 976,
+  "min": [
+   -30.0,
+   0.0,
+   0.0
+  ],
+  "max": [
+   10.3,
+   9.8,
+   10.0
+  ],
+  "size": [
+   40.3,
+   9.8,
+   10.0
+  ],
+  "volume_mm3": 1920.29,
+  "longest_edge_mm": 26.3,
+  "bed_contact_mm2": 220.5
+ },
+ "checks": [
+  {
+   "check": "volume",
+   "ok": true,
+   "detail": "mesh 1920.290 mm³ vs SolidWorks 1920.143 (+0.008 %, limit ±0.5 %)"
+  },
+  {
+   "check": "envelope",
+   "ok": true,
+   "detail": "part 40.3 × 9.8 × 10.0 mm vs x2d left head 256 × 256 × 260 mm"
+  }
+ ],
+ "ok": true,
+ "stl": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "file": "<sandbox>\\exports\\pinch_bracket_clip_part.stl"
+ },
+ "settings": {
+  "fab": {
+   "extensions": [],
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-X",
+    "spin_deg": 0,
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none",
+   "check_dims": []
+  }
+ }
+}

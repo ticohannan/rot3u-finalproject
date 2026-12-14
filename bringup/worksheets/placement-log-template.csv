@@ -1,0 +1,4 @@
+n,pick_x_cm,pick_y_cm,pick_z_cm,dest_x_cm,dest_y_cm,level,dx_mm,dy_mm,ok,came_from,note
+1,10,3,0,5,5,1,,,,,
+2,12,-8,0,5,5,2,,,,,
+3,14,6,0,5,5,3,,,,,

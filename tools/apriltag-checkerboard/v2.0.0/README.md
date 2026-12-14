@@ -21,14 +21,17 @@ One printable PDF of a checkers play mat for a ROT3U arm with a gripper camera:
 The mat is 340 × 384 mm: four landscape pages of US Letter or A4. Seams run along square edges, so no tag, slot or
 text is cut. The layout JSON lists every square, slot and tag corner in board coordinates, with the page it is on.
 
-Preview: `preview/index.html` (built by `make_preview.py` in `ticohannan/rot3u-robots`: 3D view of the arm at the near and far picks, the mat, the pages, simulated camera
+Preview: `preview/index.html` (3D view of the arm at the near and far picks, the mat, the pages, simulated camera
 pictures). It loads three.js from cdnjs and jsDelivr; everything else is in the file.
 
 | File | What it is |
 | --- | --- |
 | `checkers_board.py` | The generator: PDF and layout JSON. Settings in one `SETTINGS` block |
 | `checkers_board_v2.pdf`, `checkers_board_v2.json` | Output with the default settings (US Letter) |
-| `results/` | Output of `reach_check.py` (kept in `ticohannan/rot3u-robots`, `tools/apriltag-checkerboard/v2.0.0`: it needs that repository's arm-precision study) for Sir Pinch-a-lot Rev B: `reach_check.json`, top view of the reach, 3D views of the near and far picks, simulated camera pictures |
+| `reach_check.py` | Where the mat can go and what the gripper camera sees: needs `studies/arm-precision` and a `robot_config.h` (rot3u-robots only) |
+| `results/` | Output of `reach_check.py` for Sir Pinch-a-lot Rev B: `reach_check.json`, top view of the reach, 3D views of the near and far picks, simulated camera pictures |
+| `make_preview.py`, `preview_template.html`, `preview/index.html` | The preview page and how it is built |
+| `reach_view.py`, `reach_view_template.html`, `preview/reach_view.html` | 3D view of the mat at its game place with the arm (collision boxes) at the grip or approach pose of any square or slot, the camera's view for the 0° and 20° brackets, and where on the mat a piece can be picked (5 mm grid, same test as `reach_check.py`; robust = also 8 mm off). About 70 s to build |
 | `test_checkers_board.py` | Tags decode on every page where the JSON puts them; edge strips stay empty; quiet zones clear |
 
 ## Install (once)
@@ -39,7 +42,7 @@ In the WinPython 3.12 Command Prompt:
 pip install numpy opencv-python reportlab
 ```
 
-The test needs `pymupdf`.
+`reach_check.py` and `make_preview.py` also need `matplotlib`, `pymupdf` and `pillow`; the test needs `pymupdf`.
 
 ## Make the PDF
 
@@ -90,7 +93,7 @@ the left as seen from the robot, Z up. Row 0 is the far row, column 0 the left c
 
 ## Where the mat goes, and what the camera sees (Sir Pinch-a-lot Rev B)
 
-From `reach_check.py` in `ticohannan/rot3u-robots` with the 2026-11-28 `robot_config.h`, the
+From `python reach_check.py --board-png <picture of the assembled mat>` with the 2026-11-28 `robot_config.h`, the
 collision boxes of `studies/arm-precision`, and these assumptions: grasp point (4 mm behind the jaw tips) 9 mm
 above the board; jaw tips at least 1 mm above the board; the same gripper pitch must also reach 55 mm straight
 above the grasp (clears a king stack); every joint at least 2° inside its range.
@@ -129,5 +132,3 @@ board's pose instead.
 ## Licence
 
 BSD 3-Clause, Copyright (c) 2026 Tico Hannan. See the repository `LICENSE`.
-
-Prepared with assistance from AI.

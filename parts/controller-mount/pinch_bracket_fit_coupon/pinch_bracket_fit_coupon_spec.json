@@ -1,0 +1,64 @@
+{
+ "name": "pinch_bracket_fit_coupon",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "front",
+ "_frame": "spec (x, y, z) = SolidWorks (X, Y, Z): base on the bed, SW +Z up, origin at the base's lower-left corner, bottom face Z = 0",
+ "_rev": "rev 1 (2026-11-05): first version",
+ "params": {
+  "T": 3.0,
+  "BASE_L": 62.0,
+  "BASE_W": 14.0,
+  "ROW_Y": 7.0,
+  "SO_H": 5.0,
+  "PCA_SO_D": 5.0,
+  "PIN_X0": 6.0,
+  "PIN_PITCH": 9.0,
+  "PIN1_D": 2.5,
+  "PIN2_D": 2.6,
+  "PIN3_D": 2.7,
+  "PIN4_D": 2.8,
+  "PIN5_D": 2.9,
+  "PIN_L": 2.9,
+  "PIN_CH": 0.6,
+  "MEGA_X": 51.0,
+  "MEGA_SO_D": 6.5,
+  "MEGA_PILOT": 2.7,
+  "M3_X": 58.0,
+  "M3_CLR": 3.6
+ },
+ "features": [
+  {"id": "Base", "op": "extrude",
+   "profile": {"rect": {"w": "BASE_L", "h": "BASE_W", "cx": "BASE_L / 2", "cy": "BASE_W / 2"}},
+   "depth": "T"},
+  {"id": "Pins", "op": "extrude", "plane": {"z": "T"}, "extent": "blind", "dir": "+z", "depth": "SO_H",
+   "profile": [
+    {"circle": {"d": "PCA_SO_D", "cx": "PIN_X0", "cy": "ROW_Y"},
+     "pattern": {"linear": {"count": 5, "dx": "PIN_PITCH", "dy": 0}}}
+   ]},
+  {"id": "MegaStandoff", "op": "extrude", "plane": {"z": "T"}, "extent": "blind", "dir": "+z", "depth": "SO_H",
+   "profile": [{"circle": {"d": "MEGA_SO_D", "cx": "MEGA_X", "cy": "ROW_Y"}}]},
+  {"id": "PinTips", "op": "extrude", "plane": {"z": "T + SO_H"}, "extent": "blind", "dir": "+z", "depth": "PIN_L",
+   "profile": [
+    {"circle": {"d": "PIN1_D", "cx": "PIN_X0", "cy": "ROW_Y"}},
+    {"circle": {"d": "PIN2_D", "cx": "PIN_X0 + PIN_PITCH", "cy": "ROW_Y"}},
+    {"circle": {"d": "PIN3_D", "cx": "PIN_X0 + 2 * PIN_PITCH", "cy": "ROW_Y"}},
+    {"circle": {"d": "PIN4_D", "cx": "PIN_X0 + 3 * PIN_PITCH", "cy": "ROW_Y"}},
+    {"circle": {"d": "PIN5_D", "cx": "PIN_X0 + 4 * PIN_PITCH", "cy": "ROW_Y"}}
+   ]},
+  {"id": "PinChamfer", "op": "chamfer", "distance": "PIN_CH",
+   "edges": {"type": "circle", "at": "zmax"}},
+  {"id": "MegaPilot", "op": "cut", "plane": {"z": "T + SO_H"}, "extent": "through_all",
+   "profile": [{"circle": {"d": "MEGA_PILOT", "cx": "MEGA_X", "cy": "ROW_Y"}}]},
+  {"id": "M3Hole", "op": "cut", "plane": {"z": "T"}, "extent": "through_all",
+   "profile": [{"circle": {"d": "M3_CLR", "cx": "M3_X", "cy": "ROW_Y"}}]}
+ ],
+ "release": {
+  "units": {"part": "MMGS"},
+  "material": "PLA",
+  "title_block": {"description": "PINCH BRACKET FIT COUPON"},
+  "fab": {"machine": "x2d", "head": "left", "material": "PLA",
+          "orient": {"down": "-Z", "z0": "min"}, "supports": false, "compensate": "none"},
+  "after_build": {"leave_open": "part"}
+ }
+}

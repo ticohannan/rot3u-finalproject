@@ -1,0 +1,87 @@
+{
+  "format": "gravbacklash-arm 1",
+  "arm": "Sir Pinch-a-lot (ROT3U arm A)",
+  "rev": "B",
+  "wrist_camera": true,
+  "units": {"mass": "kg", "length": "m", "inertia": "kg*m^2", "angle": "deg", "torque": "N*m"},
+  "gravity_frame0": [0, 0, -9.81],
+  "dh": {
+    "note": "Spong: A_i = Rot(z, theta_i) Trans(z, d_i) Trans(x, r_i) Rot(x, alpha_i). Hand-measured 2026-10-10, +/-1 mm. d5 = wrist axes to the grasp surface, rubber pads fitted",
+    "alpha_deg": [90, 0, 0, 90, 0],
+    "r": [0, 0.104, 0.097, 0, 0],
+    "d": [0.113, 0, 0, 0, 0.17],
+    "theta_offset_deg": [0, 0, 0, 90, 0]
+  },
+  "calibration": {
+    "note": "us = US0 + USPD * theta*, joints 1..5 = channels 0..4. Same values as configs/rot3u_sir_pinch_a_lot_revB/robot_config.h (calibration 2026-10-11, touch-test refit)",
+    "US0": [1475.6, 408.8, 332.1, 519.5, 500.0],
+    "USPD": [10.901, 10.625, -11.587, -11.111, 11.111],
+    "MIN_US": [530, 530, 530, 530, 500],
+    "MAX_US": [2470, 2470, 2020, 1470, 2500]
+  },
+  "backlash": {
+    "status": "PLACEHOLDER - not measured. Replace with the camera measurements (docs/method.md section 5)",
+    "b_deg": [1.0, 1.0, 1.0, 1.0, 1.0],
+    "k_nm_per_deg": [0.3, 0.3, 0.3, 0.3, 0.3],
+    "band_nm": [0.0, 0.02, 0.02, 0.02, 0.005]
+  },
+  "links": [
+    {
+      "link": 1,
+      "name": "base rotation (yoke)",
+      "mass": 0.08664,
+      "com_in_frame": [0.0134, -0.00983, 0.00144],
+      "frame": "DH frame 1",
+      "inertia_about_com": [[4.9121e-05, 9.567e-06, 5.04e-07], [9.567e-06, 3.5841e-05, -1.483e-06], [5.04e-07, -1.483e-06, 6.0685e-05]],
+      "parts": ["aluminum_servo_horn x1", "long_u_type_servo_bracket x1", "m3_nut x5", "mg996r_servo x1", "multi_functional_servo_bracket x1", "round_head_m3_10_screw x1", "round_head_m3_6_screw x10"],
+      "confidence": "CAD + weighed servo; does not affect gravity torque (joint 1 vertical)"
+    },
+    {
+      "link": 2,
+      "name": "upper arm",
+      "mass": 0.04437,
+      "com_in_frame": [-0.05333, -0.00065, 0.00219],
+      "frame": "DH frame 2",
+      "inertia_about_com": [[2.7483e-05, 1.04e-07, -2.27e-06], [1.04e-07, 7.7661e-05, 1.09e-07], [-2.27e-06, 1.09e-07, 5.3993e-05]],
+      "parts": ["aluminum_servo_horn x2", "long_u_type_servo_bracket x2", "m3_nut x6", "miniature_ball_radial_bearing x1", "round_head_m3_10_screw x2", "round_head_m3_6_screw x12"],
+      "confidence": "CAD + weighed servo"
+    },
+    {
+      "link": 3,
+      "name": "forearm",
+      "mass": 0.09701,
+      "com_in_frame": [-0.07174, -0.00182, 0.0017],
+      "frame": "DH frame 3",
+      "inertia_about_com": [[2.8688e-05, -1.404e-06, -6.898e-06], [-1.404e-06, 0.000107858, -2.48e-07], [-6.898e-06, -2.48e-07, 8.826e-05]],
+      "parts": ["aluminum_servo_horn x1", "l_type_servo_bracket x1", "long_u_type_servo_bracket x1", "m3_nut x13", "mg996r_servo x1", "miniature_ball_radial_bearing x1", "multi_functional_servo_bracket x1", "round_head_m3_10_screw x1", "round_head_m3_6_screw x17"],
+      "confidence": "CAD + weighed servo; elbow brackets assumed as in the public model"
+    },
+    {
+      "link": 4,
+      "name": "wrist (pitch + roll servos)",
+      "mass": 0.13285,
+      "com_in_frame": [-0.00485, -0.00506, 0.01989],
+      "frame": "DH frame 4",
+      "inertia_about_com": [[8.6858e-05, 3.899e-06, -1.37e-05], [3.899e-06, 7.9816e-05, 1.1241e-05], [-1.37e-05, 1.1241e-05, 4.2824e-05]],
+      "parts": ["m3_nut x10", "mg996r_servo x2", "miniature_ball_radial_bearing x1", "multi_functional_servo_bracket x2", "round_head_m3_4_screw x4", "round_head_m3_6_screw x6"],
+      "confidence": "CAD + weighed servos; bracket placement from hole-pattern enumeration, caliper-checked"
+    },
+    {
+      "link": 5,
+      "name": "gripper",
+      "mass": 0.12201,
+      "com_in_frame": [0.01216, -0.01303, -0.07087],
+      "frame": "DH frame 5",
+      "inertia_about_com": [[0.000102916, 8.404e-06, 1.1695e-05], [8.404e-06, 9.5769e-05, -1.9334e-05], [1.1695e-05, -1.9334e-05, 5.813e-05]],
+      "parts": ["aluminum_servo_horn x2", "camera board + lens + PLA bracket (similar unit, weighed) x1", "finger x4", "gripper_l_bracket x2", "gripper_palm x1", "gripper_palm_to_finger_large x1", "gripper_palm_to_finger_large_lo x1", "gripper_palm_to_finger_small x4", "m3_nut x11", "mg996r_servo x1", "round_head_m3_10_screw x6", "round_head_m3_14_screw x4", "round_head_m3_4_screw x10", "round_head_m3_6_screw x2", "round_head_m3_8_screw x3", "rubber-band pads x2 (estimate) x1", "spacer_long x4", "spacer_short x4"],
+      "confidence": "CAD + weighed servo; camera from a similar unit; pads estimated; gripper 5.06 mm closer to horn than model; roll zero: theta5 = 0 at ch4 500 us, jaws sideways, gripper servo on +x5"
+    }
+  ],
+  "excluded": [
+    "camera USB cable (~21.4 g, drapes to the table; pose-dependent)",
+    "servo leads beyond each servo",
+    "link 0 (base, fixed)"
+  ],
+  "source_geometry": "Addison Sears-Collins, 6 DOF robotic arm CAD (2020), automaticaddison.com. Used for computation only; no license stated, so no geometry is redistributed here, only derived masses and centers of mass",
+  "method": "STL volume x density (aluminum 2.70, steel 7.85 g/cm^3) plus weighed MG996R (55.26 g) and a weighed camera unit; parts placed in their DH link frames; Arm A's wrist bracket stack rebuilt from hole patterns and caliper readings"
+}

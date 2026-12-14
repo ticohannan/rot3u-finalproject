@@ -1,0 +1,15 @@
+{
+ "inside_bed": true,
+ "size_mm": [
+  60.0,
+  25.0,
+  20.3
+ ],
+ "closest_gap_mm": 10.0,
+ "all_watertight": true,
+ "volumes_mm3": {
+  "T40B red body, white ring": 6350.3,
+  "T40B white body, red ring": 6350.3
+ },
+ "objects_read_back": 2
+}

@@ -5,7 +5,7 @@
 **Updated:** 2026-10-17
 **Applies to:** the `KIN_ROT3U` model in `ik_demo`; mapping a ROT3U-type arm with `servo_tester`; the Demo 4 notebook
 
-Copied from `ticohannan/rot3u-robots` (`docs/robots/rot3u.md`, v1.0).
+Copied from `docs/robots/rot3u.md` (v1.0).
 
 The ROT3U is a low-cost 6-servo desktop arm: base yaw, shoulder, elbow, wrist pitch, wrist roll and a
 parallel gripper, usually with MG996R servos. Arms sold under this name differ in detail, so every
@@ -35,7 +35,7 @@ Column order note: `robotica` and exam DH tables use r, α, d, θ.
 - Home (all angles 0): arm straight out horizontally; grasp point at
   (`ARM_R2` + `ARM_R3` + `ARM_TIP` − grip depth, 0, `ARM_D1`).
 
-Reference implementations: `tools/rot3u_kin.py` in `rot3u-robots`; `demo4/rot3u_demo4/geometry.py` here.
+Reference implementations: `tools/rot3u_kin.py`; `demo4/rot3u_demo4/geometry.py` here.
 
 ## 2. Joint angle conventions — what to measure
 

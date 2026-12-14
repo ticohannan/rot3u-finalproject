@@ -1,0 +1,22 @@
+{
+ "origin": "spec",
+ "name": "gripper_camera_bracket_45",
+ "kit_version": "0.17.3",
+ "source": "full_model.py (this folder)",
+ "note": "full part from drafts/gripper_camera_bracket_45/full_model.py build(45, nut_af=4.3): spec steps plus Bosses, LedgeRelief, CamHoles, NutPockets",
+ "source_sha256": "4797fb680ee7744b2ac0e93e57c5be3d4d730e522b81de200a32e9454549589c",
+ "solid_volume_mm3": 3732.235,
+ "checks": [
+  {
+   "check": "mesh_vs_solid",
+   "ok": true,
+   "detail": "mesh 3732.209 vs solid 3732.235"
+  },
+  {
+   "check": "solid_vs_reference",
+   "ok": true,
+   "detail": "solid 3732.235 vs reference 3732.235 (+0.000%)"
+  }
+ ],
+ "ok": true
+}

@@ -1,0 +1,257 @@
+{
+ "name": "gripper_camera_bracket_45",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "top",
+ "_frame": "spec (x, y, z) = SolidWorks (X, -Z, Y): spec x toward the fingertips, spec z up (SW +Y), spec y = -SW Z",
+ "_rev": "rev 1 (2026-11-11): gripper_camera_bracket rev 2.1 with the camera plate tilted 45 degrees (front face looks forward and down). This spec holds everything partspec can express (side-view polygon extrudes and cuts). Bosses, CamHoles, LedgeRelief and NutPockets have tilted axes (45 deg to every base plane): the request lists them under 'Features the kit can't build natively' (Mode 2 script on a 45 deg datum plane). The tilt is fixed at 45 deg: partspec expressions have no trig, so the polygon corners use sqrt(2) / 2.",
+ "params": {
+  "T": 3.0,
+  "PT": 2.4,
+  "PITCH": 10.0,
+  "HOLE_M3": 3.4,
+  "SERVO_FRONT": 10.045,
+  "GAP": 2.105,
+  "PX0": "SERVO_FRONT + GAP",
+  "SERVO_END": 4.4,
+  "TAB_IN_GAP": 1.0,
+  "TAB_OUT": 9.0,
+  "TAB_X0": "-PITCH / 2 - 4",
+  "H45": "sqrt(2) / 2",
+  "XF": "PX0 + PT * sqrt(2)",
+  "BH": 25.03,
+  "NOTCH_PITCH": 24.18,
+  "LU": 9.0,
+  "UC": "LU + BH / 2",
+  "PL_ABOVE": 16.0,
+  "UTOP": "UC + PL_ABOVE",
+  "PL_W": 31.15,
+  "SLOT_W": 16.0,
+  "SLOT_BELOW": 4.5,
+  "USLOT": "UC - SLOT_BELOW",
+  "BOSS_D": 5.0,
+  "BOSS_L": 3.6,
+  "CAM_HOLE": 2.6,
+  "NUT_AF": 4.3,
+  "NUT_D": 1.8,
+  "PCB_T": 0.97,
+  "LEDGE_H": "PCB_T - 0.2",
+  "LEDGE_N": "BOSS_L + LEDGE_H",
+  "RELIEF_D": 6.0,
+  "G_BACK": 8.0,
+  "G_UP": 10.0,
+  "BW": 30.15,
+  "NOTCH_R": 1.45,
+  "EAR_W": 18.53
+ },
+ "features": [
+  {
+   "id": "Tab",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "SERVO_END - TAB_IN_GAP"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "TAB_X0",
+       0
+      ],
+      [
+       "XF",
+       0
+      ],
+      [
+       "XF + T",
+       "T"
+      ],
+      [
+       "TAB_X0",
+       "T"
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "TAB_OUT + SERVO_END - TAB_IN_GAP"
+  },
+  {
+   "id": "Plate",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "PL_W / 2"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "PX0",
+       0
+      ],
+      [
+       "XF",
+       0
+      ],
+      [
+       "XF + UTOP * H45",
+       "UTOP * H45"
+      ],
+      [
+       "XF + (UTOP - PT) * H45",
+       "(UTOP + PT) * H45"
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "PL_W"
+  },
+  {
+   "id": "Gusset",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "-(TAB_OUT - T)"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "PX0 + T - G_BACK",
+       "T"
+      ],
+      [
+       "PX0 + T",
+       "T"
+      ],
+      [
+       "PX0 + T + G_UP * H45",
+       "T + G_UP * H45"
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "T"
+  },
+  {
+   "id": "Holes",
+   "op": "cut",
+   "plane": {
+    "z": "T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "HOLE_M3",
+      "cx": "-PITCH / 2",
+      "cy": 0
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": "PITCH",
+       "dy": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "CableSlot",
+   "op": "cut",
+   "plane": {
+    "normal": "y",
+    "offset": "SLOT_W / 2"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "XF + (USLOT + 0.5) * H45",
+       "(USLOT - 0.5) * H45"
+      ],
+      [
+       "XF + (USLOT - PT - 0.5) * H45",
+       "(USLOT + PT + 0.5) * H45"
+      ],
+      [
+       "XF + (UTOP + 1 - PT - 0.5) * H45",
+       "(UTOP + 1 + PT + 0.5) * H45"
+      ],
+      [
+       "XF + (UTOP + 1.5) * H45",
+       "(UTOP + 0.5) * H45"
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "SLOT_W"
+  },
+  {
+   "id": "Ledge",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "NOTCH_PITCH / 2"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "XF",
+       0
+      ],
+      [
+       "XF + LU * H45",
+       "LU * H45"
+      ],
+      [
+       "XF + (LU + LEDGE_N) * H45",
+       "(LU - LEDGE_N) * H45"
+      ],
+      [
+       "XF + 2 * LEDGE_N * H45",
+       0
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "NOTCH_PITCH"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "MMGS"
+  },
+  "material": "PLA",
+  "title_block": {
+   "description": "GRIPPER CAMERA BRACKET 45"
+  },
+  "fab": {
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-Y",
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none"
+  },
+  "after_build": {
+   "leave_open": "part"
+  }
+ }
+}

@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Tico Hannan. BSD-3-Clause (see LICENSE at the repository root).
-"""The suggested vision functions. The photo test runs only when CHECKERS_VISION_REPO points to a
-checkout of the vision code (it uses that code's utils.py, sample photos and color calibration):
+"""The suggested vision functions. The photo test uses Omar's vision code (its utils.py, sample photos and
+color calibration): the copy in team/omar-vision, or the checkout CHECKERS_VISION_REPO points to:
 
     set CHECKERS_VISION_REPO=C:\\path\\to\\checkers-bot        (Windows)
     export CHECKERS_VISION_REPO=/path/to/checkers-bot         (macOS, Linux)
@@ -59,11 +59,15 @@ def test_classify_fractions(red, blue, expected):
     assert classify_fractions(red, blue) == expected
 
 
-@pytest.mark.skipif(not os.environ.get("CHECKERS_VISION_REPO"), reason="CHECKERS_VISION_REPO not set")
+_COPY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "team", "omar-vision")
+VISION_REPO = os.environ.get("CHECKERS_VISION_REPO") or (_COPY if os.path.isdir(_COPY) else "")
+
+
+@pytest.mark.skipif(not VISION_REPO, reason="vision code not found (team/omar-vision or CHECKERS_VISION_REPO)")
 def test_sample_photo_reads_as_the_start_position(monkeypatch):
     cv2 = pytest.importorskip("cv2")
     pytest.importorskip("pupil_apriltags")
-    repo = os.environ["CHECKERS_VISION_REPO"]
+    repo = VISION_REPO
     monkeypatch.chdir(repo)                                     # utils loads output/color_calibration.json
     monkeypatch.syspath_prepend(repo)
     sys.modules.pop("utils", None)

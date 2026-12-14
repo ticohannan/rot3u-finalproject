@@ -1,0 +1,3951 @@
+{
+ "version": "0.1.0",
+ "grid": "reference",
+ "constraints": "checkers_magnet",
+ "supply": {
+  "volts": 5.6,
+  "_volts": "the servo supply on the PCA9685 V+ rail (project bench rig)",
+  "volts_sag": 5.0,
+  "_volts_sag": "allowance for the rail dipping while servos move; force is checked at this voltage too"
+ },
+ "weights": {
+  "rows": [
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "none",
+    "mass_g": 2.86065
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M2x6 grub",
+    "mass_g": 2.94413
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M2x10 grub",
+    "mass_g": 2.99977
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M3x6 grub",
+    "mass_g": 3.06601
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M3x10 grub",
+    "mass_g": 3.20292
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M2x6 pan",
+    "mass_g": 3.06333
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M2x8 pan",
+    "mass_g": 3.09115
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M3x6 pan",
+    "mass_g": 3.41646
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 0.15,
+    "screw": "M3x8 pan",
+    "mass_g": 3.48491
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "none",
+    "mass_g": 7.03742
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M2x6 grub",
+    "mass_g": 7.11154
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M2x10 grub",
+    "mass_g": 7.16096
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M3x6 grub",
+    "mass_g": 7.22174
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M3x10 grub",
+    "mass_g": 7.34462
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M2x6 pan",
+    "mass_g": 7.22077
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M2x8 pan",
+    "mass_g": 7.24547
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M3x6 pan",
+    "mass_g": 7.54287
+   },
+   {
+    "walls_mm": 0.8,
+    "infill": 1.0,
+    "screw": "M3x8 pan",
+    "mass_g": 7.60431
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "none",
+    "mass_g": 3.63156
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M2x6 grub",
+    "mass_g": 3.71503
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M2x10 grub",
+    "mass_g": 3.77068
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M3x6 grub",
+    "mass_g": 3.83692
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M3x10 grub",
+    "mass_g": 3.97383
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M2x6 pan",
+    "mass_g": 3.83423
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M2x8 pan",
+    "mass_g": 3.86206
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M3x6 pan",
+    "mass_g": 4.18737
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 0.15,
+    "screw": "M3x8 pan",
+    "mass_g": 4.25582
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "none",
+    "mass_g": 7.03742
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M2x6 grub",
+    "mass_g": 7.11154
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M2x10 grub",
+    "mass_g": 7.16096
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M3x6 grub",
+    "mass_g": 7.22174
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M3x10 grub",
+    "mass_g": 7.34462
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M2x6 pan",
+    "mass_g": 7.22077
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M2x8 pan",
+    "mass_g": 7.24547
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M3x6 pan",
+    "mass_g": 7.54287
+   },
+   {
+    "walls_mm": 1.2,
+    "infill": 1.0,
+    "screw": "M3x8 pan",
+    "mass_g": 7.60431
+   }
+  ],
+  "volume_mm3": 5675.34,
+  "sizes": {
+   "R": 12.5,
+   "H": 22.1299,
+   "pitch": 12.0,
+   "tip_r": 2.0,
+   "roof_z": 10.6299,
+   "roof_r": 2.08045,
+   "solid_axis": 11.5,
+   "vclr": 0.5
+  },
+  "lightest_g": 2.86065,
+  "heaviest_g": 7.60431,
+  "screw_mass_g": {
+   "M2x6 grub": 0.097497,
+   "M2x10 grub": 0.162495,
+   "M3x6 grub": 0.236913,
+   "M3x10 grub": 0.394855,
+   "M2x6 pan": 0.231656,
+   "M2x8 pan": 0.264155,
+   "M3x6 pan": 0.631339,
+   "M3x8 pan": 0.71031
+  }
+ },
+ "tip_fit": [
+  {
+   "screw": "M2x6 grub",
+   "tip_flat_mm": 4.0,
+   "lower_tip_by_mm": 0.0,
+   "capture_loss_mm": 0.0,
+   "unchanged_piece": true,
+   "total_length_mm": 6.0,
+   "length_ok": true
+  },
+  {
+   "screw": "M2x10 grub",
+   "tip_flat_mm": 4.0,
+   "lower_tip_by_mm": 0.0,
+   "capture_loss_mm": 0.0,
+   "unchanged_piece": true,
+   "total_length_mm": 10.0,
+   "length_ok": true
+  },
+  {
+   "screw": "M3x6 grub",
+   "tip_flat_mm": 4.2,
+   "lower_tip_by_mm": 0.0,
+   "capture_loss_mm": 0.1,
+   "unchanged_piece": false,
+   "total_length_mm": 6.0,
+   "length_ok": true
+  },
+  {
+   "screw": "M3x10 grub",
+   "tip_flat_mm": 4.2,
+   "lower_tip_by_mm": 0.0,
+   "capture_loss_mm": 0.1,
+   "unchanged_piece": false,
+   "total_length_mm": 10.0,
+   "length_ok": true
+  },
+  {
+   "screw": "M2x6 pan",
+   "tip_flat_mm": 4.0,
+   "lower_tip_by_mm": 0.0,
+   "capture_loss_mm": 0.0,
+   "unchanged_piece": true,
+   "total_length_mm": 7.6,
+   "length_ok": true
+  },
+  {
+   "screw": "M2x8 pan",
+   "tip_flat_mm": 4.0,
+   "lower_tip_by_mm": 0.0,
+   "capture_loss_mm": 0.0,
+   "unchanged_piece": true,
+   "total_length_mm": 9.6,
+   "length_ok": true
+  },
+  {
+   "screw": "M3x6 pan",
+   "tip_flat_mm": 5.6,
+   "lower_tip_by_mm": 0.595877,
+   "capture_loss_mm": 0.8,
+   "unchanged_piece": false,
+   "total_length_mm": 8.4,
+   "length_ok": true
+  },
+  {
+   "screw": "M3x8 pan",
+   "tip_flat_mm": 5.6,
+   "lower_tip_by_mm": 0.595877,
+   "capture_loss_mm": 0.8,
+   "unchanged_piece": false,
+   "total_length_mm": 10.4,
+   "length_ok": true
+  }
+ ],
+ "requirement": {
+  "mass_g": {
+   "lightest": 2.86065,
+   "design": 4.85685,
+   "heaviest": 7.60431
+  },
+  "weight_single_N": [
+   0.028063,
+   0.0745982
+  ],
+  "weight_design_N": 0.0476457,
+  "weight_king_N": [
+   0.056126,
+   0.149196
+  ],
+  "hold_single_N": 0.223795,
+  "hold_king_N": 0.447589,
+  "hold_lower_piece_N": 0.223795,
+  "safety_factor": 3.0
+ },
+ "coils": {
+  "earbud_coil": {
+   "note": "Earbud voice coil alone. Turns, wire, section and 16 ohm from a headphone-driver patent example (4 layers x 20 turns, 45 AWG); 6 mm diameter is an ESTIMATE",
+   "mass_g": 0.05,
+   "resistance_ohm": 16.0,
+   "turns": 80,
+   "turns_known": true,
+   "current_A": 0.35,
+   "power_W": 1.96,
+   "ampere_turns": {
+    "nominal": 28.0
+   },
+   "copper_mass_g": 0.0282981,
+   "bare_coil_heating_K_per_s": 179.903,
+   "free_air_current_A": 0.0764419,
+   "free_air_ampere_turns": 6.11535,
+   "iron_core": false,
+   "volts_rated": 0.4
+  },
+  "earbud_coil_on_pin": {
+   "note": "The same coil slipped over a 5.6 mm steel pin as a core (what-if)",
+   "mass_g": 3.0,
+   "resistance_ohm": 16.0,
+   "turns": 80,
+   "turns_known": true,
+   "current_A": 0.35,
+   "power_W": 1.96,
+   "ampere_turns": {
+    "nominal": 28.0
+   },
+   "copper_mass_g": 0.0282981,
+   "bare_coil_heating_K_per_s": 179.903,
+   "free_air_current_A": 0.0764419,
+   "free_air_ampere_turns": 6.11535,
+   "iron_core": true,
+   "volts_rated": 0.4
+  },
+  "speaker_coil": {
+   "note": "Voice coil of a small 8 ohm speaker alone. ESTIMATE: 13.3 mm former, 2 layers of 0.09 mm wire, 62 turns gives 7.2 ohm",
+   "mass_g": 0.3,
+   "resistance_ohm": 7.2,
+   "turns": 62,
+   "turns_known": true,
+   "current_A": 0.777778,
+   "power_W": 4.35556,
+   "ampere_turns": {
+    "nominal": 48.2222
+   },
+   "copper_mass_g": 0.149885,
+   "bare_coil_heating_K_per_s": 75.4787,
+   "free_air_current_A": 0.278845,
+   "free_air_ampere_turns": 17.2884,
+   "iron_core": false,
+   "volts_rated": 2.0
+  },
+  "speaker_coil_on_bolt": {
+   "note": "The same coil slipped over a 12 mm steel bolt shank as a core (what-if)",
+   "mass_g": 18.0,
+   "resistance_ohm": 7.2,
+   "turns": 62,
+   "turns_known": true,
+   "current_A": 0.777778,
+   "power_W": 4.35556,
+   "ampere_turns": {
+    "nominal": 48.2222
+   },
+   "copper_mass_g": 0.149885,
+   "bare_coil_heating_K_per_s": 75.4787,
+   "free_air_current_A": 0.278845,
+   "free_air_ampere_turns": 17.2884,
+   "iron_core": true,
+   "volts_rated": 2.0
+  },
+  "relay_coil_core": {
+   "note": "Coil and iron core cut out of a 5 V SRD-05VDC-SL-C type relay, frame removed. 70 ohm from the data sheet; all dimensions and the mass are ESTIMATES",
+   "mass_g": 5.0,
+   "resistance_ohm": 70.0,
+   "turns": 1469.81,
+   "turns_known": false,
+   "current_A": 0.08,
+   "power_W": 0.448,
+   "ampere_turns": {
+    "low": 98.3787,
+    "nominal": 117.585,
+    "high": 128.808
+   },
+   "copper_mass_g": 3.39156,
+   "bare_coil_heating_K_per_s": 0.343097,
+   "free_air_current_A": 0.141923,
+   "free_air_ampere_turns": 208.6,
+   "iron_core": true,
+   "volts_rated": 5.0
+  },
+  "relay_coil_framed": {
+   "note": "The same with its L-shaped frame kept, modelled as a full shell: an upper bound for the frame's help (the real frame covers one side only)",
+   "mass_g": 7.0,
+   "resistance_ohm": 70.0,
+   "turns": 1469.81,
+   "turns_known": false,
+   "current_A": 0.08,
+   "power_W": 0.448,
+   "ampere_turns": {
+    "low": 98.3787,
+    "nominal": 117.585,
+    "high": 128.808
+   },
+   "copper_mass_g": 3.39156,
+   "bare_coil_heating_K_per_s": 0.343097,
+   "free_air_current_A": 0.141923,
+   "free_air_ampere_turns": 208.6,
+   "iron_core": true,
+   "volts_rated": 5.0
+  },
+  "mini_P10_10_6V": {
+   "note": "10 x 10 mm holding magnet, 6 V version (catalog: 2 W, 3 N). 18 ohm follows from 2 W at 6 V; inner dimensions and mass are ESTIMATES",
+   "mass_g": 5.0,
+   "resistance_ohm": 18.0,
+   "turns": 499.836,
+   "turns_known": false,
+   "current_A": 0.311111,
+   "power_W": 1.74222,
+   "ampere_turns": {
+    "low": 137.142,
+    "nominal": 155.505,
+    "high": 179.561
+   },
+   "copper_mass_g": 0.837916,
+   "bare_coil_heating_K_per_s": 5.40061,
+   "free_air_current_A": 0.193352,
+   "free_air_ampere_turns": 96.6443,
+   "iron_core": true,
+   "volts_rated": 6.0
+  },
+  "mini_P10_10_12V": {
+   "note": "The same magnet in its 12 V version (2 W at 12 V gives 72 ohm) run from the 5.6 V rail: a quarter of the heat",
+   "mass_g": 5.0,
+   "resistance_ohm": 72.0,
+   "turns": 999.672,
+   "turns_known": false,
+   "current_A": 0.0777778,
+   "power_W": 0.435556,
+   "ampere_turns": {
+    "low": 68.5711,
+    "nominal": 77.7523,
+    "high": 89.7806
+   },
+   "copper_mass_g": 0.837916,
+   "bare_coil_heating_K_per_s": 1.35015,
+   "free_air_current_A": 0.0966759,
+   "free_air_ampere_turns": 96.6443,
+   "iron_core": true,
+   "volts_rated": 12.0
+  },
+  "P20_15_5V": {
+   "note": "20 x 15 mm holding magnet (catalog: 5 V, 0.22 A, 2.5 kg, 8 mm center pole, 22.7 g). Inner dimensions are ESTIMATES",
+   "mass_g": 22.7,
+   "resistance_ohm": 22.7,
+   "turns": 772.293,
+   "turns_known": false,
+   "current_A": 0.246696,
+   "power_W": 1.3815,
+   "ampere_turns": {
+    "low": 168.024,
+    "nominal": 190.522,
+    "high": 219.996
+   },
+   "copper_mass_g": 6.6505,
+   "bare_coil_heating_K_per_s": 0.539554,
+   "free_air_current_A": 0.324,
+   "free_air_ampere_turns": 250.223,
+   "iron_core": true,
+   "volts_rated": 5.0
+  }
+ },
+ "catalog_check": {
+  "P20_15_5V": {
+   "catalog_N": 24.5,
+   "volts_rated": 5.0,
+   "model_ampere_turns": 170.109,
+   "model_plate_force_N": {
+    "0.05": 62.8947,
+    "0.1": 38.1163,
+    "0.2": 13.6726
+   },
+   "ampere_turns_matching_catalog_at_0p1mm": 125.615,
+   "scale": 0.73844
+  },
+  "mini_P10_10_6V": {
+   "catalog_N": 3.0,
+   "volts_rated": 6.0,
+   "model_ampere_turns": 166.612,
+   "model_plate_force_N": {
+    "0.05": 14.1474,
+    "0.1": 8.56133,
+    "0.2": 3.5562
+   },
+   "ampere_turns_matching_catalog_at_0p1mm": 79.3014,
+   "scale": 0.475964
+  },
+  "mini_P10_10_12V": {
+   "catalog_N": 3.0,
+   "volts_rated": 12.0,
+   "model_ampere_turns": 166.612,
+   "model_plate_force_N": {
+    "0.05": 14.1474,
+    "0.1": 8.56133,
+    "0.2": 3.5562
+   },
+   "ampere_turns_matching_catalog_at_0p1mm": 79.3014,
+   "scale": 0.475964
+  }
+ },
+ "hold": [
+  {
+   "magnet": "earbud_coil",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 1.26869e-05,
+   "F_shim_continuous": 1.19307e-05,
+   "F_contact_full_supply": 0.000265967,
+   "F_shim_full_supply": 0.000250114,
+   "margin_heaviest_low": 0.000170069,
+   "margin_design_low": 0.000266275,
+   "margin_heaviest_low_shim": 0.000159933,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 1.55845e-05,
+   "F_shim_continuous": 1.46107e-05,
+   "F_contact_full_supply": 0.000326712,
+   "F_shim_full_supply": 0.000306298,
+   "margin_heaviest_low": 0.000208912,
+   "margin_design_low": 0.000327091,
+   "margin_heaviest_low_shim": 0.000195858,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 2.07946e-05,
+   "F_shim_continuous": 1.94203e-05,
+   "F_contact_full_supply": 0.000435938,
+   "F_shim_full_supply": 0.000407127,
+   "margin_heaviest_low": 0.000278755,
+   "margin_design_low": 0.000436443,
+   "margin_heaviest_low_shim": 0.000260332,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 2.48697e-05,
+   "F_shim_continuous": 2.31735e-05,
+   "F_contact_full_supply": 0.000521367,
+   "F_shim_full_supply": 0.000485808,
+   "margin_heaviest_low": 0.000333382,
+   "margin_design_low": 0.000521971,
+   "margin_heaviest_low_shim": 0.000310644,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 2.98088e-05,
+   "F_shim_continuous": 2.73481e-05,
+   "F_contact_full_supply": 0.00062491,
+   "F_shim_full_supply": 0.000573324,
+   "margin_heaviest_low": 0.000399591,
+   "margin_design_low": 0.000625635,
+   "margin_heaviest_low_shim": 0.000366605,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 3.19902e-05,
+   "F_shim_continuous": 2.93233e-05,
+   "F_contact_full_supply": 0.00067064,
+   "F_shim_full_supply": 0.000614731,
+   "margin_heaviest_low": 0.000428833,
+   "margin_design_low": 0.000671417,
+   "margin_heaviest_low_shim": 0.000393083,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 6.131e-05,
+   "F_shim_continuous": 5.19354e-05,
+   "F_contact_full_supply": 0.0012853,
+   "F_shim_full_supply": 0.00108877,
+   "margin_heaviest_low": 0.000821869,
+   "margin_design_low": 0.00128679,
+   "margin_heaviest_low_shim": 0.000696202,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 6.34576e-05,
+   "F_shim_continuous": 5.37699e-05,
+   "F_contact_full_supply": 0.00133032,
+   "F_shim_full_supply": 0.00112723,
+   "margin_heaviest_low": 0.000850658,
+   "margin_design_low": 0.00133186,
+   "margin_heaviest_low_shim": 0.000720794,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000363888,
+   "F_shim_continuous": 0.000149907,
+   "F_contact_full_supply": 0.00762835,
+   "F_shim_full_supply": 0.0031426,
+   "margin_heaviest_low": 0.00487797,
+   "margin_design_low": 0.00763737,
+   "margin_heaviest_low_shim": 0.00200952,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000569478,
+   "F_shim_continuous": 0.000221553,
+   "F_contact_full_supply": 0.0119379,
+   "F_shim_full_supply": 0.00464452,
+   "margin_heaviest_low": 0.00763394,
+   "margin_design_low": 0.0119524,
+   "margin_heaviest_low_shim": 0.00296995,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000433317,
+   "F_shim_continuous": 0.000223697,
+   "F_contact_full_supply": 0.00908397,
+   "F_shim_full_supply": 0.00468956,
+   "margin_heaviest_low": 0.00580867,
+   "margin_design_low": 0.00909456,
+   "margin_heaviest_low_shim": 0.00299869,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000685862,
+   "F_shim_continuous": 0.000334835,
+   "F_contact_full_supply": 0.0143782,
+   "F_shim_full_supply": 0.00701941,
+   "margin_heaviest_low": 0.00919408,
+   "margin_design_low": 0.014395,
+   "margin_heaviest_low_shim": 0.00448851,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.00031571,
+   "F_shim_continuous": 0.000209864,
+   "F_contact_full_supply": 0.00661842,
+   "F_shim_full_supply": 0.00439952,
+   "margin_heaviest_low": 0.00423214,
+   "margin_design_low": 0.00662619,
+   "margin_heaviest_low_shim": 0.00281325,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000374088,
+   "F_shim_continuous": 0.000245535,
+   "F_contact_full_supply": 0.00784213,
+   "F_shim_full_supply": 0.00514727,
+   "margin_heaviest_low": 0.0050147,
+   "margin_design_low": 0.00785144,
+   "margin_heaviest_low_shim": 0.00329142,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000548246,
+   "F_shim_continuous": 0.000397184,
+   "F_contact_full_supply": 0.0114934,
+   "F_shim_full_supply": 0.00832653,
+   "margin_heaviest_low": 0.00734932,
+   "margin_design_low": 0.0115067,
+   "margin_heaviest_low_shim": 0.00532431,
+   "meets": false
+  },
+  {
+   "magnet": "earbud_coil_on_pin",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "continuous": 6.11535,
+    "full_supply": 28.0
+   },
+   "F_contact_continuous": 0.000611367,
+   "F_shim_continuous": 0.000440089,
+   "F_contact_full_supply": 0.0128166,
+   "F_shim_full_supply": 0.00922598,
+   "margin_heaviest_low": 0.00819546,
+   "margin_design_low": 0.0128315,
+   "margin_heaviest_low_shim": 0.00589946,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 2.08533e-05,
+   "F_shim_continuous": 2.04178e-05,
+   "F_contact_full_supply": 0.000162241,
+   "F_shim_full_supply": 0.000158853,
+   "margin_heaviest_low": 0.000279542,
+   "margin_design_low": 0.000437675,
+   "margin_heaviest_low_shim": 0.000273704,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 3.52441e-05,
+   "F_shim_continuous": 3.4299e-05,
+   "F_contact_full_supply": 0.000274203,
+   "F_shim_full_supply": 0.000266849,
+   "margin_heaviest_low": 0.000472452,
+   "margin_design_low": 0.000739712,
+   "margin_heaviest_low_shim": 0.000459782,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 3.25912e-05,
+   "F_shim_continuous": 3.18857e-05,
+   "F_contact_full_supply": 0.000253563,
+   "F_shim_full_supply": 0.000248074,
+   "margin_heaviest_low": 0.00043689,
+   "margin_design_low": 0.000684032,
+   "margin_heaviest_low_shim": 0.000427432,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 5.32438e-05,
+   "F_shim_continuous": 5.17956e-05,
+   "F_contact_full_supply": 0.000414242,
+   "F_shim_full_supply": 0.000402976,
+   "margin_heaviest_low": 0.00071374,
+   "margin_design_low": 0.00111749,
+   "margin_heaviest_low_shim": 0.000694328,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 4.22352e-05,
+   "F_shim_continuous": 4.12487e-05,
+   "F_contact_full_supply": 0.000328593,
+   "F_shim_full_supply": 0.000320919,
+   "margin_heaviest_low": 0.000566168,
+   "margin_design_low": 0.000886442,
+   "margin_heaviest_low_shim": 0.000552945,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 5.20722e-05,
+   "F_shim_continuous": 5.07355e-05,
+   "F_contact_full_supply": 0.000405125,
+   "F_shim_full_supply": 0.000394726,
+   "margin_heaviest_low": 0.000698035,
+   "margin_design_low": 0.0010929,
+   "margin_heaviest_low_shim": 0.000680117,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 7.44293e-05,
+   "F_shim_continuous": 7.24421e-05,
+   "F_contact_full_supply": 0.000579068,
+   "F_shim_full_supply": 0.000563608,
+   "margin_heaviest_low": 0.000997736,
+   "margin_design_low": 0.00156214,
+   "margin_heaviest_low_shim": 0.000971097,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 8.77706e-05,
+   "F_shim_continuous": 8.52674e-05,
+   "F_contact_full_supply": 0.000682865,
+   "F_shim_full_supply": 0.00066339,
+   "margin_heaviest_low": 0.00117658,
+   "margin_design_low": 0.00184215,
+   "margin_heaviest_low_shim": 0.00114302,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00100124,
+   "F_shim_continuous": 0.000387641,
+   "F_contact_full_supply": 0.00778949,
+   "F_shim_full_supply": 0.00301585,
+   "margin_heaviest_low": 0.0134217,
+   "margin_design_low": 0.0210142,
+   "margin_heaviest_low_shim": 0.00519638,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00203238,
+   "F_shim_continuous": 0.000748579,
+   "F_contact_full_supply": 0.0158107,
+   "F_shim_full_supply": 0.00582377,
+   "margin_heaviest_low": 0.0272444,
+   "margin_design_low": 0.0426562,
+   "margin_heaviest_low_shim": 0.0100348,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00121986,
+   "F_shim_continuous": 0.000588577,
+   "F_contact_full_supply": 0.00949057,
+   "F_shim_full_supply": 0.00457918,
+   "margin_heaviest_low": 0.0163524,
+   "margin_design_low": 0.0256027,
+   "margin_heaviest_low_shim": 0.00788996,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00260564,
+   "F_shim_continuous": 0.00118773,
+   "F_contact_full_supply": 0.0202716,
+   "F_shim_full_supply": 0.00924055,
+   "margin_heaviest_low": 0.034929,
+   "margin_design_low": 0.0546879,
+   "margin_heaviest_low_shim": 0.0159217,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.000775533,
+   "F_shim_continuous": 0.00048549,
+   "F_contact_full_supply": 0.0060335,
+   "F_shim_full_supply": 0.00377706,
+   "margin_heaviest_low": 0.0103961,
+   "margin_design_low": 0.0162771,
+   "margin_heaviest_low_shim": 0.00650806,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00106332,
+   "F_shim_continuous": 0.000659149,
+   "F_contact_full_supply": 0.00827211,
+   "F_shim_full_supply": 0.00512795,
+   "margin_heaviest_low": 0.014254,
+   "margin_design_low": 0.0223173,
+   "margin_heaviest_low_shim": 0.00883599,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00113811,
+   "F_shim_continuous": 0.00078864,
+   "F_contact_full_supply": 0.00885453,
+   "F_shim_full_supply": 0.00613567,
+   "margin_heaviest_low": 0.0152565,
+   "margin_design_low": 0.0238868,
+   "margin_heaviest_low_shim": 0.0105718,
+   "meets": false
+  },
+  {
+   "magnet": "speaker_coil_on_bolt",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "continuous": 17.2884,
+    "full_supply": 48.2222
+   },
+   "F_contact_continuous": 0.00149435,
+   "F_shim_continuous": 0.00102691,
+   "F_contact_full_supply": 0.011626,
+   "F_shim_full_supply": 0.0079894,
+   "margin_heaviest_low": 0.020032,
+   "margin_design_low": 0.0313638,
+   "margin_heaviest_low_shim": 0.0137659,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0282385,
+   "F_shim_nominal": 0.0115192,
+   "F_contact_low": 0.0157592,
+   "F_shim_low": 0.00642838,
+   "margin_heaviest_low": 0.211254,
+   "margin_design_low": 0.330757,
+   "margin_heaviest_low_shim": 0.0861733,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0471616,
+   "F_shim_nominal": 0.0183088,
+   "F_contact_low": 0.0263228,
+   "F_shim_low": 0.0102177,
+   "margin_heaviest_low": 0.352861,
+   "margin_design_low": 0.552469,
+   "margin_heaviest_low_shim": 0.13697,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0329214,
+   "F_shim_nominal": 0.0168429,
+   "F_contact_low": 0.0183719,
+   "F_shim_low": 0.00939916,
+   "margin_heaviest_low": 0.246278,
+   "margin_design_low": 0.385594,
+   "margin_heaviest_low_shim": 0.125997,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0556567,
+   "F_shim_nominal": 0.0271249,
+   "F_contact_low": 0.0310605,
+   "F_shim_low": 0.0151372,
+   "margin_heaviest_low": 0.41637,
+   "margin_design_low": 0.651905,
+   "margin_heaviest_low_shim": 0.202916,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0221974,
+   "F_shim_nominal": 0.0146033,
+   "F_contact_low": 0.0123877,
+   "F_shim_low": 0.00814959,
+   "margin_heaviest_low": 0.166059,
+   "margin_design_low": 0.259996,
+   "margin_heaviest_low_shim": 0.109246,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0272495,
+   "F_shim_nominal": 0.0177492,
+   "F_contact_low": 0.0152078,
+   "F_shim_low": 0.00990549,
+   "margin_heaviest_low": 0.203863,
+   "margin_design_low": 0.319185,
+   "margin_heaviest_low_shim": 0.132785,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0315524,
+   "F_shim_nominal": 0.0235388,
+   "F_contact_low": 0.0176078,
+   "F_shim_low": 0.0131358,
+   "margin_heaviest_low": 0.236035,
+   "margin_design_low": 0.369557,
+   "margin_heaviest_low_shim": 0.176088,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.0365952,
+   "F_shim_nominal": 0.0271166,
+   "F_contact_low": 0.0204221,
+   "F_shim_low": 0.0151325,
+   "margin_heaviest_low": 0.273761,
+   "margin_design_low": 0.428624,
+   "margin_heaviest_low_shim": 0.202853,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.182089,
+   "F_shim_nominal": 0.0729831,
+   "F_contact_low": 0.101861,
+   "F_shim_low": 0.0408102,
+   "margin_heaviest_low": 1.36546,
+   "margin_design_low": 2.13789,
+   "margin_heaviest_low_shim": 0.547067,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.30052,
+   "F_shim_nominal": 0.112917,
+   "F_contact_low": 0.168324,
+   "F_shim_low": 0.0631696,
+   "margin_heaviest_low": 2.25641,
+   "margin_design_low": 3.53283,
+   "margin_heaviest_low_shim": 0.846797,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.227746,
+   "F_shim_nominal": 0.113258,
+   "F_contact_low": 0.127413,
+   "F_shim_low": 0.0633432,
+   "margin_heaviest_low": 1.70798,
+   "margin_design_low": 2.67417,
+   "margin_heaviest_low_shim": 0.849125,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.388656,
+   "F_shim_nominal": 0.18029,
+   "F_contact_low": 0.217614,
+   "F_shim_low": 0.100881,
+   "margin_heaviest_low": 2.91714,
+   "margin_design_low": 4.56733,
+   "margin_heaviest_low_shim": 1.35233,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.159185,
+   "F_shim_nominal": 0.102326,
+   "F_contact_low": 0.0890978,
+   "F_shim_low": 0.0572528,
+   "margin_heaviest_low": 1.19437,
+   "margin_design_low": 1.87001,
+   "margin_heaviest_low_shim": 0.767482,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.195266,
+   "F_shim_nominal": 0.123561,
+   "F_contact_low": 0.109377,
+   "F_shim_low": 0.0691684,
+   "margin_heaviest_low": 1.46622,
+   "margin_design_low": 2.29564,
+   "margin_heaviest_low_shim": 0.927212,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.271828,
+   "F_shim_nominal": 0.193759,
+   "F_contact_low": 0.152293,
+   "F_shim_low": 0.108499,
+   "margin_heaviest_low": 2.04152,
+   "margin_design_low": 3.19637,
+   "margin_heaviest_low_shim": 1.45444,
+   "meets": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "nominal": 117.585,
+    "low": 87.8381
+   },
+   "F_contact_nominal": 0.31682,
+   "F_shim_nominal": 0.222882,
+   "F_contact_low": 0.177587,
+   "F_shim_low": 0.12485,
+   "margin_heaviest_low": 2.38058,
+   "margin_design_low": 3.72724,
+   "margin_heaviest_low_shim": 1.67363,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 0.512419,
+   "F_shim_nominal": 0.210134,
+   "F_contact_low": 0.093184,
+   "F_shim_low": 0.0381175,
+   "margin_heaviest_low": 1.24914,
+   "margin_design_low": 1.95577,
+   "margin_heaviest_low_shim": 0.51097,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 0.742232,
+   "F_shim_nominal": 0.285409,
+   "F_contact_low": 0.135706,
+   "F_shim_low": 0.0518463,
+   "margin_heaviest_low": 1.81915,
+   "margin_design_low": 2.84823,
+   "margin_heaviest_low_shim": 0.695007,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 0.659292,
+   "F_shim_nominal": 0.336228,
+   "F_contact_low": 0.119859,
+   "F_shim_low": 0.0610281,
+   "margin_heaviest_low": 1.60673,
+   "margin_design_low": 2.51563,
+   "margin_heaviest_low_shim": 0.81809,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 0.968476,
+   "F_shim_nominal": 0.461942,
+   "F_contact_low": 0.176546,
+   "F_shim_low": 0.083947,
+   "margin_heaviest_low": 2.36662,
+   "margin_design_low": 3.70538,
+   "margin_heaviest_low_shim": 1.12532,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 0.640008,
+   "F_shim_nominal": 0.399979,
+   "F_contact_low": 0.116577,
+   "F_shim_low": 0.0726914,
+   "margin_heaviest_low": 1.56273,
+   "margin_design_low": 2.44675,
+   "margin_heaviest_low_shim": 0.974438,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 0.722293,
+   "F_shim_nominal": 0.445281,
+   "F_contact_low": 0.131862,
+   "F_shim_low": 0.0810118,
+   "margin_heaviest_low": 1.76763,
+   "margin_design_low": 2.76755,
+   "margin_heaviest_low_shim": 1.08597,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 1.71757,
+   "F_shim_nominal": 0.861786,
+   "F_contact_low": 0.315837,
+   "F_shim_low": 0.157206,
+   "margin_heaviest_low": 4.23384,
+   "margin_design_low": 6.62886,
+   "margin_heaviest_low_shim": 2.10737,
+   "meets": true
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "nominal": 155.505,
+    "low": 66.0845
+   },
+   "F_contact_nominal": 1.83662,
+   "F_shim_nominal": 0.912243,
+   "F_contact_low": 0.338361,
+   "F_shim_low": 0.166525,
+   "margin_heaviest_low": 4.53578,
+   "margin_design_low": 7.10161,
+   "margin_heaviest_low_shim": 2.23229,
+   "meets": true
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.12894,
+   "F_shim_nominal": 0.0527508,
+   "F_contact_low": 0.0233136,
+   "F_shim_low": 0.00953434,
+   "margin_heaviest_low": 0.312522,
+   "margin_design_low": 0.489311,
+   "margin_heaviest_low_shim": 0.127809,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.187734,
+   "F_shim_nominal": 0.0717442,
+   "F_contact_low": 0.0339654,
+   "F_shim_low": 0.0129702,
+   "margin_heaviest_low": 0.455312,
+   "margin_design_low": 0.712875,
+   "margin_heaviest_low_shim": 0.173868,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.165855,
+   "F_shim_nominal": 0.0844548,
+   "F_contact_low": 0.029986,
+   "F_shim_low": 0.0152655,
+   "margin_heaviest_low": 0.401967,
+   "margin_design_low": 0.629354,
+   "margin_heaviest_low_shim": 0.204637,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.244262,
+   "F_shim_nominal": 0.116164,
+   "F_contact_low": 0.0441781,
+   "F_shim_low": 0.0210009,
+   "margin_heaviest_low": 0.592214,
+   "margin_design_low": 0.927221,
+   "margin_heaviest_low_shim": 0.28152,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.161296,
+   "F_shim_nominal": 0.100589,
+   "F_contact_low": 0.0291693,
+   "F_shim_low": 0.0181851,
+   "margin_heaviest_low": 0.391019,
+   "margin_design_low": 0.612213,
+   "margin_heaviest_low_shim": 0.243774,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.18243,
+   "F_shim_nominal": 0.112096,
+   "F_contact_low": 0.0329995,
+   "F_shim_low": 0.0202686,
+   "margin_heaviest_low": 0.442362,
+   "margin_design_low": 0.6926,
+   "margin_heaviest_low_shim": 0.271704,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.436833,
+   "F_shim_nominal": 0.217498,
+   "F_contact_low": 0.0790762,
+   "F_shim_low": 0.0393386,
+   "margin_heaviest_low": 1.06003,
+   "margin_design_low": 1.65967,
+   "margin_heaviest_low_shim": 0.52734,
+   "meets": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "nominal": 77.7523,
+    "low": 33.0423
+   },
+   "F_contact_nominal": 0.467954,
+   "F_shim_nominal": 0.230384,
+   "F_contact_low": 0.0847253,
+   "F_shim_low": 0.0416727,
+   "margin_heaviest_low": 1.13576,
+   "margin_design_low": 1.77824,
+   "margin_heaviest_low_shim": 0.558628,
+   "meets": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x6 grub",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.346187,
+   "F_shim_nominal": 0.136609,
+   "F_contact_low": 0.15079,
+   "F_shim_low": 0.0594386,
+   "margin_heaviest_low": 2.02136,
+   "margin_design_low": 3.16481,
+   "margin_heaviest_low_shim": 0.796782,
+   "meets": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x10 grub",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.630141,
+   "F_shim_nominal": 0.23484,
+   "F_contact_low": 0.276027,
+   "F_shim_low": 0.102341,
+   "margin_heaviest_low": 3.70018,
+   "margin_design_low": 5.79332,
+   "margin_heaviest_low_shim": 1.37189,
+   "meets": true
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x6 grub",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.432002,
+   "F_shim_nominal": 0.211407,
+   "F_contact_low": 0.187926,
+   "F_shim_low": 0.0919437,
+   "margin_heaviest_low": 2.51917,
+   "margin_design_low": 3.94423,
+   "margin_heaviest_low_shim": 1.23252,
+   "meets": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x10 grub",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.831266,
+   "F_shim_nominal": 0.379626,
+   "F_contact_low": 0.361982,
+   "F_shim_low": 0.165173,
+   "margin_heaviest_low": 4.85242,
+   "margin_design_low": 7.59736,
+   "margin_heaviest_low_shim": 2.21417,
+   "meets": true
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x6 pan",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.284285,
+   "F_shim_nominal": 0.180563,
+   "F_contact_low": 0.123956,
+   "F_shim_low": 0.0786489,
+   "margin_heaviest_low": 1.66164,
+   "margin_design_low": 2.60161,
+   "margin_heaviest_low_shim": 1.0543,
+   "meets": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x8 pan",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.367405,
+   "F_shim_nominal": 0.230508,
+   "F_contact_low": 0.16098,
+   "F_shim_low": 0.100669,
+   "margin_heaviest_low": 2.15796,
+   "margin_design_low": 3.37868,
+   "margin_heaviest_low_shim": 1.34948,
+   "meets": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x6 pan",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.45094,
+   "F_shim_nominal": 0.316116,
+   "F_contact_low": 0.196154,
+   "F_shim_low": 0.137494,
+   "margin_heaviest_low": 2.62947,
+   "margin_design_low": 4.11693,
+   "margin_heaviest_low_shim": 1.84313,
+   "meets": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x8 pan",
+   "ampere_turns": {
+    "nominal": 190.522,
+    "low": 125.615
+   },
+   "F_contact_nominal": 0.561001,
+   "F_shim_nominal": 0.388103,
+   "F_contact_low": 0.244114,
+   "F_shim_low": 0.168845,
+   "margin_heaviest_low": 3.27239,
+   "margin_design_low": 5.12353,
+   "margin_heaviest_low_shim": 2.26339,
+   "meets": true
+  }
+ ],
+ "magnets_meeting_single": [
+  "P20_15_5V",
+  "mini_P10_10_6V"
+ ],
+ "force_vs_gap": [
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x10 grub",
+   "ampere_turns": 117.585,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.0471616,
+    0.0269126,
+    0.0183088,
+    0.0137147,
+    0.00905743,
+    0.00543986,
+    0.00371023,
+    0.00284609,
+    0.0019121,
+    0.00136618,
+    0.000733904
+   ],
+   "reach_mm": 0.0
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x10 grub",
+   "ampere_turns": 117.585,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.0556567,
+    0.0368072,
+    0.0271249,
+    0.0213231,
+    0.014815,
+    0.00916124,
+    0.00621544,
+    0.00468682,
+    0.00303733,
+    0.00211246,
+    0.0011023
+   ],
+   "reach_mm": 0.0
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x10 grub",
+   "ampere_turns": 117.585,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.30052,
+    0.16804,
+    0.112917,
+    0.0838547,
+    0.0547107,
+    0.0322873,
+    0.0215744,
+    0.0161828,
+    0.0103256,
+    0.00695499,
+    0.00327167
+   ],
+   "reach_mm": 0.223493
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x10 grub",
+   "ampere_turns": 117.585,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.388656,
+    0.249613,
+    0.18029,
+    0.139592,
+    0.0948245,
+    0.0568021,
+    0.0373237,
+    0.0273028,
+    0.0166283,
+    0.0108293,
+    0.00491014
+   ],
+   "reach_mm": 0.38105
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x10 grub",
+   "ampere_turns": 155.505,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.742232,
+    0.421547,
+    0.285409,
+    0.212681,
+    0.138518,
+    0.0794286,
+    0.0495708,
+    0.0340151,
+    0.0177802,
+    0.00986184,
+    0.00335003
+   ],
+   "reach_mm": 0.527721
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x10 grub",
+   "ampere_turns": 155.505,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.968476,
+    0.633323,
+    0.461942,
+    0.35917,
+    0.24296,
+    0.139281,
+    0.083455,
+    0.054803,
+    0.0269029,
+    0.0144451,
+    0.00480546
+   ],
+   "reach_mm": 0.809823
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x10 grub",
+   "ampere_turns": 77.7523,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.187734,
+    0.106132,
+    0.0717442,
+    0.05342,
+    0.0347639,
+    0.0199205,
+    0.0124275,
+    0.00852582,
+    0.00445557,
+    0.002471,
+    0.000839293
+   ],
+   "reach_mm": 0.144062
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x10 grub",
+   "ampere_turns": 77.7523,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.244262,
+    0.159423,
+    0.116164,
+    0.0902605,
+    0.0610066,
+    0.0349439,
+    0.0209265,
+    0.0137381,
+    0.00674205,
+    0.00361949,
+    0.00120394
+   ],
+   "reach_mm": 0.243615
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x10 grub",
+   "ampere_turns": 190.522,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.630141,
+    0.350929,
+    0.23484,
+    0.173818,
+    0.112933,
+    0.0666962,
+    0.0452349,
+    0.0348422,
+    0.0239681,
+    0.0176742,
+    0.0100498
+   ],
+   "reach_mm": 0.448542
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x10 grub",
+   "ampere_turns": 190.522,
+   "gaps_mm": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5,
+    2.0,
+    3.0
+   ],
+   "F": [
+    0.831266,
+    0.529016,
+    0.379626,
+    0.292544,
+    0.197603,
+    0.118349,
+    0.0789725,
+    0.05941,
+    0.039155,
+    0.0279949,
+    0.0153606
+   ],
+   "reach_mm": 0.794462
+  }
+ ],
+ "stack": [
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.0288005,
+   "F_lower": 1.83476e-05,
+   "margin_both": 0.193037,
+   "margin_lower": 0.000245952,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.0395522,
+   "F_lower": 4.9351e-05,
+   "margin_both": 0.265102,
+   "margin_lower": 0.000661558,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.0486561,
+   "F_lower": 0.000180782,
+   "margin_both": 0.326121,
+   "margin_lower": 0.00242341,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.0533075,
+   "F_lower": 0.000532026,
+   "margin_both": 0.357297,
+   "margin_lower": 0.00713188,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.0566065,
+   "F_lower": 0.00137496,
+   "margin_both": 0.379409,
+   "margin_lower": 0.0184316,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.0633359,
+   "F_lower": 0.00776029,
+   "margin_both": 0.424513,
+   "margin_lower": 0.104028,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.0335878,
+   "F_lower": 3.89274e-05,
+   "margin_both": 0.225124,
+   "margin_lower": 0.000521827,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.0463934,
+   "F_lower": 0.000114234,
+   "margin_both": 0.310955,
+   "margin_lower": 0.00153132,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.0584098,
+   "F_lower": 0.000444141,
+   "margin_both": 0.391496,
+   "margin_lower": 0.00595378,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.0655715,
+   "F_lower": 0.00128144,
+   "margin_both": 0.439497,
+   "margin_lower": 0.0171779,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.0712967,
+   "F_lower": 0.00312445,
+   "margin_both": 0.477871,
+   "margin_lower": 0.0418838,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.082763,
+   "F_lower": 0.013592,
+   "margin_both": 0.554725,
+   "margin_lower": 0.182202,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.017786,
+   "F_lower": 3.20401e-05,
+   "margin_both": 0.119212,
+   "margin_lower": 0.000429502,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.0238814,
+   "F_lower": 8.75576e-05,
+   "margin_both": 0.160067,
+   "margin_lower": 0.00117372,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.0293334,
+   "F_lower": 0.000306847,
+   "margin_both": 0.196609,
+   "margin_lower": 0.00411333,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.0322629,
+   "F_lower": 0.000816215,
+   "margin_both": 0.216244,
+   "margin_lower": 0.0109415,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.0343577,
+   "F_lower": 0.00193041,
+   "margin_both": 0.230285,
+   "margin_lower": 0.0258775,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.0385421,
+   "F_lower": 0.0109388,
+   "margin_both": 0.258331,
+   "margin_lower": 0.146636,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.0250742,
+   "F_lower": 6.43406e-05,
+   "margin_both": 0.168062,
+   "margin_lower": 0.000862494,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.0312915,
+   "F_lower": 0.000176354,
+   "margin_both": 0.209734,
+   "margin_lower": 0.00236406,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.0374818,
+   "F_lower": 0.000625128,
+   "margin_both": 0.251225,
+   "margin_lower": 0.00837993,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.0413226,
+   "F_lower": 0.00166375,
+   "margin_both": 0.276967,
+   "margin_lower": 0.0223028,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.0443996,
+   "F_lower": 0.00388939,
+   "margin_both": 0.297592,
+   "margin_lower": 0.0521378,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.0507273,
+   "F_lower": 0.0187027,
+   "margin_both": 0.340003,
+   "margin_lower": 0.250713,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.185483,
+   "F_lower": 5.52089e-05,
+   "margin_both": 1.24321,
+   "margin_lower": 0.000740082,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.253013,
+   "F_lower": 0.000174831,
+   "margin_both": 1.69584,
+   "margin_lower": 0.00234364,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.308746,
+   "F_lower": 0.000731365,
+   "margin_both": 2.06939,
+   "margin_lower": 0.00980405,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.336549,
+   "F_lower": 0.00227069,
+   "margin_both": 2.25575,
+   "margin_lower": 0.0304389,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.355991,
+   "F_lower": 0.00599223,
+   "margin_both": 2.38605,
+   "margin_lower": 0.0803267,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.395428,
+   "F_lower": 0.034373,
+   "margin_both": 2.65039,
+   "margin_lower": 0.460774,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.232082,
+   "F_lower": 0.00013784,
+   "margin_both": 1.55555,
+   "margin_lower": 0.00184776,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.322148,
+   "F_lower": 0.000475433,
+   "margin_both": 2.15922,
+   "margin_lower": 0.00637325,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.406433,
+   "F_lower": 0.00207646,
+   "margin_both": 2.72415,
+   "margin_lower": 0.0278353,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.456506,
+   "F_lower": 0.00625841,
+   "margin_both": 3.05976,
+   "margin_lower": 0.0838948,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.496622,
+   "F_lower": 0.0155738,
+   "margin_both": 3.32864,
+   "margin_lower": 0.208769,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.578131,
+   "F_lower": 0.069621,
+   "margin_both": 3.87496,
+   "margin_lower": 0.933279,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.127255,
+   "F_lower": 0.000107091,
+   "margin_both": 0.852934,
+   "margin_lower": 0.00143557,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.170769,
+   "F_lower": 0.000345665,
+   "margin_both": 1.14459,
+   "margin_lower": 0.00463369,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.20915,
+   "F_lower": 0.00138332,
+   "margin_both": 1.40185,
+   "margin_lower": 0.0185436,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.229474,
+   "F_lower": 0.0039016,
+   "margin_both": 1.53806,
+   "margin_lower": 0.0523015,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.243937,
+   "F_lower": 0.00950115,
+   "margin_both": 1.63501,
+   "margin_lower": 0.127364,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.272925,
+   "F_lower": 0.0553136,
+   "margin_both": 1.8293,
+   "margin_lower": 0.741487,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.214006,
+   "F_lower": 0.000255727,
+   "margin_both": 1.43439,
+   "margin_lower": 0.00342805,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.268561,
+   "F_lower": 0.000814574,
+   "margin_both": 1.80005,
+   "margin_lower": 0.0109195,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.323132,
+   "F_lower": 0.0032544,
+   "margin_both": 2.16582,
+   "margin_lower": 0.0436257,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.357253,
+   "F_lower": 0.00914436,
+   "margin_both": 2.39451,
+   "margin_lower": 0.122581,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.384988,
+   "F_lower": 0.0220306,
+   "margin_both": 2.58041,
+   "margin_lower": 0.295323,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.443695,
+   "F_lower": 0.11034,
+   "margin_both": 2.9739,
+   "margin_lower": 1.47912,
+   "ok": false,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.51945,
+   "F_lower": 6.42182e-05,
+   "margin_both": 3.48165,
+   "margin_lower": 0.000860853,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.653976,
+   "F_lower": 0.000225235,
+   "margin_both": 4.38332,
+   "margin_lower": 0.00301931,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.756304,
+   "F_lower": 0.000999911,
+   "margin_both": 5.06918,
+   "margin_lower": 0.0134039,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.804821,
+   "F_lower": 0.00315773,
+   "margin_both": 5.39437,
+   "margin_lower": 0.0423298,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.837852,
+   "F_lower": 0.00835692,
+   "margin_both": 5.61576,
+   "margin_lower": 0.112026,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.903001,
+   "F_lower": 0.0476117,
+   "margin_both": 6.05243,
+   "margin_lower": 0.638242,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.668125,
+   "F_lower": 0.00017933,
+   "margin_both": 4.47815,
+   "margin_lower": 0.00240394,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.845703,
+   "F_lower": 0.000655515,
+   "margin_both": 5.66839,
+   "margin_lower": 0.00878727,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.999108,
+   "F_lower": 0.00293134,
+   "margin_both": 6.69659,
+   "margin_lower": 0.039295,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 1.08575,
+   "F_lower": 0.00884244,
+   "margin_both": 7.27729,
+   "margin_lower": 0.118534,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 1.15321,
+   "F_lower": 0.0218917,
+   "margin_both": 7.72946,
+   "margin_lower": 0.293461,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 1.28597,
+   "F_lower": 0.0964367,
+   "margin_both": 8.61932,
+   "margin_lower": 1.29275,
+   "ok": false,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.561642,
+   "F_lower": 0.000136134,
+   "margin_both": 3.76444,
+   "margin_lower": 0.00182489,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.666845,
+   "F_lower": 0.000469986,
+   "margin_both": 4.46958,
+   "margin_lower": 0.00630023,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.751961,
+   "F_lower": 0.00194894,
+   "margin_both": 5.04007,
+   "margin_lower": 0.0261258,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.794523,
+   "F_lower": 0.00555011,
+   "margin_both": 5.32535,
+   "margin_lower": 0.0744001,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.823886,
+   "F_lower": 0.0135295,
+   "margin_both": 5.52216,
+   "margin_lower": 0.181365,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.880447,
+   "F_lower": 0.0779396,
+   "margin_both": 5.90126,
+   "margin_lower": 1.04479,
+   "ok": false,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 1.55202,
+   "F_lower": 0.000292463,
+   "margin_both": 10.4025,
+   "margin_lower": 0.0039205,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 1.70871,
+   "F_lower": 0.000935453,
+   "margin_both": 11.4528,
+   "margin_lower": 0.0125399,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 1.85262,
+   "F_lower": 0.00370772,
+   "margin_both": 12.4173,
+   "margin_lower": 0.0497026,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 1.93758,
+   "F_lower": 0.0103172,
+   "margin_both": 12.9867,
+   "margin_lower": 0.138303,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 2.00414,
+   "F_lower": 0.0245966,
+   "margin_both": 13.4329,
+   "margin_lower": 0.329721,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 2.13839,
+   "F_lower": 0.120139,
+   "margin_both": 14.3327,
+   "margin_lower": 1.61048,
+   "ok": false,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.130724,
+   "F_lower": 1.61489e-05,
+   "margin_both": 0.876185,
+   "margin_lower": 0.000216478,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.165015,
+   "F_lower": 5.67956e-05,
+   "margin_both": 1.10603,
+   "margin_lower": 0.000761353,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.191384,
+   "F_lower": 0.000252963,
+   "margin_both": 1.28276,
+   "margin_lower": 0.00339101,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.20401,
+   "F_lower": 0.000800502,
+   "margin_both": 1.36739,
+   "margin_lower": 0.0107308,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.212659,
+   "F_lower": 0.00212186,
+   "margin_both": 1.42537,
+   "margin_lower": 0.0284438,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.229897,
+   "F_lower": 0.0121347,
+   "margin_both": 1.5409,
+   "margin_lower": 0.162667,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.168088,
+   "F_lower": 4.51069e-05,
+   "margin_both": 1.12662,
+   "margin_lower": 0.000604664,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.213069,
+   "F_lower": 0.00016513,
+   "margin_both": 1.42811,
+   "margin_lower": 0.00221359,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.252054,
+   "F_lower": 0.000739505,
+   "margin_both": 1.68941,
+   "margin_lower": 0.00991316,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.274142,
+   "F_lower": 0.00223282,
+   "margin_both": 1.83746,
+   "margin_lower": 0.0299313,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.291379,
+   "F_lower": 0.00553227,
+   "margin_both": 1.95299,
+   "margin_lower": 0.0741608,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.325415,
+   "F_lower": 0.024414,
+   "margin_both": 2.18112,
+   "margin_lower": 0.327273,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.141358,
+   "F_lower": 3.42733e-05,
+   "margin_both": 0.947459,
+   "margin_lower": 0.000459439,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.168163,
+   "F_lower": 0.000118703,
+   "margin_both": 1.12713,
+   "margin_lower": 0.00159123,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.190121,
+   "F_lower": 0.000494664,
+   "margin_both": 1.2743,
+   "margin_lower": 0.00663104,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.201259,
+   "F_lower": 0.00141403,
+   "margin_both": 1.34896,
+   "margin_lower": 0.0189552,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.209033,
+   "F_lower": 0.00345836,
+   "margin_both": 1.40106,
+   "margin_lower": 0.0463598,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.224311,
+   "F_lower": 0.0200942,
+   "margin_both": 1.50346,
+   "margin_lower": 0.269366,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.393771,
+   "F_lower": 7.41718e-05,
+   "margin_both": 2.63928,
+   "margin_lower": 0.000994284,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.434447,
+   "F_lower": 0.000237772,
+   "margin_both": 2.91191,
+   "margin_lower": 0.00318737,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.472153,
+   "F_lower": 0.00094484,
+   "margin_both": 3.16464,
+   "margin_lower": 0.0126657,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.494486,
+   "F_lower": 0.00263322,
+   "margin_both": 3.31433,
+   "margin_lower": 0.0352987,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.512055,
+   "F_lower": 0.00628596,
+   "margin_both": 3.43209,
+   "margin_lower": 0.0842642,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.547695,
+   "F_lower": 0.0307942,
+   "margin_both": 3.67096,
+   "margin_lower": 0.412801,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.354087,
+   "F_lower": 0.000225564,
+   "margin_both": 2.37329,
+   "margin_lower": 0.00302371,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.512808,
+   "F_lower": 0.000635628,
+   "margin_both": 3.43713,
+   "margin_lower": 0.00852068,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.652438,
+   "F_lower": 0.00244664,
+   "margin_both": 4.37301,
+   "margin_lower": 0.0327975,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.724383,
+   "F_lower": 0.00737448,
+   "margin_both": 4.85523,
+   "margin_lower": 0.0988559,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.775283,
+   "F_lower": 0.019272,
+   "margin_both": 5.19639,
+   "margin_lower": 0.258344,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.878292,
+   "F_lower": 0.10997,
+   "margin_both": 5.88681,
+   "margin_lower": 1.47417,
+   "ok": false,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 grub",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.442463,
+   "F_lower": 0.000509618,
+   "margin_both": 2.96564,
+   "margin_lower": 0.00683151,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 grub",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.660346,
+   "F_lower": 0.00161152,
+   "margin_both": 4.42601,
+   "margin_lower": 0.0216026,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 grub",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.881286,
+   "F_lower": 0.00672593,
+   "margin_both": 5.90688,
+   "margin_lower": 0.090162,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 1.01928,
+   "F_lower": 0.0200993,
+   "margin_both": 6.8318,
+   "margin_lower": 0.269433,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 1.13276,
+   "F_lower": 0.0500981,
+   "margin_both": 7.59242,
+   "margin_lower": 0.671572,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 grub",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 1.36905,
+   "F_lower": 0.226163,
+   "margin_both": 9.17617,
+   "margin_lower": 3.03175,
+   "ok": true,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.214831,
+   "F_lower": 0.000408698,
+   "margin_both": 1.43992,
+   "margin_lower": 0.00547865,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.311249,
+   "F_lower": 0.00118618,
+   "margin_both": 2.08617,
+   "margin_lower": 0.0159009,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.401291,
+   "F_lower": 0.00439709,
+   "margin_both": 2.68968,
+   "margin_lower": 0.0589436,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.449448,
+   "F_lower": 0.0119897,
+   "margin_both": 3.01246,
+   "margin_lower": 0.160723,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.483097,
+   "F_lower": 0.0286589,
+   "margin_both": 3.23799,
+   "margin_lower": 0.384177,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.546686,
+   "F_lower": 0.162241,
+   "margin_both": 3.6642,
+   "margin_lower": 2.17486,
+   "ok": false,
+   "lifts_at_all": true
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 pan",
+   "total_length_mm": 6.0,
+   "gap_between_screws_mm": 6.0,
+   "F_both": 0.320782,
+   "F_lower": 0.000908205,
+   "margin_both": 2.15006,
+   "margin_lower": 0.0121746,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 pan",
+   "total_length_mm": 8.0,
+   "gap_between_screws_mm": 4.0,
+   "F_both": 0.444208,
+   "F_lower": 0.00272521,
+   "margin_both": 2.97734,
+   "margin_lower": 0.0365318,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 pan",
+   "total_length_mm": 10.0,
+   "gap_between_screws_mm": 2.0,
+   "F_both": 0.578642,
+   "F_lower": 0.0105528,
+   "margin_both": 3.87839,
+   "margin_lower": 0.141461,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.0,
+   "gap_between_screws_mm": 1.0,
+   "F_both": 0.667452,
+   "F_lower": 0.0294628,
+   "margin_both": 4.47364,
+   "margin_lower": 0.394953,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.5,
+   "gap_between_screws_mm": 0.5,
+   "F_both": 0.741725,
+   "F_lower": 0.0710901,
+   "margin_both": 4.97147,
+   "margin_lower": 0.952972,
+   "ok": false,
+   "lifts_at_all": false
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3 pan",
+   "total_length_mm": 11.9,
+   "gap_between_screws_mm": 0.1,
+   "F_both": 0.903651,
+   "F_lower": 0.360149,
+   "margin_both": 6.05679,
+   "margin_lower": 4.82785,
+   "ok": true,
+   "lifts_at_all": true
+  }
+ ],
+ "release": [
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000152421
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 5.26887e-05
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000242595
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 5.93376e-05
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.00857305
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.00296361
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.0136455
+  },
+  {
+   "magnet": "relay_coil_core",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.00333767
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000183965
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 6.18255e-05
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000273332
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 7.52404e-05
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.010347
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.0034775
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.0153742
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.00423217
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000171457
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 5.85059e-05
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000244708
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 7.36212e-05
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.00964359
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.0032908
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.0137642
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.0041411
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000171457
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 5.85059e-05
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.000244708
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 7.36212e-05
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.00964359
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.0032908
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.0137642
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.0041411
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.00019239
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x10 grub",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 6.42186e-05
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "bare",
+   "F_residual": 0.00028314
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x8 pan",
+   "steel": "zinc-plated carbon steel (class 4.8)",
+   "contact": "shim",
+   "F_residual": 7.97761e-05
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.0108208
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M2x10 grub",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.0036121
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "bare",
+   "F_residual": 0.0159259
+  },
+  {
+   "magnet": "P20_15_5V",
+   "screw": "M3x8 pan",
+   "steel": "hardened alloy steel (grub screws, class 12.9 / 45H)",
+   "contact": "shim",
+   "F_residual": 0.00448729
+  }
+ ],
+ "switching": [
+  {
+   "magnet": "relay_coil_core",
+   "inductance_H": 0.0423168,
+   "time_constant_ms": 0.604525,
+   "current_A": 0.08,
+   "stored_energy_mJ": 0.135414,
+   "release_ms_diode": 0.0707798,
+   "release_ms_diode_zener": 0.0234432
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "inductance_H": 0.187023,
+   "time_constant_ms": 2.67176,
+   "current_A": 0.08,
+   "stored_energy_mJ": 0.598474,
+   "release_ms_diode": 2.61583,
+   "release_ms_diode_zener": 0.64654
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "inductance_H": 0.0174541,
+   "time_constant_ms": 0.96967,
+   "current_A": 0.311111,
+   "stored_energy_mJ": 0.844691,
+   "release_ms_diode": 1.46386,
+   "release_ms_diode_zener": 0.302757
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "inductance_H": 0.0698163,
+   "time_constant_ms": 0.96967,
+   "current_A": 0.0777778,
+   "stored_energy_mJ": 0.211173,
+   "release_ms_diode": 1.0786,
+   "release_ms_diode_zener": 0.25479
+  },
+  {
+   "magnet": "P20_15_5V",
+   "inductance_H": 0.054297,
+   "time_constant_ms": 2.39194,
+   "current_A": 0.246696,
+   "stored_energy_mJ": 1.65223,
+   "release_ms_diode": 2.80203,
+   "release_ms_diode_zener": 0.648798
+  }
+ ],
+ "heating": [
+  {
+   "magnet": "relay_coil_core",
+   "power_W": 0.448,
+   "surface_mm2": 654.457,
+   "time_constant_s": 286.497,
+   "rise_continuous_K": 57.0448,
+   "rise_duty20_K": 11.409,
+   "rise_per_10s_pick_K": 1.99111
+  },
+  {
+   "magnet": "relay_coil_framed",
+   "power_W": 0.448,
+   "surface_mm2": 897.239,
+   "time_constant_s": 292.564,
+   "rise_continuous_K": 41.6091,
+   "rise_duty20_K": 8.32183,
+   "rise_per_10s_pick_K": 1.42222
+  },
+  {
+   "magnet": "mini_P10_10_6V",
+   "power_W": 1.74222,
+   "surface_mm2": 471.239,
+   "time_constant_s": 397.887,
+   "rise_continuous_K": 308.093,
+   "rise_duty20_K": 61.6185,
+   "rise_per_10s_pick_K": 7.74321
+  },
+  {
+   "magnet": "mini_P10_10_12V",
+   "power_W": 0.435556,
+   "surface_mm2": 471.239,
+   "time_constant_s": 397.887,
+   "rise_continuous_K": 77.0231,
+   "rise_duty20_K": 15.4046,
+   "rise_per_10s_pick_K": 1.9358
+  },
+  {
+   "magnet": "P20_15_5V",
+   "power_W": 1.3815,
+   "surface_mm2": 1570.8,
+   "time_constant_s": 541.923,
+   "rise_continuous_K": 73.2907,
+   "rise_duty20_K": 14.6581,
+   "rise_per_10s_pick_K": 1.35242
+  }
+ ],
+ "swing": [
+  {
+   "accel_mm_s2": 500.0,
+   "tether_mm": 5.0,
+   "pendulum_mm": 25.0,
+   "period_s": 0.317187,
+   "swing_at_stop_mm": 3.77273,
+   "seconds_to_under_1mm": 3.467,
+   "peak_load_factor": 1.0244
+  },
+  {
+   "accel_mm_s2": 500.0,
+   "tether_mm": 10.0,
+   "pendulum_mm": 30.0,
+   "period_s": 0.347461,
+   "swing_at_stop_mm": 5.1336,
+   "seconds_to_under_1mm": 4.523,
+   "peak_load_factor": 1.0307
+  },
+  {
+   "accel_mm_s2": 500.0,
+   "tether_mm": 15.0,
+   "pendulum_mm": 35.0,
+   "period_s": 0.375301,
+   "swing_at_stop_mm": 6.46226,
+   "seconds_to_under_1mm": 5.627,
+   "peak_load_factor": 1.03362
+  },
+  {
+   "accel_mm_s2": 500.0,
+   "tether_mm": 20.0,
+   "pendulum_mm": 40.0,
+   "period_s": 0.401213,
+   "swing_at_stop_mm": 7.61147,
+   "seconds_to_under_1mm": 6.438,
+   "peak_load_factor": 1.03432
+  },
+  {
+   "accel_mm_s2": 500.0,
+   "tether_mm": 40.0,
+   "pendulum_mm": 60.0,
+   "period_s": 0.491384,
+   "swing_at_stop_mm": 10.4812,
+   "seconds_to_under_1mm": 9.159,
+   "peak_load_factor": 1.02888
+  },
+  {
+   "accel_mm_s2": 1500.0,
+   "tether_mm": 5.0,
+   "pendulum_mm": 25.0,
+   "period_s": 0.317187,
+   "swing_at_stop_mm": 7.97528,
+   "seconds_to_under_1mm": 5.28533,
+   "peak_load_factor": 1.09814
+  },
+  {
+   "accel_mm_s2": 1500.0,
+   "tether_mm": 10.0,
+   "pendulum_mm": 30.0,
+   "period_s": 0.347461,
+   "swing_at_stop_mm": 9.38299,
+   "seconds_to_under_1mm": 6.15533,
+   "peak_load_factor": 1.09423
+  },
+  {
+   "accel_mm_s2": 1500.0,
+   "tether_mm": 15.0,
+   "pendulum_mm": 35.0,
+   "period_s": 0.375301,
+   "swing_at_stop_mm": 10.4885,
+   "seconds_to_under_1mm": 7.02233,
+   "peak_load_factor": 1.08632
+  },
+  {
+   "accel_mm_s2": 1500.0,
+   "tether_mm": 20.0,
+   "pendulum_mm": 40.0,
+   "period_s": 0.401213,
+   "swing_at_stop_mm": 11.368,
+   "seconds_to_under_1mm": 7.71933,
+   "peak_load_factor": 1.07746
+  },
+  {
+   "accel_mm_s2": 1500.0,
+   "tether_mm": 40.0,
+   "pendulum_mm": 60.0,
+   "period_s": 0.491384,
+   "swing_at_stop_mm": 13.5919,
+   "seconds_to_under_1mm": 10.2133,
+   "peak_load_factor": 1.05727
+  }
+ ],
+ "peel_rigid_mount_m_s2": 2.4525
+}

@@ -1,0 +1,478 @@
+{
+ "name": "pinch_bracket_frame",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "front",
+ "_frame": "spec (x, y, z) = SolidWorks (X, Y, Z): origin O on the robot plate's front face at its top edge, +X right seen from the boards, +Y up, +Z toward the boards; back face Z = FRAME_GAP",
+ "_rev": "rev 2.1 (2026-11-05): PIN_D 2.50; Mega holes from Tico's Elegoo measurements; M2 screws + back-face hex nut pockets; Mega standoffs 4.0 (base 6.0, neck 4.4 x 2.5); left edge -40.8; lower rail 8.5",
+ "_members": "member outlines and Mega hole positions are fixed sketch dimensions (literal numbers); the request's Global Variables drive thickness, heights, holes, pins and the PCA / clip-hole patterns",
+ "params": {
+  "FRAME_T": 3.0,
+  "FRAME_GAP": 3.3,
+  "MEMBER_W": 8.0,
+  "LOWER_RAIL_W": 8.5,
+  "SO_H": 5.0,
+  "MEGA_SO_H": 4.0,
+  "HX": 34.88,
+  "JOINT_Y": 5.3,
+  "LOCK_DROP": 5.76,
+  "M3_CLR": 3.6,
+  "MEGA_SO_D": 6.0,
+  "MEGA_NECK_D": 4.4,
+  "MEGA_NECK_H": 2.5,
+  "M2_CLR": 2.6,
+  "M2_NUT_AF": 4.3,
+  "M2_NUT_D": 2.5,
+  "PCA_SO_D": 5.0,
+  "PCA_HP_X": 55.88,
+  "PCA_HP_Y": 19.05,
+  "PCA_CY": 11.855,
+  "PIN_D": 2.5,
+  "PIN_L": 2.9,
+  "PIN_CH": 0.6,
+  "PCA_HOLE": 2.49,
+  "PLATE_T": 2.0,
+  "MEGA_HOLE": 3.43,
+  "MEGA_W": 101.79,
+  "MEGA_H": 53.49
+ },
+ "features": [
+  {
+   "id": "UpperRail",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "rect": {
+     "w": 84.17,
+     "h": "MEMBER_W",
+     "cx": 1.285,
+     "cy": -13
+    }
+   }
+  },
+  {
+   "id": "LeftColumn",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "rect": {
+     "w": 16.3,
+     "h": 41.5,
+     "cx": -32.65,
+     "cy": 3.75
+    }
+   }
+  },
+  {
+   "id": "RightColumn",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "rect": {
+     "w": 15.38,
+     "h": 41.5,
+     "cx": 32.19,
+     "cy": 3.75
+    }
+   }
+  },
+  {
+   "id": "TopTie",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "rect": {
+     "w": 49.0,
+     "h": 4.0,
+     "cx": 0,
+     "cy": 22.5
+    }
+   }
+  },
+  {
+   "id": "RightStrut",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "polygon": [
+     [
+      34.84,
+      -9
+     ],
+     [
+      42.84,
+      -9
+     ],
+     [
+      50.28,
+      -65.3
+     ],
+     [
+      42.28,
+      -65.3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "LeftUpright",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "rect": {
+     "w": 8.92,
+     "h": 40.3,
+     "cx": -36.34,
+     "cy": -37.15
+    }
+   }
+  },
+  {
+   "id": "LowerRail",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FRAME_T",
+   "profile": {
+    "rect": {
+     "w": 91.08,
+     "h": "LOWER_RAIL_W",
+     "cx": 4.74,
+     "cy": "-65.3 + LOWER_RAIL_W / 2"
+    }
+   },
+   "_note": "bottom edge fixed at Y -65.3; LOWER_RAIL_W moves the top edge"
+  },
+  {
+   "id": "MegaStandoffs",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "MEGA_SO_H - MEGA_NECK_H",
+   "profile": [
+    {
+     "circle": {
+      "d": "MEGA_SO_D",
+      "cx": -36.605,
+      "cy": -61.265
+     }
+    },
+    {
+     "circle": {
+      "d": "MEGA_SO_D",
+      "cx": -35.545,
+      "cy": -13.035
+     }
+    },
+    {
+     "circle": {
+      "d": "MEGA_SO_D",
+      "cx": 39.355,
+      "cy": -13.045
+     }
+    },
+    {
+     "circle": {
+      "d": "MEGA_SO_D",
+      "cx": 45.575,
+      "cy": -61.225
+     }
+    }
+   ]
+  },
+  {
+   "id": "MegaNecks",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T + MEGA_SO_H - MEGA_NECK_H"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "MEGA_NECK_H",
+   "profile": [
+    {
+     "circle": {
+      "d": "MEGA_NECK_D",
+      "cx": -36.605,
+      "cy": -61.265
+     }
+    },
+    {
+     "circle": {
+      "d": "MEGA_NECK_D",
+      "cx": -35.545,
+      "cy": -13.035
+     }
+    },
+    {
+     "circle": {
+      "d": "MEGA_NECK_D",
+      "cx": 39.355,
+      "cy": -13.045
+     }
+    },
+    {
+     "circle": {
+      "d": "MEGA_NECK_D",
+      "cx": 45.575,
+      "cy": -61.225
+     }
+    }
+   ]
+  },
+  {
+   "id": "PcaStandoffs",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "SO_H",
+   "profile": [
+    {
+     "circle": {
+      "d": "PCA_SO_D",
+      "cx": "-PCA_HP_X / 2",
+      "cy": "PCA_CY - PCA_HP_Y / 2"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "PCA_HP_X",
+       "dy": "PCA_HP_Y"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PcaPins",
+   "op": "extrude",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T + SO_H"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "PIN_L",
+   "profile": [
+    {
+     "circle": {
+      "d": "PIN_D",
+      "cx": "-PCA_HP_X / 2",
+      "cy": "PCA_CY - PCA_HP_Y / 2"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "PCA_HP_X",
+       "dy": "PCA_HP_Y"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "PinChamfer",
+   "op": "chamfer",
+   "distance": "PIN_CH",
+   "edges": {
+    "type": "circle",
+    "at": "zmax"
+   }
+  },
+  {
+   "id": "ClipHoles",
+   "op": "cut",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "M3_CLR",
+      "cx": "-HX",
+      "cy": "JOINT_Y"
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": "2 * HX",
+       "dy": 0
+      }
+     }
+    }
+   ],
+   "_note": "joint holes (Y +JOINT_Y); the lock holes are ClipLockHoles: one sketch each, so the sign-change flex cases (JOINT_Y -5.3, LOCK_DROP -5.76) never overlap two circles in one sketch"
+  },
+  {
+   "id": "ClipLockHoles",
+   "op": "cut",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "M3_CLR",
+      "cx": "-HX",
+      "cy": "-LOCK_DROP"
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": "2 * HX",
+       "dy": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "MegaHoles",
+   "op": "cut",
+   "plane": {
+    "z": "FRAME_GAP + FRAME_T + MEGA_SO_H"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "M2_CLR",
+      "cx": -36.605,
+      "cy": -61.265
+     }
+    },
+    {
+     "circle": {
+      "d": "M2_CLR",
+      "cx": -35.545,
+      "cy": -13.035
+     }
+    },
+    {
+     "circle": {
+      "d": "M2_CLR",
+      "cx": 39.355,
+      "cy": -13.045
+     }
+    },
+    {
+     "circle": {
+      "d": "M2_CLR",
+      "cx": 45.575,
+      "cy": -61.225
+     }
+    }
+   ]
+  },
+  {
+   "id": "MegaNutPockets",
+   "op": "cut",
+   "plane": {
+    "z": "FRAME_GAP"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "M2_NUT_D",
+   "profile": [
+    {
+     "hex": {
+      "af": "M2_NUT_AF",
+      "cx": -36.605,
+      "cy": -61.265,
+      "flat": "u"
+     }
+    },
+    {
+     "hex": {
+      "af": "M2_NUT_AF",
+      "cx": -35.545,
+      "cy": -13.035,
+      "flat": "u"
+     }
+    },
+    {
+     "hex": {
+      "af": "M2_NUT_AF",
+      "cx": 39.355,
+      "cy": -13.045,
+      "flat": "u"
+     }
+    },
+    {
+     "hex": {
+      "af": "M2_NUT_AF",
+      "cx": 45.575,
+      "cy": -61.225,
+      "flat": "u"
+     }
+    }
+   ],
+   "_note": "M2 nut pockets open on the back face, flats parallel to X"
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "MMGS"
+  },
+  "material": "PLA",
+  "title_block": {
+   "description": "PINCH BRACKET FRAME"
+  },
+  "fab": {
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-Z",
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none"
+  },
+  "after_build": {
+   "leave_open": "part"
+  }
+ }
+}

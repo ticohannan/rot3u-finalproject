@@ -1,0 +1,22 @@
+[project]
+name = "magpick"
+version = "0.1.0"
+description = "Electromagnet pick-up of stackable checkers by a screw in the tip: weights, field simulation, tether, heating, drive (DD-MAG)"
+authors = [{ name = "Tico Hannan" }]
+license = { text = "BSD-3-Clause" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7", "pandas>=2.0"]
+
+[project.optional-dependencies]
+notebooks = ["jupyterlab", "nbformat", "nbclient", "ipykernel"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["magpick"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,62 @@
+{
+ "origin": "spec",
+ "spec_only": true,
+ "name": "gripper_camera_bracket",
+ "kit_version": "0.17.3",
+ "spec": {
+  "file": "gripper_camera_bracket.json",
+  "sha256": "96ff02daec5fecd43e124c3464761fb7ff991112d4cb86ac42150f6ace47ae4e",
+  "overrides": {}
+ },
+ "files": {
+  "step": "gripper_camera_bracket.step",
+  "stl": "gripper_camera_bracket.stl",
+  "3mf": "gripper_camera_bracket.3mf"
+ },
+ "tessellation": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "triangles": 6092
+ },
+ "orient": {
+  "down": "-Z",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "unit": "millimeter",
+ "solid_volume_mm3": 2723.008,
+ "mesh": {
+  "triangles": 6092,
+  "min": [
+   -9.0,
+   -15.575,
+   0.0
+  ],
+  "max": [
+   18.92,
+   15.575,
+   31.5
+  ],
+  "size": [
+   27.92,
+   31.15,
+   31.5
+  ],
+  "volume_mm3": 2722.986,
+  "longest_edge_mm": 31.5913,
+  "bed_contact_mm2": 424.07
+ },
+ "checks": [
+  {
+   "check": "mesh_vs_solid",
+   "ok": true,
+   "detail": "mesh 2722.986 mm3 vs solid 2723.008 (limit \u00b10.5 %)"
+  },
+  {
+   "check": "solid_vs_reference",
+   "ok": true,
+   "detail": "solid 2723.008 mm3 vs reference 2723.008 (-0.000%, limit \u00b10.5 %)"
+  }
+ ],
+ "ok": true
+}

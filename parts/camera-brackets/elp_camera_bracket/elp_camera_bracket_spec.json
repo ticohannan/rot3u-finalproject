@@ -1,0 +1,293 @@
+{
+ "name": "elp_camera_bracket",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "top",
+ "_frame": "spec (x, y, z) = SolidWorks (X, -Z, Y): spec x toward the fingertips, spec z up (SW +Y), spec y = -SW Z",
+ "_rev": "rev 1.4 (2026-11-04): ELP-USBFHD01M-L21 on the MG996R gripper servo; adapted from gripper_camera_bracket rev 2.1. CableSlot is blind PT (plate only) so it never reaches the gusset; BW, BH, PCB_HOLE, CONN_*, LENS_FWD drive nothing",
+ "params": {
+  "T": 3.0,
+  "PT": 2.4,
+  "PITCH": 10.0,
+  "HOLE_M3": 3.4,
+  "SERVO_FRONT": 10.045,
+  "GAP": 2.105,
+  "PX0": "SERVO_FRONT + GAP",
+  "SERVO_END": 4.4,
+  "TAB_IN_GAP": 1.0,
+  "TAB_OUT": 9.0,
+  "GUS": 7.0,
+  "LZ": 21.0,
+  "PL_BELOW": 21.0,
+  "PL_ABOVE": 17.6,
+  "PL_W": 35.2,
+  "SLOT_W": 21.5,
+  "SLOT_D": 27.6,
+  "BW": 38.0,
+  "BH": 38.0,
+  "HP_Z": 28.15,
+  "HP_Y": 28.15,
+  "HOLE_EDGE": 5.0,
+  "PCB_T": 1.58,
+  "BOSS_D": 5.0,
+  "BOSS_L": 3.6,
+  "CAM_HOLE": 2.6,
+  "NUT_AF": 4.3,
+  "NUT_D": 1.8,
+  "LEDGE_H": "PCB_T - 0.2",
+  "FIL": 1.0,
+  "PCB_HOLE": 2.32,
+  "CONN_H": 9.4,
+  "CONN_L": 10.04,
+  "CONN_W": 4.7,
+  "LENS_FWD": 16.16
+ },
+ "features": [
+  {
+   "id": "Tab",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "PX0 + PT + PITCH / 2 + 4",
+     "h": "TAB_OUT + SERVO_END - TAB_IN_GAP",
+     "cx": "(PX0 + PT - PITCH / 2 - 4) / 2",
+     "cy": "(SERVO_END - TAB_IN_GAP - TAB_OUT) / 2"
+    }
+   },
+   "depth": "T"
+  },
+  {
+   "id": "Plate",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0"
+   },
+   "profile": {
+    "rect": {
+     "w": "PL_W",
+     "h": "PL_BELOW + PL_ABOVE",
+     "cx": 0,
+     "cy": "LZ + (PL_ABOVE - PL_BELOW) / 2"
+    }
+   },
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "PT"
+  },
+  {
+   "id": "Gusset",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "-(TAB_OUT - T)"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "PX0 - GUS",
+       "T"
+      ],
+      [
+       "PX0",
+       "T"
+      ],
+      [
+       "PX0",
+       "T + GUS"
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "T"
+  },
+  {
+   "id": "Holes",
+   "op": "cut",
+   "plane": {
+    "z": "T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "HOLE_M3",
+      "cx": "-PITCH / 2",
+      "cy": 0
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": "PITCH",
+       "dy": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "CableSlot",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT"
+   },
+   "extent": "blind",
+   "profile": [
+    {
+     "rect": {
+      "w": "SLOT_W",
+      "h": "SLOT_D",
+      "cx": 0,
+      "cy": "LZ + PL_ABOVE - SLOT_D / 2"
+     }
+    }
+   ],
+   "dir": "-n",
+   "depth": "PT"
+  },
+  {
+   "id": "Bosses",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "BOSS_D",
+      "cx": "-HP_Z / 2",
+      "cy": "LZ + HP_Y / 2"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "HP_Z",
+       "dy": "-HP_Y"
+      }
+     }
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "BOSS_L"
+  },
+  {
+   "id": "Ledge",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT"
+   },
+   "profile": {
+    "rect": {
+     "w": "PL_W",
+     "h": "PL_BELOW - HP_Y / 2 - HOLE_EDGE",
+     "cx": 0,
+     "cy": "LZ - PL_BELOW + (PL_BELOW - HP_Y / 2 - HOLE_EDGE) / 2"
+    }
+   },
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "BOSS_L + LEDGE_H"
+  },
+  {
+   "id": "CamHoles",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT + BOSS_L + LEDGE_H"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "CAM_HOLE",
+      "cx": "-HP_Z / 2",
+      "cy": "LZ + HP_Y / 2"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "HP_Z",
+       "dy": "-HP_Y"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NutPockets",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0"
+   },
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "NUT_D",
+   "profile": [
+    {
+     "hex": {
+      "af": "NUT_AF",
+      "cx": "-HP_Z / 2",
+      "cy": "LZ + HP_Y / 2",
+      "flat": "u"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "HP_Z",
+       "dy": "-HP_Y"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fillet",
+   "op": "fillet",
+   "radius": "FIL",
+   "edges": {
+    "type": "line",
+    "parallel": "Y",
+    "near": [
+     "PX0",
+     0,
+     "T"
+    ],
+    "count": 1
+   }
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "MMGS"
+  },
+  "material": "PLA",
+  "title_block": {
+   "description": "ELP CAMERA BRACKET"
+  },
+  "fab": {
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-Y",
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none"
+  },
+  "after_build": {
+   "leave_open": "part"
+  }
+ }
+}

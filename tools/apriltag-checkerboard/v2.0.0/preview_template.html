@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkers play mat v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: workshop drawing, plain and exact; numbers first.
+   IDEA: the mat on a cutting table under a desk lamp, the arm reaching across it.
+   PICTURE: live 3D arm over the printed mat, near and far picks.
+   COLOUR and TYPE: graphite table, paper white, checker red accent; Barlow Condensed titles, Barlow text.
+   LAYOUT: 3D view full width at top, readout beside it; then mat, pages, camera, numbers, steps. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f2ee,#1b1d1f);--ink:light-dark(#1b1d1f,#ecebe7);--mute:light-dark(#5d6166,#a5a9ad);--card:light-dark(#ffffff,#25282b);--line:light-dark(#d9d6cf,#3a3e42);--red:#d62728;--table:light-dark(#2a2d30,#111315)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,4.4vw,50px)}h2{font-size:30px;margin-top:.2em}
+p{max-width:70ch}
+.band{padding:clamp(24px,3.5vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;margin:0 0 18px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;background:var(--table);border-radius:10px;overflow:hidden}
+#view{position:relative;min-height:480px;height:62vh;max-height:680px;background:var(--table)}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:#cfd3d6;font-size:15px}
+.read{padding:18px;color:#ecebe7;background:#202326;display:flex;flex-direction:column;gap:12px}
+.read h3{font:600 22px/1.1 "Barlow Condensed",sans-serif;margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:500 15px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #4a4f54;background:#2c3034;color:#ecebe7;cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible{outline:3px solid #8fd3ff;outline-offset:2px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:15px}
+dt{color:#a5a9ad}dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{font-size:13px;color:#a5a9ad;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:24px;align-items:start}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+figure img{width:100%;height:auto;display:block;border-radius:4px;background:#fff}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:8px 0 24px}
+.kpi{border-top:3px solid var(--ink);padding-top:8px}
+.kpi b{display:block;font:700 clamp(26px,3vw,36px)/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kpi span{color:var(--mute);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+ol{padding-left:1.3em;max-width:75ch}li{margin:.35em 0}
+code{font-size:14px;overflow-wrap:anywhere}
+@media(max-width:900px){.stage{grid-template-columns:1fr}#view{height:56vh;min-height:360px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<section class="band"><div class="wrap">
+<h1>Every square is in reach with the board {{ROB_LO}}–{{ROB_HI}} mm from the base</h1>
+<p class="lead">Checkers play mat v2 for Sir Pinch-a-lot: 8 × 8 board of 25 mm squares, 11 + 11 storage slots, 4 corner tags (40 mm) and 56 small tags (14 mm). Put the board's near edge {{NEAR_EDGE}} mm from the base axis. Drag to turn the view, scroll or pinch to zoom.</p>
+<div class="stage">
+ <div id="view"><div id="wait">Loading the 3D view…</div></div>
+ <div class="read">
+  <div class="btns" role="group" aria-label="Pose">
+   <button id="b-near" aria-pressed="true">Near pick</button>
+   <button id="b-far" aria-pressed="false">Far pick</button>
+   <button id="b-slot" aria-pressed="false">Storage</button>
+   <button id="b-view" aria-pressed="false">Look</button>
+  </div>
+  <h3 id="r-title"></h3>
+  <dl id="r-dl"></dl>
+  <p class="note">Base frame: origin on the base axis at table level, x toward the human, y to the robot's left. Grey: arm in the approach pose 55 mm higher. Magenta: camera and its field of view as mounted now.</p>
+ </div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="kpis">
+ <div class="kpi"><b>{{WIN_LO}}–{{WIN_HI}} mm</b><span>near edge from the base axis where every dark square can be picked (2° inside each joint range)</span></div>
+ <div class="kpi"><b>{{ROB_LO}}–{{ROB_HI}} mm</b><span>the same with every pick still working 8 mm off in each direction</span></div>
+ <div class="kpi"><b>139–325 mm</b><span>grasp point from the base axis, nearest to farthest dark square</span></div>
+ <div class="kpi"><b>−70° to −35°</b><span>steepest usable gripper pitch, near rows to the far corner</span></div>
+</div>
+<div class="grid2">
+ <figure><img src="IMG_MAT" alt="The whole play mat: board, storage columns either side, four corner tags with arrows, small tags in every light square"><figcaption>The assembled mat, 340 × 384 mm. The robot sits below this picture, on the center line. Grey dashed circles are storage slots; L2 and R1 are crossed out because the arm cannot reach them.</figcaption></figure>
+ <figure><img src="IMG_PAGES" alt="The four US Letter pages with dashed fold lines"><figcaption>Four landscape US Letter pages. Nothing is printed within 0.5 in of a page edge. Fold the strip outside each dashed line to the back, butt the folds together, tape on the back. Seams run along square edges, so no tag or slot is cut.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Tilt the camera about 20° toward the jaw tips</h2>
+<p>The camera looks parallel to the gripper today. At the approach pose, 55 mm above the piece, the target square is then below the picture for 17 of the 32 squares. A separate look pose (camera aimed at the square from 110 mm) works for 29 squares. Turning the camera 20° toward the jaw tips keeps the target in the picture on every approach and makes the look pose reachable everywhere.</p>
+<div class="scroll"><table class="stack" id="tilt"><thead><tr><th>Camera tilt</th><th class="n">Target in view at approach</th><th class="n">Fewest small tags readable at approach</th><th class="n">Look pose reachable</th><th class="n">Fewest small tags from the look pose</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="color:var(--mute)">A tag counts when its shortest side is at least 18 px in a 640 × 480 picture (ELP lens model, f 460 px). Pieces standing on the board, which hide some tags, are not modeled.</p>
+<div class="grid2" style="margin-top:18px">
+ <figure><img src="IMG_CAM" alt="Simulated camera pictures at the near and far approach, camera as mounted and tilted 20 degrees"><figcaption>Simulated camera pictures at the approach pose. Red circle: the target square. Top: near pick; bottom: far pick. Left: as mounted; right: tilted 20°.</figcaption></figure>
+ <figure><img src="IMG_REACH" alt="Top view of the steepest usable gripper pitch over the table with the mat drawn on it"><figcaption>Steepest usable gripper pitch for a pick, seen from above. Dotted arcs at 130 and 330 mm from the base axis bound the pickable band.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+<div>
+<h2>What the tags are for</h2>
+<ul>
+ <li><b>Corner tags 0–3</b> (40 mm, 10 mm white border, centers 40 mm out from each board corner along both edges, the same IDs and places as the v1 board and the team's vision code). They find the board from far away. No single reachable pose reads all four: the far pair 0 and 1 read together, the near tags 2 and 3 each need the base turned toward them.</li>
+ <li><b>Small tags 200–255</b> (14 mm, 3.5 mm white border) in every light square and every storage cell without a slot. Pieces only ever stand on dark squares and slots, so these stay uncovered. Any picture with four or more of them gives the board's pose, from up close.</li>
+ <li>Every tag keeps a white border of two tag cells; no tag corner touches a dark square or another tag.</li>
+</ul>
+</div>
+<div>
+<h2>Print and assemble</h2>
+<ol>
+ <li>Print <code>checkers_board_v2.pdf</code> from Adobe Reader at 100 % (actual size). The bar under the board must measure 100 mm.</li>
+ <li>On each page, fold the strip outside every dashed line to the back.</li>
+ <li>Lay the pages out by the labels in their corners, butt the folds, and tape on the back.</li>
+ <li>Tape the mat to the 9.25 mm plexiglass, center line on the base axis, near board edge {{NEAR_EDGE}} mm from the axis.</li>
+ <li>Tag positions, squares and slots, each with its page, are in <code>checkers_board_v2.json</code>.</li>
+</ol>
+</div>
+</div></section>
+
+<script>const DATA=/*DATA*/;</script>
+<script>
+{
+const t=document.querySelector('#tilt tbody');
+t.innerHTML=Object.entries(DATA.tilt).map(([b,v])=>`<tr><td>${(+b).toFixed(0)}°${+b===0?' (as mounted)':''}</td><td class="n">${v.target_in_view_at_approach} / 32</td><td class="n">${v.min_tags_at_approach}</td><td class="n">${v.look_pose_found} / 32</td><td class="n">${v.min_tags_at_look??'–'}</td></tr>`).join('');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const host=document.getElementById('view');
+const R=['#888d92','#4c78a8','#4c78a8','#f58518','#f58518','#54a24b'];
+const names=['base','shoulder','elbow','wrist','roll'];
+let scene,cam,ren,ctl,armGroup;
+function setRead(key){
+ const p=DATA.poses[key];
+ document.getElementById('r-title').textContent=p.label;
+ const g=p.grasp;
+ const rows=[['Grasp x, y, z',`${g[0].toFixed(0)}, ${g[1].toFixed(0)}, ${g[2].toFixed(0)} mm`],['From base axis',`${p.r.toFixed(0)} mm`],['Gripper pitch',`${p.pitch}°`]]
+  .concat(p.q.slice(0,4).map((v,i)=>[names[i],`${v.toFixed(0)}°`]));
+ const dl=document.getElementById('r-dl');dl.innerHTML='';
+ for(const [k,v] of rows){const dt=document.createElement('dt');dt.textContent=k;const dd=document.createElement('dd');dd.textContent=v;dl.append(dt,dd);}
+ for(const b of document.querySelectorAll('.btns button'))b.setAttribute('aria-pressed',b.id==='b-'+key);
+}
+if(!window.THREE){document.getElementById('wait').textContent='The 3D view needs three.js from cdnjs; the pictures below show the same poses.';}
+else{
+ document.getElementById('wait').remove();
+ scene=new THREE.Scene();
+ cam=new THREE.PerspectiveCamera(40,1,5,5000);cam.up.set(0,0,1);cam.position.set(-260,-420,420);
+ ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));ren.setClearColor(0x16181a);
+ host.appendChild(ren.domElement);
+ ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(200,0,40);ctl.update();
+ scene.add(new THREE.HemisphereLight(0xffffff,0x444444,0.9));const sun=new THREE.DirectionalLight(0xffffff,0.6);sun.position.set(-200,-300,600);scene.add(sun);
+ const L=DATA.layout,[X0,Y0,X1,Y1]=L.bbox;
+ const table=new THREE.Mesh(new THREE.PlaneGeometry(1100,900),new THREE.MeshLambertMaterial({color:0x3b3f43}));table.position.set(180,0,-0.2);scene.add(table);
+ const plex=new THREE.Mesh(new THREE.BoxGeometry(X1-X0+20,Y1-Y0+20,L.z),new THREE.MeshLambertMaterial({color:0x9fc4cf,transparent:true,opacity:.5}));
+ plex.position.set((X0+X1)/2+L.d,(Y0+Y1)/2,L.z/2-0.1);scene.add(plex);
+ new THREE.TextureLoader().load(document.querySelector('figure img').src,tex=>{
+  tex.anisotropy=8;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(Y1-Y0,X1-X0),new THREE.MeshBasicMaterial({map:tex}));
+  m.rotation.z=-Math.PI/2;m.position.set((X0+X1)/2+L.d,(Y0+Y1)/2,L.z+0.05);scene.add(m);});
+ const base=new THREE.Mesh(new THREE.CylinderGeometry(72,72,100,40),new THREE.MeshLambertMaterial({color:0x6b7075,transparent:true,opacity:.6}));
+ base.rotation.x=Math.PI/2;base.position.set(0,0,50);scene.add(base);
+ const ax=new THREE.AxesHelper(80);ax.position.set(0,0,101);scene.add(ax);
+ const prof=[[0,0],[12.5,0],[12.5,12],[10.5,12],[2,22.13],[0,22.13]].map(([r,h])=>new THREE.Vector2(r,h));
+ const pieceGeo=new THREE.LatheGeometry(prof,40);
+ const F=[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]];
+ function armMesh(p,ghost){
+  const g=new THREE.Group();
+  if(!ghost){for(const b of p.boxes){
+   const pos=[];for(const f of F){for(const i of [f[0],f[1],f[2],f[0],f[2],f[3]])pos.push(...b.c[i]);}
+   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.computeVertexNormals();
+   g.add(new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:R[b.k],transparent:true,opacity:.62,side:THREE.DoubleSide,depthWrite:false})));
+   const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo),new THREE.LineBasicMaterial({color:0x111111,transparent:true,opacity:.35}));g.add(e);}}
+  const pts=p.joints.map(v=>new THREE.Vector3(...v));
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:ghost?0xbbbbbb:0xffffff})));
+  if(!ghost){
+   const c=new THREE.Vector3(...p.cam),Rm=p.cam_R,f=DATA.f,[w,h]=DATA.size,lines=[];
+   for(const [u,v] of [[0,0],[w,0],[w,h],[0,h]]){
+    const d=[(u-w/2)/f,(v-h/2)/f,1],dir=new THREE.Vector3(Rm[0][0]*d[0]+Rm[0][1]*d[1]+Rm[0][2]*d[2],Rm[1][0]*d[0]+Rm[1][1]*d[1]+Rm[1][2]*d[2],Rm[2][0]*d[0]+Rm[2][1]*d[1]+Rm[2][2]*d[2]);
+    let t=dir.z<-1e-3?(L.z+0.3-c.z)/dir.z:160;t=Math.min(t,600);lines.push(c.clone(),c.clone().add(dir.multiplyScalar(t)));}
+   const fr=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(lines.concat([lines[1],lines[3],lines[3],lines[5],lines[5],lines[7],lines[7],lines[1]])),new THREE.LineBasicMaterial({color:0xff4fd8}));
+   g.add(fr);
+   const cs=new THREE.Mesh(new THREE.SphereGeometry(4,12,8),new THREE.MeshBasicMaterial({color:0xff4fd8}));cs.position.copy(c);g.add(cs);
+   if(p.piece){const pc=new THREE.Mesh(pieceGeo,new THREE.MeshLambertMaterial({color:0xd62728}));pc.rotation.x=Math.PI/2;pc.position.set(p.piece[0],p.piece[1],L.z);g.add(pc);}
+   if(p.approach)g.add(armMesh(p.approach,true));}
+  return g;}
+ function show(key){if(armGroup)scene.remove(armGroup);armGroup=armMesh(DATA.poses[key],false);scene.add(armGroup);setRead(key);}
+ function size(){const w=host.clientWidth,h=host.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+ const ro=new ResizeObserver(size);ro.observe(host);size();
+ for(const k of ['near','far','slot','view'])document.getElementById('b-'+k).addEventListener('click',()=>show(k));
+ show('near');
+ (function loop(){ren.render(scene,cam);requestAnimationFrame(loop);})();
+}
+if(!window.THREE)setRead('near');
+for(const k of ['near','far','slot','view'])if(!window.THREE)document.getElementById('b-'+k).addEventListener('click',()=>setRead(k));
+}
+</script>
+</body>
+</html>

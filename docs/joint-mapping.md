@@ -5,14 +5,14 @@
 **Updated:** 2026-10-17
 **Applies to:** `servo_tester` v3.0; any servo-driven robot (rotary or linear joints, grippers)
 
-Copied from `ticohannan/rot3u-robots` (`docs/guides/joint-mapping.md`, v1.0) with the paths changed for this
+Copied from `docs/guides/joint-mapping.md` (v1.0) with the paths changed for this
 repository. For a first robot, follow `GETTING-STARTED.md` part 4 (a shorter recipe); this page is the full reference.
 
 This guide takes a newly built or rebuilt robot from "nothing known" to a calibration block for its
 `robot_config.h`, which `ik_demo` compiles in and the Demo 4 notebook reads. It assumes only a **hand ruler** (a protractor or a phone level app helps but is
 optional), graph paper, and some tape. Allow about 15–20 minutes per joint the first time.
 
-Design reference: `docs/design/servo_tester.md` in `ticohannan/rot3u-robots`. ROT3U angle conventions: `rot3u-conventions.md`.
+Design reference: `docs/design/servo_tester.md`. ROT3U angle conventions: `rot3u-conventions.md`.
 
 ## 0. Before you start (safety)
 
@@ -131,7 +131,7 @@ SETP HOLD
 
 ## 4. Touch test (with ik_demo; optional, not needed for Demo 4)
 
-Needs `ik_demo` and `tools/touch_refit.py` from `ticohannan/rot3u-robots`. Camera tracking does not depend
+Needs `firmware/ik_demo` and `tools/touch_refit.py`. Camera tracking does not depend
 on the angles being exact (it measures the image Jacobian with the camera), so skip this for Demo 4.
 
 Joint-by-joint readings leave errors of a few millimetres at the gripper. A touch test measures the

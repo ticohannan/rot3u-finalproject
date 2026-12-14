@@ -1,0 +1,190 @@
+{
+ "name": "pinch_bracket_clip",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "front",
+ "_frame": "spec (x, y, z) = SolidWorks (X, Y, Z) with the origin on the clip's BACK face: SW Z = request Z + 6.5 (Tico's choice 2026-11-05: native partspec has no sketch planes below z = 0, the nut pockets sit on the back face). X, Y as the request: X = 0 the clip's centre plane, Y = 0 the robot plate's top edge. The request's O is at SW (0, 0, +6.5); profile on the Right plane, (u, v) = (Y, Z)",
+ "_rev": "rev 1 (2026-11-05): first version (Design B)",
+ "params": {
+  "CLIP_W": 10.0,
+  "PLATE_T": 2.0,
+  "SLOT_W": 2.6,
+  "SLOT_D": 11.3,
+  "EDGE_GAP": 0.3,
+  "HEAD_H": 10.0,
+  "LEG_T": 3.0,
+  "LIP_T": 4.2,
+  "TONGUE_T": 2.0,
+  "TONGUE_END": 30.0,
+  "BUMP": 1.4,
+  "M3_CLR": 3.6,
+  "NUT_AF": 5.9,
+  "NUT_D": 2.8,
+  "JOINT_Y": 5.3,
+  "LOCK_DROP": 5.76,
+  "YTOP": "EDGE_GAP + HEAD_H",
+  "YBOT": "EDGE_GAP - SLOT_D",
+  "SB": "LIP_T",
+  "SF": "LIP_T + SLOT_W",
+  "ZFRONT": "LIP_T + SLOT_W + LEG_T"
+ },
+ "features": [
+  {
+   "id": "ClipBody",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": 0
+   },
+   "extent": "midplane",
+   "depth": "CLIP_W",
+   "profile": {
+    "polygon": [
+     [
+      "YTOP",
+      0
+     ],
+     [
+      "YTOP",
+      "ZFRONT"
+     ],
+     [
+      "YBOT",
+      "ZFRONT"
+     ],
+     [
+      "YBOT",
+      "SF + TONGUE_T"
+     ],
+     [
+      "-TONGUE_END",
+      "SF + TONGUE_T"
+     ],
+     [
+      "-TONGUE_END",
+      "SF"
+     ],
+     [
+      "-TONGUE_END + BUMP",
+      "SF - BUMP"
+     ],
+     [
+      "-TONGUE_END + BUMP + 1.2",
+      "SF - BUMP"
+     ],
+     [
+      "-TONGUE_END + 2 * BUMP + 1.2",
+      "SF"
+     ],
+     [
+      "EDGE_GAP",
+      "SF"
+     ],
+     [
+      "EDGE_GAP",
+      "SB"
+     ],
+     [
+      "YBOT + 1",
+      "SB"
+     ],
+     [
+      "YBOT",
+      "SB - 1"
+     ],
+     [
+      "YBOT",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "NutPockets",
+   "op": "cut",
+   "plane": {
+    "z": 0
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "NUT_D",
+   "profile": [
+    {
+     "hex": {
+      "af": "NUT_AF",
+      "cx": 0,
+      "cy": "JOINT_Y",
+      "flat": "v"
+     }
+    },
+    {
+     "hex": {
+      "af": "NUT_AF",
+      "cx": 0,
+      "cy": "-LOCK_DROP",
+      "flat": "v"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ScrewHoles",
+   "op": "cut",
+   "plane": {
+    "z": "ZFRONT"
+   },
+   "extent": "through_all",
+   "_note": "joint hole; the lock hole is ScrewLockHole (own sketch, so sign-change flex cases never overlap two circles in one sketch)",
+   "profile": [
+    {
+     "circle": {
+      "d": "M3_CLR",
+      "cx": 0,
+      "cy": "JOINT_Y"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ScrewLockHole",
+   "op": "cut",
+   "plane": {
+    "z": "ZFRONT"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "M3_CLR",
+      "cx": 0,
+      "cy": "-LOCK_DROP"
+     }
+    }
+   ]
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "MMGS"
+  },
+  "material": "PLA",
+  "title_block": {
+   "description": "PINCH BRACKET CLIP (QTY 2)"
+  },
+  "fab": {
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-X",
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none"
+  },
+  "after_build": {
+   "leave_open": "part"
+  }
+ },
+ "_slot": "slot set from the lip: lip back Z 0, slot back LIP_T (4.2), slot front LIP_T + SLOT_W (6.8), leg front + LEG_T (9.8); PLATE_T drives nothing"
+}

@@ -1,0 +1,10 @@
+# Wheels only: no compiler needed on Windows (WinPython 3.12) or Linux.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+pandas>=2.0
+# notebooks (WinPython already has these)
+jupyterlab
+nbformat
+nbclient
+ipykernel

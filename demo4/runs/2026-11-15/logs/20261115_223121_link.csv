@@ -1,0 +1,10 @@
+t_host_s,dir,line
+1.1133,RX,# READY servo_bridge v0.1
+1.1215,RX,# PCA9685 was running: live channels adopted, nothing moved
+1.1297,RX,# ON c us | T a b c d e f (- = leave) | TC c us | VA v a [c] | LIM [c lo hi]
+1.1377,RX,# ST | STREAM ms | X (or Enter) = stop and hold | OFF c | OFF * | HELLO | ?
+1.1378,RX,HELLO,servo_bridge,0.1,2
+1.1563,TX,@1 ST
+1.1581,RX,ACK,1
+1.1664,RX,ST,246,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,1500,0,0
+1.1665,RX,DONE,1,OK

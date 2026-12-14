@@ -1,0 +1,47 @@
+{
+  "volume_mm3": 10178.543,
+  "area_mm2": 5791.4933,
+  "bbox_mm": [
+    -28.09,
+    -22.11,
+    0.0,
+    4.0,
+    14.82,
+    71.5
+  ],
+  "size_mm": [
+    32.09,
+    36.93,
+    71.5
+  ],
+  "faces": 18,
+  "edges": 47,
+  "valid": true,
+  "steps": [
+    {
+      "id": "Foot",
+      "op": "extrude",
+      "volume_mm3": 3369.45
+    },
+    {
+      "id": "Web",
+      "op": "extrude",
+      "volume_mm3": 9042.8417
+    },
+    {
+      "id": "Tab",
+      "op": "extrude",
+      "volume_mm3": 10572.1217
+    },
+    {
+      "id": "TabHoles",
+      "op": "cut",
+      "volume_mm3": 10449.9766
+    },
+    {
+      "id": "FootHoles",
+      "op": "cut",
+      "volume_mm3": 10178.543
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "package": "0.1.0",
+  "arm_file": "rot3u_sir_pinch_a_lot_revB.json",
+  "arm_file_sha256": "a65a4ba34b6059246d5a1476d62380be73ed893e4226671622c4c3b68451e4e5",
+  "backlash_status": "PLACEHOLDER - not measured. Replace with the camera measurements (docs/method.md section 5)",
+  "home_tau_nm": [
+    0.0,
+    0.7922,
+    0.4111,
+    0.1446,
+    0.0156
+  ],
+  "worked_tau_nm": [
+    0.0,
+    0.3392,
+    0.0695,
+    -0.1177,
+    -0.0103
+  ],
+  "go_sequence": {
+    "approach_deg": -75,
+    "tau_min_nm": [
+      0.0,
+      0.1277,
+      0.2883,
+      0.0454,
+      0.004
+    ],
+    "tau_max_nm": [
+      0.0,
+      0.5679,
+      0.3327,
+      0.0794,
+      0.0078
+    ],
+    "predicted_error_min_deg": [
+      -0.0,
+      -2.393,
+      -1.609,
+      -0.765,
+      -0.526
+    ],
+    "predicted_error_max_deg": [
+      -0.0,
+      -0.926,
+      -1.461,
+      -0.651,
+      -0.513
+    ]
+  },
+  "tau4_flip_approach_deg": {
+    "roll_A": [
+      -93.3
+    ],
+    "roll_B": [
+      -81.8
+    ]
+  },
+  "test_sweep_flips_deg": {
+    "C1_tau2": [
+      112.6
+    ],
+    "C1_tau3": [
+      134.7
+    ],
+    "C2_tau4_rollB": [
+      -71.8
+    ]
+  },
+  "test_sweep_lowest_point_mm": {
+    "C1": 99.2,
+    "C2": 23.9
+  }
+}

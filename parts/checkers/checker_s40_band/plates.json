@@ -1,0 +1,145 @@
+{
+ "origin": "spec",
+ "spec": "specs/checker_s40.json",
+ "layer_mm": 0.2,
+ "first_layer_mm": 0.2,
+ "solid_volume_mm3": 5659.463,
+ "cad_volume_mm3": 5659.463,
+ "mesh": {
+  "triangles": 4052,
+  "min": [
+   -12.5,
+   -12.5,
+   0.0
+  ],
+  "max": [
+   12.5,
+   12.5,
+   22.13
+  ],
+  "size": [
+   25.0,
+   25.0,
+   22.13
+  ],
+  "volume_mm3": 5657.821,
+  "longest_edge_mm": 11.1134,
+  "bed_contact_mm2": 79.8
+ },
+ "top_layer": 111,
+ "shoulder_layer": 60,
+ "pieces": {
+  "A": {
+   "body": "red",
+   "band": "white",
+   "filament_body": 1,
+   "band_z_mm": [
+    10.0,
+    12.0
+   ],
+   "band_layers": [
+    51,
+    60
+   ],
+   "body_again_from_layer": 61,
+   "filament_band": 2,
+   "band_volume_mm3": 961.134
+  },
+  "B": {
+   "body": "red",
+   "band": "white",
+   "filament_body": 1,
+   "band_z_mm": [
+    11.0,
+    12.0
+   ],
+   "band_layers": [
+    56,
+    60
+   ],
+   "body_again_from_layer": 61,
+   "filament_band": 2,
+   "band_volume_mm3": 481.187
+  },
+  "C": {
+   "body": "white",
+   "band": "red",
+   "filament_body": 2,
+   "band_z_mm": [
+    10.0,
+    12.0
+   ],
+   "band_layers": [
+    51,
+    60
+   ],
+   "body_again_from_layer": 61,
+   "filament_band": 1,
+   "band_volume_mm3": 961.134
+  },
+  "D": {
+   "body": "white",
+   "band": null,
+   "filament_body": 2
+  }
+ },
+ "plates": [
+  {
+   "file": "plate1_AAB.3mf",
+   "objects": [
+    "A1",
+    "A2",
+    "B"
+   ],
+   "volumes_mm3": [
+    5657.821,
+    5657.821,
+    5657.821
+   ],
+   "checks": [
+    {
+     "check": "envelope",
+     "ok": true,
+     "detail": "plate 95.0 x 25.0 x 22.1 mm (x 70.2..165.2, y 115.5..140.5) vs 235.5 x 256 x 256 mm"
+    },
+    {
+     "check": "gap",
+     "ok": true,
+     "detail": "closest footprints A1 / A2: 10.00 mm (want >= 10)"
+    }
+   ]
+  },
+  {
+   "file": "plate2_C.3mf",
+   "objects": [
+    "C"
+   ],
+   "volumes_mm3": [
+    5657.821
+   ],
+   "checks": [
+    {
+     "check": "envelope",
+     "ok": true,
+     "detail": "plate 25.0 x 25.0 x 22.1 mm (x 105.2..130.2, y 115.5..140.5) vs 235.5 x 256 x 256 mm"
+    }
+   ]
+  },
+  {
+   "file": "plate3_D.3mf",
+   "objects": [
+    "D"
+   ],
+   "volumes_mm3": [
+    5657.821
+   ],
+   "checks": [
+    {
+     "check": "envelope",
+     "ok": true,
+     "detail": "plate 25.0 x 25.0 x 22.1 mm (x 105.2..130.2, y 115.5..140.5) vs 235.5 x 256 x 256 mm"
+    }
+   ]
+  }
+ ]
+}

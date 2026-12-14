@@ -1,0 +1,319 @@
+{
+  "format": "gravbacklash-arm 1",
+  "arm": "Sir Pinch-a-lot (ROT3U arm A)",
+  "rev": "B",
+  "wrist_camera": true,
+  "units": {
+    "mass": "kg",
+    "length": "m",
+    "inertia": "kg*m^2",
+    "angle": "deg",
+    "torque": "N*m"
+  },
+  "gravity_frame0": [
+    0,
+    0,
+    -9.81
+  ],
+  "dh": {
+    "note": "Spong: A_i = Rot(z, theta_i) Trans(z, d_i) Trans(x, r_i) Rot(x, alpha_i). Hand-measured 2026-10-10, +/-1 mm. d5 = wrist axes to the grasp surface, rubber pads fitted",
+    "alpha_deg": [
+      90,
+      0,
+      0,
+      90,
+      0
+    ],
+    "r": [
+      0,
+      0.104,
+      0.097,
+      0,
+      0
+    ],
+    "d": [
+      0.113,
+      0,
+      0,
+      0,
+      0.17
+    ],
+    "theta_offset_deg": [
+      0,
+      0,
+      0,
+      90,
+      0
+    ]
+  },
+  "calibration": {
+    "note": "us = US0 + USPD * theta*, joints 1..5 = channels 0..4. Same values as configs/rot3u_sir_pinch_a_lot_revB/robot_config.h (calibration 2026-10-11, touch-test refit)",
+    "US0": [
+      1475.6,
+      408.8,
+      332.1,
+      519.5,
+      500.0
+    ],
+    "USPD": [
+      10.901,
+      10.625,
+      -11.587,
+      -11.111,
+      11.111
+    ],
+    "MIN_US": [
+      530,
+      530,
+      530,
+      530,
+      500
+    ],
+    "MAX_US": [
+      2470,
+      2470,
+      2020,
+      1470,
+      2500
+    ]
+  },
+  "backlash": {
+    "status": "PLACEHOLDER - not measured. Replace with the camera measurements (docs/method.md section 5)",
+    "b_deg": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "k_nm_per_deg": [
+      0.3,
+      0.3,
+      0.3,
+      0.3,
+      0.3
+    ],
+    "band_nm": [
+      0.0,
+      0.02,
+      0.02,
+      0.02,
+      0.005
+    ]
+  },
+  "links": [
+    {
+      "link": 1,
+      "name": "base rotation (yoke)",
+      "mass": 0.0867445,
+      "com_in_frame": [
+        0.0133713,
+        -0.0098269,
+        0.0014529
+      ],
+      "frame": "DH frame 1",
+      "inertia_about_com": [
+        [
+          4.92647e-05,
+          9.5431e-06,
+          5.076e-07
+        ],
+        [
+          9.5431e-06,
+          3.60221e-05,
+          -1.4978e-06
+        ],
+        [
+          5.076e-07,
+          -1.4978e-06,
+          6.08543e-05
+        ]
+      ],
+      "parts": [
+        "aluminum_servo_horn x1",
+        "long_u_type_servo_bracket x1",
+        "m3_nut x5",
+        "mg996r_servo x1",
+        "multi_functional_servo_bracket x1",
+        "round_head_m3_10_screw x1",
+        "round_head_m3_6_screw x10"
+      ],
+      "confidence": "SolidWorks Mass Properties; see sw-parts sim/rot3u_armA_mass_model/report.md"
+    },
+    {
+      "link": 2,
+      "name": "upper arm",
+      "mass": 0.0445809,
+      "com_in_frame": [
+        -0.0533229,
+        -0.0006466,
+        0.0022652
+      ],
+      "frame": "DH frame 2",
+      "inertia_about_com": [
+        [
+          2.77847e-05,
+          1.028e-07,
+          -2.2889e-06
+        ],
+        [
+          1.028e-07,
+          7.85408e-05,
+          1.105e-07
+        ],
+        [
+          -2.2889e-06,
+          1.105e-07,
+          5.47772e-05
+        ]
+      ],
+      "parts": [
+        "aluminum_servo_horn x2",
+        "long_u_type_servo_bracket x2",
+        "m3_nut x6",
+        "miniature_ball_radial_bearing x1",
+        "round_head_m3_10_screw x2",
+        "round_head_m3_6_screw x12"
+      ],
+      "confidence": "SolidWorks Mass Properties; see sw-parts sim/rot3u_armA_mass_model/report.md"
+    },
+    {
+      "link": 3,
+      "name": "forearm",
+      "mass": 0.0971756,
+      "com_in_frame": [
+        -0.0716769,
+        -0.0018099,
+        0.0017308
+      ],
+      "frame": "DH frame 3",
+      "inertia_about_com": [
+        [
+          2.94993e-05,
+          -1.6855e-06,
+          -7.0307e-06
+        ],
+        [
+          -1.6855e-06,
+          0.000109553,
+          -2.561e-07
+        ],
+        [
+          -7.0307e-06,
+          -2.561e-07,
+          8.99121e-05
+        ]
+      ],
+      "parts": [
+        "aluminum_servo_horn x1",
+        "l_type_servo_bracket x1",
+        "long_u_type_servo_bracket x1",
+        "m3_nut x13",
+        "mg996r_servo x1",
+        "miniature_ball_radial_bearing x1",
+        "multi_functional_servo_bracket x1",
+        "round_head_m3_10_screw x1",
+        "round_head_m3_6_screw x17"
+      ],
+      "confidence": "SolidWorks Mass Properties; see sw-parts sim/rot3u_armA_mass_model/report.md"
+    },
+    {
+      "link": 4,
+      "name": "wrist (pitch + roll servos)",
+      "mass": 0.1328739,
+      "com_in_frame": [
+        -0.0048606,
+        -0.0050617,
+        0.0198941
+      ],
+      "frame": "DH frame 4",
+      "inertia_about_com": [
+        [
+          8.69648e-05,
+          3.9157e-06,
+          -1.37002e-05
+        ],
+        [
+          3.9157e-06,
+          7.9912e-05,
+          1.12509e-05
+        ],
+        [
+          -1.37002e-05,
+          1.12509e-05,
+          4.28884e-05
+        ]
+      ],
+      "parts": [
+        "m3_nut x10",
+        "mg996r_servo x2",
+        "miniature_ball_radial_bearing x1",
+        "multi_functional_servo_bracket x2",
+        "round_head_m3_4_screw x4",
+        "round_head_m3_6_screw x6"
+      ],
+      "confidence": "SolidWorks Mass Properties; see sw-parts sim/rot3u_armA_mass_model/report.md"
+    },
+    {
+      "link": 5,
+      "name": "gripper",
+      "mass": 0.1223317,
+      "com_in_frame": [
+        0.0121124,
+        -0.0130111,
+        -0.0711481
+      ],
+      "frame": "DH frame 5",
+      "inertia_about_com": [
+        [
+          0.000108458,
+          8.4917e-06,
+          1.12596e-05
+        ],
+        [
+          8.4917e-06,
+          9.91142e-05,
+          -1.89573e-05
+        ],
+        [
+          1.12596e-05,
+          -1.89573e-05,
+          6.10408e-05
+        ]
+      ],
+      "parts": [
+        "aluminum_servo_horn x2",
+        "camera board + lens + PLA bracket x1",
+        "finger x4",
+        "gripper_l_bracket x2",
+        "gripper_palm x1",
+        "gripper_palm_to_finger_large x1",
+        "gripper_palm_to_finger_large_lo x1",
+        "gripper_palm_to_finger_small x4",
+        "m3_nut x11",
+        "mg996r_servo x1",
+        "round_head_m3_10_screw x6",
+        "round_head_m3_14_screw x4",
+        "round_head_m3_4_screw x10",
+        "round_head_m3_6_screw x2",
+        "round_head_m3_8_screw x3",
+        "rubber-band pads, 2 x 2 g x1",
+        "spacer_long x4",
+        "spacer_short x4"
+      ],
+      "confidence": "SolidWorks Mass Properties; see sw-parts sim/rot3u_armA_mass_model/report.md"
+    }
+  ],
+  "excluded": [
+    "camera USB cable (~21.4 g, drapes to the table; pose-dependent)",
+    "servo leads beyond each servo",
+    "link 0 (base, fixed)"
+  ],
+  "source_geometry": "Addison Sears-Collins, 6 DOF robotic arm CAD (2020), automaticaddison.com. Used for computation only; no license stated, so no geometry is redistributed here, only derived masses and centers of mass",
+  "method": "SolidWorks Mass Properties per link relative to one coordinate system per DH frame at the home pose; parts from the source model (3D Interconnect from Creo where it matched the STL, else STL as a solid body), placed by cad/sir_pinch_a_lot_revB_placements.json; aluminum 1060 Alloy 2.70 and ASTM A36 steel 7.85 g/cm^3; MG996R overridden to 55.26 g at its case center with the case-box inertia; camera 15.6 g and pads 2 x 2 g as overridden point-mass carriers",
+  "mass_export": {
+    "file": "sw_export.json",
+    "sha256": "50e5b36f995a61cefa3ad689d5e9d68f73958d2c1e7c5636f1c229109d45927f",
+    "source": "SolidWorks 33.3.0 Mass Properties (sw-parts:rot3u_armA_mass_model, method B, parts route creo, all 21 parts)"
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "_about": "Starting values for picking up stackable checkers by a steel screw in the tip with a small electromagnet hung from Sir Pinch-a-lot's gripper (2026-11-16). Every value has a note. Units: mm, g, V, ohm unless the name says otherwise. Values marked ESTIMATE are not measured: replace them with caliper and multimeter readings when the part is on the bench.",
+  "name": "checkers_magnet",
+  "supply": {
+    "volts": 5.6,
+    "_volts": "the servo supply on the PCA9685 V+ rail (project bench rig)",
+    "volts_sag": 5.0,
+    "_volts_sag": "allowance for the rail dipping while servos move; force is checked at this voltage too"
+  },
+  "checker": {
+    "family": "shoulder",
+    "D": 25.0,
+    "band_h": 12.0,
+    "shoulder": 2.0,
+    "tip_d": 4.0,
+    "alpha": 40.0,
+    "clr": 0.5,
+    "vclr": 0.5,
+    "_geometry": "S40 from studies/stackable-pieces (chamfers left out; exact volume there 5659.5 mm^3)",
+    "density_g_per_mm3": 0.00124,
+    "_density": "PLA",
+    "walls_mm": [
+      0.8,
+      1.2
+    ],
+    "_walls_mm": "2 or 3 lines with a 0.4 nozzle; top and bottom skins taken the same",
+    "infill": [
+      0.15,
+      1.0
+    ],
+    "_infill": "15 % to solid; the stackable-pieces report suggests 30-100 %",
+    "min_wall_mm": 0.8,
+    "_min_wall_mm": "printer rule (sw-parts fab/MACHINES.md): plastic left around the screw hole at the tip",
+    "design_print": {
+      "walls_mm": 1.2,
+      "infill": 0.3
+    },
+    "_design_print": "the print the margins are also quoted for: 3 walls, 30 % infill",
+    "socket_clearance_mm": 0.2,
+    "_socket_clearance_mm": "radial room kept between a screw head and the socket of the piece stacked above"
+  },
+  "requirement": {
+    "safety_factor": 3.0,
+    "_safety_factor": "holding force / weight. Covers swing and jerks (the tether model gives about 1.1), supply sag (0.8), and a lower coil fill or a rougher contact than assumed",
+    "contact_gap_mm": 0.05,
+    "_contact_gap_mm": "zinc plating and roughness when the pole sits on the screw: an assumption, not measured",
+    "shim_gap_mm": 0.15,
+    "_shim_gap_mm": "the same with one layer of polyimide or vinyl tape on the pole face against sticking"
+  },
+  "tether": {
+    "length_mm": 15.0,
+    "_length_mm": "Tico's 1-2 cm",
+    "com_below_tether_mm": 20.0,
+    "_com_below_tether_mm": "ESTIMATE: centre of mass of magnet + checker below the tether's lower end",
+    "arm_speed_mm_s": 100.0,
+    "arm_accel_mm_s2": [
+      500.0,
+      1500.0
+    ],
+    "_arm": "ESTIMATE of a slew-limited move at the grasp point and of its start/stop acceleration (gentle, abrupt); not measured",
+    "damping_ratio": 0.02,
+    "_damping_ratio": "ESTIMATE for a thread or thin-wire tether in air"
+  },
+  "magnets": {
+    "_about": "r_in, r_out, length: the winding. resistance_ohm at 20 C. turns + wire_d when known, otherwise fill (copper area / window area) and the resistance set the turns. coil_z0: bottom of the winding above the pole face.",
+    "earbud_coil": {
+      "winding": {
+        "r_in": 3.0,
+        "r_out": 3.2,
+        "length": 1.0,
+        "resistance_ohm": 16.0,
+        "turns": 80,
+        "wire_d": 0.0508
+      },
+      "mass": 0.05,
+      "volts_rated": 0.4,
+      "note": "Earbud voice coil alone. Turns, wire, section and 16 ohm from a headphone-driver patent example (4 layers x 20 turns, 45 AWG); 6 mm diameter is an ESTIMATE"
+    },
+    "earbud_coil_on_pin": {
+      "winding": {
+        "r_in": 3.0,
+        "r_out": 3.2,
+        "length": 1.0,
+        "resistance_ohm": 16.0,
+        "turns": 80,
+        "wire_d": 0.0508
+      },
+      "coil_z0": 0.5,
+      "core_d": 5.6,
+      "core_len": 15.0,
+      "mass": 3.0,
+      "volts_rated": 0.4,
+      "note": "The same coil slipped over a 5.6 mm steel pin as a core (what-if)"
+    },
+    "speaker_coil": {
+      "winding": {
+        "r_in": 6.65,
+        "r_out": 6.85,
+        "length": 3.1,
+        "resistance_ohm": 7.2,
+        "turns": 62,
+        "wire_d": 0.09
+      },
+      "mass": 0.3,
+      "volts_rated": 2.0,
+      "note": "Voice coil of a small 8 ohm speaker alone. ESTIMATE: 13.3 mm former, 2 layers of 0.09 mm wire, 62 turns gives 7.2 ohm"
+    },
+    "speaker_coil_on_bolt": {
+      "winding": {
+        "r_in": 6.65,
+        "r_out": 6.85,
+        "length": 3.1,
+        "resistance_ohm": 7.2,
+        "turns": 62,
+        "wire_d": 0.09
+      },
+      "coil_z0": 0.5,
+      "core_d": 12.0,
+      "core_len": 20.0,
+      "mass": 18.0,
+      "volts_rated": 2.0,
+      "note": "The same coil slipped over a 12 mm steel bolt shank as a core (what-if)"
+    },
+    "relay_coil_core": {
+      "winding": {
+        "r_in": 2.9,
+        "r_out": 5.6,
+        "length": 10.5,
+        "resistance_ohm": 70.0,
+        "fill": 0.5
+      },
+      "coil_z0": 1.2,
+      "core_d": 4.5,
+      "core_len": 13.0,
+      "pole_d": 6.5,
+      "pole_t": 0.8,
+      "mass": 5.0,
+      "volts_rated": 5.0,
+      "note": "Coil and iron core cut out of a 5 V SRD-05VDC-SL-C type relay, frame removed. 70 ohm from the data sheet; all dimensions and the mass are ESTIMATES"
+    },
+    "relay_coil_framed": {
+      "winding": {
+        "r_in": 2.9,
+        "r_out": 5.6,
+        "length": 10.5,
+        "resistance_ohm": 70.0,
+        "fill": 0.5
+      },
+      "coil_z0": 1.2,
+      "core_d": 4.5,
+      "core_len": 13.0,
+      "pole_d": 6.5,
+      "pole_t": 0.8,
+      "back_t": 1.2,
+      "back_d": 13.6,
+      "shell_od": 13.6,
+      "shell_wall": 1.0,
+      "mass": 7.0,
+      "volts_rated": 5.0,
+      "note": "The same with its L-shaped frame kept, modelled as a full shell: an upper bound for the frame's help (the real frame covers one side only)"
+    },
+    "mini_P10_10_6V": {
+      "winding": {
+        "r_in": 2.4,
+        "r_out": 3.9,
+        "length": 7.0,
+        "resistance_ohm": 18.0,
+        "fill": 0.45
+      },
+      "coil_z0": 0.7,
+      "core_d": 4.0,
+      "core_len": 8.5,
+      "back_t": 1.5,
+      "back_d": 10.0,
+      "shell_od": 10.0,
+      "shell_wall": 0.9,
+      "mass": 5.0,
+      "volts_rated": 6.0,
+      "note": "10 x 10 mm holding magnet, 6 V version (catalog: 2 W, 3 N). 18 ohm follows from 2 W at 6 V; inner dimensions and mass are ESTIMATES"
+    },
+    "mini_P10_10_12V": {
+      "winding": {
+        "r_in": 2.4,
+        "r_out": 3.9,
+        "length": 7.0,
+        "resistance_ohm": 72.0,
+        "fill": 0.45
+      },
+      "coil_z0": 0.7,
+      "core_d": 4.0,
+      "core_len": 8.5,
+      "back_t": 1.5,
+      "back_d": 10.0,
+      "shell_od": 10.0,
+      "shell_wall": 0.9,
+      "mass": 5.0,
+      "volts_rated": 12.0,
+      "note": "The same magnet in its 12 V version (2 W at 12 V gives 72 ohm) run from the 5.6 V rail: a quarter of the heat"
+    },
+    "P20_15_5V": {
+      "winding": {
+        "r_in": 4.6,
+        "r_out": 8.3,
+        "length": 11.0,
+        "resistance_ohm": 22.7,
+        "fill": 0.45
+      },
+      "coil_z0": 1.0,
+      "core_d": 8.0,
+      "core_len": 13.0,
+      "back_t": 2.0,
+      "back_d": 20.0,
+      "shell_od": 20.0,
+      "shell_wall": 1.5,
+      "mass": 22.7,
+      "volts_rated": 5.0,
+      "note": "20 x 15 mm holding magnet (catalog: 5 V, 0.22 A, 2.5 kg, 8 mm center pole, 22.7 g). Inner dimensions are ESTIMATES"
+    }
+  },
+  "screws": {
+    "_about": "thread, length below the head, head: grub (headless) or pan (the head forms the tip flat)",
+    "candidates": [
+      [
+        "M2",
+        6,
+        "grub"
+      ],
+      [
+        "M2",
+        10,
+        "grub"
+      ],
+      [
+        "M3",
+        6,
+        "grub"
+      ],
+      [
+        "M3",
+        10,
+        "grub"
+      ],
+      [
+        "M2",
+        6,
+        "pan"
+      ],
+      [
+        "M2",
+        8,
+        "pan"
+      ],
+      [
+        "M3",
+        6,
+        "pan"
+      ],
+      [
+        "M3",
+        8,
+        "pan"
+      ]
+    ],
+    "mu_i": 150,
+    "_mu_i": "initial relative permeability of the screw steel: ASSUMPTION (cold-headed carbon steel is roughly 100-300); notebook 02 shows the pull changes by about 15 % either way over 100-300",
+    "coercivity_A_per_m": {
+      "zinc-plated carbon steel (class 4.8)": 400,
+      "hardened alloy steel (grub screws, class 12.9 / 45H)": 3000
+    },
+    "_coercivity": "ASSUMED typical values for the release check (soft low-carbon steel is a few hundred A/m, hardened alloy steel a few thousand); not measured on these screws"
+  },
+  "analysis": {
+    "gaps_mm": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.3,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0,
+      3.0
+    ],
+    "fill_range": [
+      0.35,
+      0.6
+    ],
+    "_fill_range": "copper fill of a wound coil when its turns are not known; sets the low and high ampere-turns"
+  },
+  "catalog": {
+    "_about": "holding force on a thick steel plate from the sellers' listings, N, at the rated voltage; used to bracket the ampere-turns",
+    "P20_15_5V": 24.5,
+    "mini_P10_10_6V": 3.0,
+    "mini_P10_10_12V": 3.0
+  }
+}

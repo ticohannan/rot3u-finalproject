@@ -1,0 +1,53 @@
+{
+ "file": "results\\checker_s40\\checker_s40_plate2.3mf",
+ "objects": [
+  {
+   "name": "checker_s40 1",
+   "volume_mm3": 5653.471,
+   "min": [
+    98.0,
+    115.5025,
+    0.0
+   ],
+   "max": [
+    123.0,
+    140.4975,
+    22.13
+   ],
+   "bed_contact_mm2": 79.8
+  },
+  {
+   "name": "checker_s40 2",
+   "volume_mm3": 5653.471,
+   "min": [
+    133.0,
+    115.5025,
+    0.0
+   ],
+   "max": [
+    158.0,
+    140.4975,
+    22.13
+   ],
+   "bed_contact_mm2": 79.8
+  }
+ ],
+ "checks": [
+  {
+   "check": "objects",
+   "ok": true,
+   "detail": "2 objects read back (want 2); volumes match the sources"
+  },
+  {
+   "check": "envelope",
+   "ok": true,
+   "detail": "plate 60.0 x 25.0 x 22.1 mm (x 98.0..158.0, y 115.5..140.5) vs 256 x 256 x 260 mm"
+  },
+  {
+   "check": "gap",
+   "ok": true,
+   "detail": "closest footprints checker_s40 1 / checker_s40 2: 10.00 mm (want >= 10)"
+  }
+ ],
+ "ok": true
+}

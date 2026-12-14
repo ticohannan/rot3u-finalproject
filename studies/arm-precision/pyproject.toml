@@ -1,0 +1,22 @@
+[project]
+name = "armprec"
+version = "0.9.23"
+description = "Arm precision study for ROT3U arms: gripper-camera measurements of repeatability and accuracy (DD-PREC)"
+authors = [{ name = "Tico Hannan" }]
+license = { text = "BSD-3-Clause" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "opencv-python>=4.7", "matplotlib>=3.7", "pyserial>=3.5", "ipywidgets>=8"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["armprec", "rot3u_demo4"]
+
+[tool.setuptools.package-data]
+armprec = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

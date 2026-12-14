@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnet hanger on Sir Pinch-a-lot</title>
+<style>
+  :root { --bg:#f6f5f2; --ink:#1d1d1b; --mute:#6b6a65; --line:#d9d6cf; --accent:#b3261e; --panel:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 20px 8px; }
+  h1 { font-size:18px; margin:0 0 4px; font-weight:650; }
+  header p { margin:0; color:var(--mute); max-width:1100px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 20px; }
+  button, select { font:inherit; border:1px solid var(--line); background:var(--panel); padding:5px 10px; border-radius:6px; cursor:pointer; }
+  button.on { border-color:var(--ink); background:var(--ink); color:#fff; }
+  .grid { display:grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap:12px; padding:4px 20px 20px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .card h2 { font-size:13px; margin:0; padding:8px 12px; border-bottom:1px solid var(--line); font-weight:600; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  .v3 { display:flex; flex-direction:column; }
+  #view3d { width:100%; flex:1; min-height:520px; display:block; }
+  #camwrap { position:relative; width:100%; aspect-ratio:4/3; background:#222; }
+  #camwrap canvas { width:100%; height:100%; display:block; }
+  #camtext { position:absolute; left:8px; top:6px; color:#fff; font-size:12px; background:rgba(0,0,0,.6); padding:2px 6px; border-radius:4px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  td { padding:4px 12px; border-bottom:1px solid #eee; vertical-align:top; }
+  td:first-child { color:var(--mute); width:46%; }
+  .note { color:var(--mute); font-size:12px; padding:8px 12px; }
+  .bad { color:var(--accent); font-weight:600; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl">Magnet hanger: Sir Pinch-a-lot (ROT3U arm A, Rev B) over the play mat</h1>
+  <p>The P20/15 electromagnet hangs from an axle on a bracket on the left jaw, so it always hangs straight down. A
+  rubber band around the fingers takes the jaws' play out. T40 rev B pieces: red with a white ring and white with a red
+  ring (the shoulder's flat top and the band's top 2 mm, seen from above and from the side); the piece being moved has a yellow circle under its square. "Lifted 30 mm": the
+  piece (or king) hangs from the magnet just after the pick. Places the arm cannot reach with this design have a red
+  cross on the mat. Drag to turn, scroll to zoom, right-drag to pan. The right view is the gripper camera's picture.</p>
+</header>
+<div class="bar">
+  <button data-go="square 1">Far: square 1</button>
+  <button data-go="square 4">Far: square 4</button>
+  <button data-go="square 14">Middle: square 14</button>
+  <button data-go="square 29">Near: square 29</button>
+  <button data-go="square 31">Near: square 31</button>
+  <select id="sel"></select>
+  <span style="width:12px"></span>
+  <button id="bOn" class="on">Magnet on the piece</button>
+  <button id="bAbove">Lifted 30 mm (piece held)</button>
+  <span style="width:12px"></span>
+  <button id="bSingle" class="on">Single piece</button>
+  <button id="bKing">King (two stacked)</button>
+  <span style="width:12px"></span>
+  <label><input type="checkbox" id="fov" checked> camera's field of view</label>
+</div>
+<div class="grid">
+  <div class="card v3" style="position:relative"><h2>3D view</h2><canvas id="view3d"></canvas>
+    <div id="nogo" style="display:none;position:absolute;left:12px;right:12px;top:44px;background:rgba(179,38,30,.92);color:#fff;
+      padding:10px 12px;border-radius:8px;font-size:13px"></div></div>
+  <div>
+    <div class="card"><h2>Gripper camera (640 x 480, lens distortion left out)</h2>
+      <div id="camwrap"><canvas id="camview" width="640" height="480"></canvas><div id="camtext"></div></div></div>
+    <div class="card" style="margin-top:12px"><h2>This pose</h2><table id="facts"></table>
+      <div class="note" id="dnote"></div></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- scene (base frame, mm, Z up)
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xf6f5f2);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a857a, 0.85));
+const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(150, -250, 500); scene.add(sun);
+
+const tex = new THREE.TextureLoader().load(D.mat.png);
+tex.anisotropy = 8;
+const mat = new THREE.Mesh(new THREE.PlaneGeometry(D.mat.w, D.mat.h), new THREE.MeshLambertMaterial({map: tex}));
+mat.position.set(D.mat.cx, D.mat.cy, D.mat.z); scene.add(mat);
+const plexi = new THREE.Mesh(new THREE.BoxGeometry(D.mat.w + 10, D.mat.h + 10, D.mat.z - 0.2),
+  new THREE.MeshLambertMaterial({color: 0xcfd8dc, transparent: true, opacity: 0.6}));
+plexi.position.set(D.mat.cx, D.mat.cy, (D.mat.z - 0.2) / 2); scene.add(plexi);
+const table = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.MeshLambertMaterial({color: 0xd8c3a0}));
+table.position.set(150, 0, -0.1); scene.add(table);
+const base = new THREE.Mesh(new THREE.CylinderGeometry(72, 72, 100, 40), new THREE.MeshLambertMaterial({color: 0x555555}));
+base.rotation.x = Math.PI / 2; base.position.z = 50; scene.add(base);
+
+const linkCol = {0: 0x8d8d8d, 1: 0x8d8d8d, 2: 0x9aa0a6, 3: 0x9aa0a6, 4: 0x7f8790, 5: 0x6d737a};
+const groups = [];
+for (let k = 0; k < 6; k++) { const g = new THREE.Group(); g.matrixAutoUpdate = false; scene.add(g); groups.push(g); }
+const edgeMat = new THREE.LineBasicMaterial({color: 0x333333, transparent: true, opacity: 0.35});
+for (const b of D.boxes) {
+  const s = [0, 1, 2].map(i => b.hi[i] - b.lo[i]), c = [0, 1, 2].map(i => (b.hi[i] + b.lo[i]) / 2);
+  let col = linkCol[b.link];
+  if (b.part.startsWith("camera")) col = 0x2f5d9e;
+  if (b.part === "finger") col = 0x3c3c3c;
+  const geo = new THREE.BoxGeometry(s[0], s[1], s[2]);
+  const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({color: col, transparent: b.part.startsWith("camera"), opacity: 0.85}));
+  m.position.set(c[0], c[1], c[2]); groups[b.link].add(m);
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), edgeMat); e.position.copy(m.position); groups[b.link].add(e);
+}
+function meshFrom(j, color) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(j.v, 3)); g.setIndex(j.f); g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({color: color}));
+}
+groups[5].add(meshFrom(D.tip_bracket, 0xe08a1e));
+{
+  const ax = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 14, 16), new THREE.MeshLambertMaterial({color: 0x222222}));
+  ax.position.set(D.axle5[0], D.axle5[1] - 4, D.axle5[2]); groups[5].add(ax);  // cylinder's axis is y already
+}
+const hangerG = new THREE.Group(); hangerG.matrixAutoUpdate = false; scene.add(hangerG);
+hangerG.add(meshFrom(D.hanger, 0xe08a1e));
+{ const cm = meshFrom(D.cup, 0xe08a1e); cm.material.transparent = true; cm.material.opacity = 0.55; hangerG.add(cm); }
+{
+  const mg = new THREE.Mesh(new THREE.CylinderGeometry(D.magnet.r, D.magnet.r, D.magnet.h, 40),
+    new THREE.MeshLambertMaterial({color: 0xb0b6bb}));
+  mg.rotation.x = Math.PI / 2; mg.position.set(0, D.magnet.y, -D.magnet.hang + D.magnet.h / 2); hangerG.add(mg);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 0.6, 24), new THREE.MeshLambertMaterial({color: 0x555555}));
+  pole.rotation.x = Math.PI / 2; pole.position.set(0, D.magnet.y, -D.magnet.hang - 0.2); hangerG.add(pole);
+}
+// pieces: S40 outline turned about its axis
+// T40 outline (outer surface only) and its truss head
+const prof = [[0, 0]].concat(D.t40.prof.slice(1)).map(p => new THREE.Vector2(p[0], p[1]));
+const bodyGeo = new THREE.LatheGeometry(prof, 36); bodyGeo.rotateX(Math.PI / 2);
+const hr = D.t40.head_d / 2, hh = D.t40.head_h;
+const headProf = [[0, 0], [hr, 0], [hr, 0.5]];
+for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; headProf.push([hr * Math.cos(a), 0.5 + (hh - 0.5) * Math.sin(a)]); }
+const headGeo = new THREE.LatheGeometry(headProf.map(p => new THREE.Vector2(p[0], p[1])), 24);
+headGeo.rotateX(Math.PI / 2); headGeo.translate(0, 0, D.t40.H);
+const headMat = new THREE.MeshLambertMaterial({color: 0xc9ccd0});
+const RED = 0xc62828, WHITE = 0xf2f2f2;
+// the color ring: up the band's side from 2 mm under the shoulder, then across the shoulder's flat top to the cone
+const ringGeo = new THREE.LatheGeometry([[D.ring[3] + 0.06, D.ring[0]], [D.ring[3] + 0.06, D.ring[1] + 0.05],
+  [D.ring[2], D.ring[1] + 0.05]].map(p => new THREE.Vector2(p[0], p[1])), 48);
+ringGeo.rotateX(Math.PI / 2);
+const mats = {}; const matOf = c => mats[c] || (mats[c] = new THREE.MeshLambertMaterial({color: c, side: THREE.DoubleSide}));
+function pieceMesh(color) {          // "red": red with a white ring; "white": white with a red ring
+  const g = new THREE.Group();
+  g.body = new THREE.Mesh(bodyGeo, matOf(color === "red" ? RED : WHITE));
+  g.ring = new THREE.Mesh(ringGeo, matOf(color === "red" ? WHITE : RED));
+  g.add(g.body); g.add(g.ring); g.add(new THREE.Mesh(headGeo, headMat)); return g;
+}
+const pieceObjs = [];
+for (const p of D.pieces) {
+  const m = pieceMesh(p.near ? "red" : "white");
+  m.position.set(p.xy[0], p.xy[1], D.mat.z); m.userData = p; scene.add(m); pieceObjs.push(m);
+}
+const extraPiece = pieceMesh("red"); extraPiece.visible = false; scene.add(extraPiece);   // a piece on an empty place
+const mark = new THREE.Mesh(new THREE.RingGeometry(14.5, 17.5, 48), new THREE.MeshBasicMaterial({color: 0xffc107}));
+scene.add(mark);
+const crossMat = new THREE.MeshBasicMaterial({color: 0xb3261e});
+const crosses = new THREE.Group(); scene.add(crosses);
+function drawCrosses() {
+  while (crosses.children.length) crosses.remove(crosses.children[0]);
+  for (const p of D.poses) {
+    if (king ? p.kok : p.ok) continue;
+    for (const a of [Math.PI / 4, -Math.PI / 4]) {
+      const b = new THREE.Mesh(new THREE.PlaneGeometry(22, 3), crossMat);
+      b.rotation.z = a; b.position.set(p.xy[0], p.xy[1], D.mat.z + 0.3); crosses.add(b);
+    }
+  }
+}
+const fovLines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({color: 0x2f5d9e}));
+scene.add(fovLines);
+
+// ---------------------------------------------------------------- renderers and cameras
+const c3 = $("view3d");
+const R = new THREE.WebGLRenderer({canvas: c3, antialias: true}); R.setPixelRatio(Math.min(2, devicePixelRatio));
+const C = new THREE.PerspectiveCamera(40, 1, 5, 5000); C.up.set(0, 0, 1);
+C.position.set(40, -330, 260);
+const ctl = new THREE.OrbitControls(C, c3); ctl.target.set(230, 20, 50); ctl.enableDamping = true; ctl.update();
+const camR = new THREE.WebGLRenderer({canvas: $("camview"), antialias: true}); camR.setSize(640, 480, false);
+const K = D.cam;
+const CC = new THREE.PerspectiveCamera(2 * Math.atan(K.h / 2 / K.f) * 180 / Math.PI, K.w / K.h, 4, 3000);
+CC.setViewOffset(K.w, K.h, K.w / 2 - K.cx, K.h / 2 - K.cy, K.w, K.h);
+CC.matrixAutoUpdate = false;
+
+function setM(obj, arr) { obj.matrix.fromArray(arr); obj.matrixWorldNeedsUpdate = true; }
+function resize() {
+  const w = c3.clientWidth, hgt = c3.clientHeight;
+  R.setSize(w, hgt, false); C.aspect = w / hgt; C.updateProjectionMatrix();
+}
+window.addEventListener("resize", resize);
+
+// ---------------------------------------------------------------- poses
+const byName = {};
+for (const p of D.poses) byName[p.name] = p;
+const sel = $("sel");
+for (const p of D.poses) {
+  const o = document.createElement("option"); o.value = p.name;
+  o.textContent = p.name + (p.usable ? "" : " (crossed out)") + (p.ok ? "" : " - not reachable");
+  sel.appendChild(o);
+}
+let cur = "square 1", state = "above", king = false;
+$("ttl").textContent = D.title + ": Sir Pinch-a-lot over the play mat";
+const kingTop = pieceMesh("red"); kingTop.visible = false; scene.add(kingTop);
+function frustum(Tc, z) {
+  const M = new THREE.Matrix4().fromArray(Tc), o = new THREE.Vector3().setFromMatrixPosition(M);
+  const pts = [];
+  const corners = [[0, 0], [K.w, 0], [K.w, K.h], [0, K.h]].map(([u, v]) => {
+    const d = new THREE.Vector3((u - K.cx) / K.f, (v - K.cy) / K.f, 1).applyMatrix4(new THREE.Matrix4().extractRotation(M));
+    const t = d.z < -1e-6 ? (z - o.z) / d.z : 400 / d.length();
+    return o.clone().add(d.multiplyScalar(Math.min(t, 600 / d.length())));
+  });
+  for (let i = 0; i < 4; i++) { pts.push(o, corners[i], corners[i], corners[(i + 1) % 4]); }
+  return pts;
+}
+function show() {
+  const p = byName[cur]; sel.value = cur;
+  document.querySelectorAll("[data-go]").forEach(b => b.classList.toggle("on", b.dataset.go === cur));
+  $("bOn").classList.toggle("on", state === "on"); $("bAbove").classList.toggle("on", state === "above");
+  let target = null;
+  for (const m of pieceObjs) {
+    m.position.set(m.userData.xy[0], m.userData.xy[1], D.mat.z);
+    if (("square " + m.userData.sq) === cur) target = m;
+  }
+  extraPiece.visible = !target;
+  if (!target) { target = extraPiece; target.position.set(p.xy[0], p.xy[1], D.mat.z); }
+  const col = target === extraPiece ? "red" : (target.userData.near ? "red" : "white");
+  kingTop.body.material = matOf(col === "red" ? RED : WHITE); kingTop.ring.material = matOf(col === "red" ? WHITE : RED);
+  mark.position.set(p.xy[0], p.xy[1], D.mat.z + 0.2);
+  drawCrosses();
+  const rows = [];
+  kingTop.visible = false;
+  const pre = king ? "k_" : "";
+  $("bSingle").classList.toggle("on", !king); $("bKing").classList.toggle("on", king);
+  if (!(king ? p.kok : p.ok)) {
+    const why = (king ? p.kwhy : p.why) || "no pose found";
+    rows.push(["Reach", "<span class=bad>not reachable" + (king ? " with a king" : "") + "</span>"]);
+    rows.push(["Why", why]);
+    $("camtext").textContent = p.name + ": not reachable with this design";
+    $("nogo").style.display = "block";
+    $("nogo").innerHTML = `<b>${p.name}${king ? " (king)" : ""}: not reachable with this design.</b> ${why}. ` +
+      `The arm is left where it was; the red crosses on the mat mark every place it cannot reach.`;
+    if (king) { kingTop.visible = true; kingTop.position.set(p.xy[0], p.xy[1], D.mat.z + D.stack); }
+  } else {
+    $("nogo").style.display = "none";
+    const s = p[pre + state];
+    if (king) { kingTop.visible = true; kingTop.position.set(target.position.x, target.position.y, D.mat.z + D.stack); }
+    s.links.forEach((L, k) => setM(groups[k], L));
+    setM(hangerG, s.hanger);
+    if (state === "above") {        // just after a pick: the piece hangs from the magnet by its head
+      const f = new THREE.Vector3(0, D.magnet.y, -D.magnet.hang).applyMatrix4(new THREE.Matrix4().fromArray(s.hanger));
+      const top = king ? kingTop : target;
+      top.position.set(f.x, f.y, f.z - D.t40.H - D.t40.head_h);
+      if (king) target.position.set(f.x, f.y, f.z - D.t40.H - D.t40.head_h - D.stack);
+    }
+    const Mc = new THREE.Matrix4().fromArray(s.cam).multiply(new THREE.Matrix4().makeScale(1, -1, -1));
+    CC.matrix.copy(Mc); CC.matrixWorldNeedsUpdate = true;
+    const g = new THREE.BufferGeometry().setFromPoints(frustum(s.cam, D.mat.z));
+    fovLines.geometry.dispose(); fovLines.geometry = g; fovLines.visible = $("fov").checked;
+    const tags = state === "on" ? (king ? p.ktags : p.tags) : (king ? p.ktags_above : p.tags_above);
+    $("camtext").textContent = `${p.name}: ${tags} tags readable (18 px or more, not behind the magnet or the parts)`;
+    rows.push(["Gripper pitch", `${king ? p.kphi : p.phi} deg (0 level, -90 straight down)`]);
+    rows.push(["Joint angles (base, shoulder, elbow, wrist, roll)", s.q.map(v => v.toFixed(1)).join(", ") + " deg"]);
+    rows.push(["Tags readable on the piece / 30 mm above", king ? `${p.ktags} / ${p.ktags_above}` : `${p.tags} / ${p.tags_above}`]);
+    rows.push(["Lowest gripper point above a king on a neighbouring place", `${(king ? p.knb_clear : p.nb_clear).toFixed(0)} mm`]);
+    rows.push(["Lowest gripper point above the mat", `${(king ? p.ktable : p.table).toFixed(0)} mm`]);
+    rows.push(["Where", `base x ${p.xy[0]}, y ${p.xy[1]} mm`]);
+  }
+  $("facts").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("");
+  const d = D.design;
+  $("dnote").textContent = `Design: jaws 25 mm apart (${d.jaw_us} us, rubber band); axle ${d.ahead} mm ahead of the left jaw tip` +
+    (d.below < 0 ? ` and ${-d.below} mm above the finger plates; ` : `; `) +
+    `magnet face ${d.hang} mm below the axle; slot ${d.slot} mm; the arm is sent ${d.overtravel} mm below where the magnet ` +
+    `lands. Mat ${D.layout}, near edge 124 mm from the base axis. Arm drawn as its collision boxes.`;
+}
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { cur = b.dataset.go; show(); });
+sel.onchange = () => { cur = sel.value; show(); };
+$("bOn").onclick = () => { state = "on"; show(); };
+$("bAbove").onclick = () => { state = "above"; show(); };
+$("bSingle").onclick = () => { king = false; show(); };
+$("bKing").onclick = () => { king = true; show(); };
+$("fov").onchange = () => { fovLines.visible = $("fov").checked; };
+resize(); show();
+(function loop() {
+  requestAnimationFrame(loop); ctl.update();
+  const fv = fovLines.visible; R.render(scene, C);
+  fovLines.visible = false; camR.render(scene, CC); fovLines.visible = fv;
+})();
+</script>
+</body>
+</html>

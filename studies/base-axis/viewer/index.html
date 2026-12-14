@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sir Pinch-a-lot: servo 0 axis references on the base platform</title>
+<style>
+  :root { --bg:#f4f3ef; --ink:#1d1d1b; --mute:#6b6a64; --line:#d9d6cc; --axis:#d2312b; --ref:#1f8a4c; --seam:#c98a00; --edge:#2a62c9; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  #wrap { display:grid; grid-template-columns: minmax(0,1fr) 380px; height:100%; }
+  #view { position:relative; min-height:420px; }
+  #panel { overflow:auto; border-left:1px solid var(--line); padding:16px 18px 24px; background:#fbfaf7; }
+  h1 { font-size:17px; margin:0 0 4px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin:18px 0 6px; }
+  p { margin:6px 0; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; }
+  td,th { border-bottom:1px solid var(--line); padding:4px 4px; text-align:left; vertical-align:top; }
+  th { color:var(--mute); font-weight:600; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  .ctl label { display:block; margin:3px 0; cursor:pointer; }
+  .lbl { font:600 11px system-ui,sans-serif; padding:1px 5px; border-radius:3px; background:rgba(255,255,255,.88); border:1px solid #bbb; white-space:nowrap; pointer-events:none; }
+  .lbl.axis { color:var(--axis); border-color:var(--axis); }
+  .lbl.ref { color:var(--ref); border-color:var(--ref); }
+  .lbl.seam { color:#8a5f00; border-color:var(--seam); }
+  .lbl.edge { color:var(--edge); border-color:var(--edge); }
+  .lbl.plain { color:#444; }
+  #hint { position:absolute; left:10px; bottom:8px; color:var(--mute); font-size:12px; background:rgba(244,243,239,.85); padding:2px 6px; border-radius:3px; }
+  #views { position:absolute; left:10px; top:10px; display:flex; gap:6px; }
+  #views button { font:12px system-ui,sans-serif; padding:4px 9px; border:1px solid #bbb; background:#fff; border-radius:4px; cursor:pointer; }
+  .note { font-size:12px; color:var(--mute); }
+  @media (max-width: 820px) { #wrap { grid-template-columns:1fr; grid-template-rows: 60vh auto; } #panel { border-left:none; border-top:1px solid var(--line);} }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="view">
+    <div id="views">
+      <button data-v="iso">3D</button><button data-v="top">Top</button><button data-v="front">Front</button><button data-v="side">Side</button>
+    </div>
+    <div id="hint">Drag to rotate · right-drag to pan · scroll to zoom</div>
+  </div>
+  <div id="panel">
+    <h1>Servo 0 (waist) axis on the base platform</h1>
+    <p class="note">Sir Pinch-a-lot, Rev B. Units: mm. Grid frame G: origin on the servo 0 shaft axis at table level; +x<sub>G</sub> perpendicular to the seam, toward the half <em>without</em> the servo tower; +y<sub>G</sub> along the seam, toward the end farther from the shaft; z up.</p>
+
+    <h2>Show</h2>
+    <div class="ctl">
+      <label><input type="checkbox" id="cTower" checked> Servo tower, servo bracket, servo, horn</label>
+      <label><input type="checkbox" id="cBolts" checked> Bolts used in the model</label>
+      <label><input type="checkbox" id="cGrid" checked> Grid paper (10 mm) aligned to G</label>
+      <label><input type="checkbox" id="cDims" checked> Dimension lines</label>
+      <label><input type="checkbox" id="cLabels" checked> Labels</label>
+      <label><input type="checkbox" id="cGhost"> See-through platform</label>
+    </div>
+
+    <h2>Legend</h2>
+    <p><span class="sw" style="background:var(--axis)"></span>Servo 0 shaft axis (vertical line, horn on top)</p>
+    <p><span class="sw" style="background:var(--seam)"></span>Seam between the halves (top and bottom)</p>
+    <p><span class="sw" style="background:var(--ref)"></span>Reference holes (Ø8 centres, open half)</p>
+    <p><span class="sw" style="background:var(--edge)"></span>Marks to put on the bottom-flange edges</p>
+
+    <h2>Where the axis is</h2>
+    <table>
+      <tr><th>From this reference</th><th class="n">x<sub>G</sub></th><th class="n">y<sub>G</sub></th></tr>
+      <tr><td>Seam (web-to-web contact plane)</td><td class="n">+1.75</td><td class="n">—</td></tr>
+      <tr><td>Ø8 hole centres on the open half (line of 3)</td><td class="n">+31.25</td><td class="n">—</td></tr>
+      <tr><td>Middle Ø8 hole, open half</td><td class="n">+31.25</td><td class="n">+9.5</td></tr>
+      <tr><td>Ø8 hole nearer the shaft end</td><td class="n">+31.25</td><td class="n">−25.5</td></tr>
+      <tr><td>Ø8 hole at the far end</td><td class="n">+31.25</td><td class="n">+44.5</td></tr>
+      <tr><td>End edge nearer the shaft</td><td class="n">—</td><td class="n">−35.5</td></tr>
+      <tr><td>Far end edge</td><td class="n">—</td><td class="n">+54.5</td></tr>
+      <tr><td>Outer edge, tower half</td><td class="n">−40.25</td><td class="n">—</td></tr>
+      <tr><td>Outer edge, open half</td><td class="n">+43.75</td><td class="n">—</td></tr>
+    </table>
+    <p class="note">Read a row as "the reference sits at this coordinate in G". Example: the seam is 1.75 mm on the +x<sub>G</sub> side of the axis, so the axis is 1.75 mm from the seam on the tower side.</p>
+
+    <h2>Marks for the frame</h2>
+    <p>On the two <b>end edges</b> of the bottom flanges, mark x<sub>G</sub> = 0: 1.75 mm from the seam, on the tower side.</p>
+    <p>On the two <b>outer side edges</b> of the bottom flanges, mark y<sub>G</sub> = 0: 35.5 mm from the end nearer the shaft (54.5 mm from the other end).</p>
+    <p>The two end marks give the y<sub>G</sub> grid line; the two side marks give the x<sub>G</sub> grid line. Their crossing on the paper is the axis.</p>
+
+    <h2>Confidence</h2>
+    <p class="note">Design value from the bolt-hole chain: (−1.75, −9.5) in platform coordinates. Independent value from the CAD placements, snapped at each bolted joint: (−1.77, −9.55) at the servo case bottom to (−1.48, −9.68) at the horn; the spread is the 0.42° tilt left by the placement fit. Expected real-arm scatter from bolt clearances (Ø3 holes, M3 bolts) and servo tolerance: about ±0.5 mm, worst about ±1 mm. Check with the jaw-tip circle fit (PTXY) before relying on it below 1 mm.</p>
+    <p class="note">Method and source data: studies/base-axis/README.md in rot3u-robots. The base is drawn from hole positions and plate sizes measured in the CAD (square bends, no bend radii); the servo bracket and servo are boxes. Base CAD from Addison Sears-Collins' 6-DOF arm model (2020).</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
+<script>
+(function(){
+// ---------- geometry constants (platform frame P, mm; z = 0 on the table) ----------
+const T = 1.5;                 // sheet thickness
+const L = 90, HL = 45;         // bracket length along y
+const FL = 42;                 // flange width (from web outer face)
+const H = 28.5;                // U outer width = platform height
+const AX = [-1.75, -9.5];      // servo 0 axis in P (design value)
+const VROWS = [-35, 0, 35];    // y of the three Ø8 holes
+// flange hole pattern, (u = distance from web outer face, v = y), diameters
+function flangeHoles(){ const h=[]; for(const v of VROWS){ h.push([29.5,v,8]); h.push([22,v,3]); h.push([37,v,3]); h.push([29.5,v-7.5,3]); h.push([29.5,v+7.5,3]); } h.push([37,-14,3]); h.push([37,14,3]); return h; }
+// web hole pattern, (w = height from bottom face, v = y)
+function webHoles(){ const h=[]; for(const v of VROWS){ h.push([14.25,v,8]); h.push([6.75,v,3]); h.push([21.75,v,3]); h.push([14.25,v-7.5,3]); h.push([14.25,v+7.5,3]); } return h; }
+
+// ---------- scene ----------
+const view = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.setClearColor(0xf4f3ef);
+view.appendChild(renderer.domElement);
+const lab = new THREE.CSS2DRenderer(); lab.domElement.style.position='absolute'; lab.domElement.style.top='0'; lab.domElement.style.pointerEvents='none';
+view.appendChild(lab.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(35,1,1,5000);
+cam.up.set(0,0,1);
+const ctl = new THREE.OrbitControls(cam, renderer.domElement);
+ctl.target.set(0,0,25); ctl.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff,0x888877,0.85));
+const dl = new THREE.DirectionalLight(0xffffff,0.55); dl.position.set(120,-160,260); scene.add(dl);
+const dl2 = new THREE.DirectionalLight(0xffffff,0.25); dl2.position.set(-200,150,80); scene.add(dl2);
+
+const C = { half1:0x8f9aa6, half2:0x7f95b8, tower:0xa58bb3, mfb:0xc99a4a, servo:0x2f2f2f, horn:0xb8bec6, bolt:0x2b2b2b,
+            axis:0xd2312b, ref:0x1f8a4c, seam:0xc98a00, edge:0x2a62c9, dim:0x555555 };
+const groups = { base:new THREE.Group(), tower:new THREE.Group(), bolts:new THREE.Group(), grid:new THREE.Group(), dims:new THREE.Group(), labels:[] };
+Object.values(groups).forEach(g=>{ if(g.isObject3D) scene.add(g); });
+const metal = (c)=> new THREE.MeshStandardMaterial({color:c, metalness:0.35, roughness:0.55, side:THREE.DoubleSide});
+const baseMats = [];
+
+// plate: 2D outline rectangle [a0,a1]x[b0,b1] with circular holes, extruded thickness t along local z
+function plate(a0,a1,b0,b1,holes,t,mat){
+  const s = new THREE.Shape(); s.moveTo(a0,b0); s.lineTo(a1,b0); s.lineTo(a1,b1); s.lineTo(a0,b1); s.lineTo(a0,b0);
+  for(const [a,b,d] of holes){ const p=new THREE.Path(); p.absarc(a,b,d/2,0,Math.PI*2,true); s.holes.push(p); }
+  const g = new THREE.ExtrudeGeometry(s,{depth:t, bevelEnabled:false, curveSegments:24});
+  return new THREE.Mesh(g,mat);
+}
+// matrix from local (a,b,c) axes to P
+function place(mesh, ea, eb, ec, o){ const m=new THREE.Matrix4().makeBasis(new THREE.Vector3(...ea),new THREE.Vector3(...eb),new THREE.Vector3(...ec)); m.setPosition(...o); mesh.applyMatrix4(m); return mesh; }
+
+// U channel lying with its web vertical at the seam; s = -1 (tower half, x<0) or +1 (open half)
+function halfBracket(s, color){
+  const mat = metal(color); baseMats.push(mat);
+  const g = new THREE.Group();
+  const fh = flangeHoles().map(([u,v,d])=>[s*u, v, d]);
+  // bottom flange z 0..T, top flange z H-T..H ; x from 0 to s*FL
+  const xa = Math.min(0,s*FL), xb = Math.max(0,s*FL);
+  g.add(place(plate(xa,xb,-HL,HL,fh,T,mat),[1,0,0],[0,1,0],[0,0,1],[0,0,0]));
+  g.add(place(plate(xa,xb,-HL,HL,fh,T,mat),[1,0,0],[0,1,0],[0,0,1],[0,0,H-T]));
+  // web: local a = y, b = z, extrude along x (into the half)
+  const wh = webHoles().map(([w,v,d])=>[v,w,d]);
+  const web = plate(-HL,HL,T,H-T,wh,T,mat);
+  place(web,[0,1,0],[0,0,1],[s,0,0],[0,0,0]);   // web occupies x 0..s*T
+  g.add(web);
+  return g;
+}
+groups.base.add(halfBracket(-1,C.half1));
+groups.base.add(halfBracket(+1,C.half2));
+
+// servo tower: same U part standing on the tower half's top flange; web on top of it, flanges vertical
+(function(){
+  const mat = metal(C.tower); const g = groups.tower;
+  const cx = -29.5, x0 = cx-14.25, x1 = cx+14.25, z0 = H;
+  // web (horizontal): holes = web pattern centred on cx (w measured from x0)
+  const wh = webHoles().map(([w,v,d])=>[x0+w, v, d]);
+  g.add(place(plate(x0,x1,-HL,HL,wh,T,mat),[1,0,0],[0,1,0],[0,0,1],[0,0,z0]));
+  // two vertical flanges: local a = y, b = z (height above web outer face), extrude along x
+  const fh = flangeHoles().map(([u,v,d])=>[v, z0+u, d]);
+  g.add(place(plate(-HL,HL,z0+T,z0+FL,fh,T,mat),[0,1,0],[0,0,1],[1,0,0],[x0,0,0]));
+  g.add(place(plate(-HL,HL,z0+T,z0+FL,fh,T,mat),[0,1,0],[0,0,1],[1,0,0],[x1-T,0,0]));
+  // servo bracket (simplified: heart wall plate + ear tabs), servo body, horn
+  const mfbMat = new THREE.MeshStandardMaterial({color:C.mfb, metalness:.3, roughness:.6, transparent:true, opacity:.75, side:THREE.DoubleSide});
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(1,58,36.5), mfbMat); wall.position.set(x1+0.5, 0, 44.3+18.25); g.add(wall);
+  const tabA = new THREE.Mesh(new THREE.BoxGeometry(25,6,1.5), mfbMat); tabA.position.set(x1+12.5,-26,80.2); g.add(tabA);
+  const tabB = tabA.clone(); tabB.position.y = 26; g.add(tabB);
+  const srv = new THREE.Mesh(new THREE.BoxGeometry(19.7,40.7,36.0), new THREE.MeshStandardMaterial({color:C.servo, roughness:.8}));
+  srv.position.set(AX[0], AX[1]+9.5, 49.8+18); g.add(srv);
+  const ears = new THREE.Mesh(new THREE.BoxGeometry(19.7,53.6,2.5), new THREE.MeshStandardMaterial({color:C.servo, roughness:.8}));
+  ears.position.set(AX[0], AX[1]+9.5, 82.4); g.add(ears);
+  const horn = new THREE.Mesh(new THREE.CylinderGeometry(10,10,5,48), metal(C.horn)); horn.rotation.x = Math.PI/2; horn.position.set(AX[0],AX[1],91.6); g.add(horn);
+})();
+
+// bolts used in the model (heads drawn as short cylinders)
+(function(){
+  const m = new THREE.MeshStandardMaterial({color:C.bolt, roughness:.5, metalness:.5});
+  const head = (p, dir)=>{ const c=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,1.6,16), m); const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(...dir)); c.quaternion.copy(q); c.position.set(...p); groups.bolts.add(c); };
+  for(const v of VROWS){ for(const [dz,dv] of [[-7.5,0],[7.5,0],[0,-7.5],[0,7.5]]) head([-T-0.8, v+dv, 14.25+dz],[1,0,0]); }      // web to web
+  for(const v of VROWS){ for(const [du,dv] of [[-7.5,0],[7.5,0],[0,-7.5],[0,7.5]]) head([-29.5+du, v+dv, H+T+0.8],[0,0,1]); }    // tower to platform
+  for(const [dv,dz] of [[-7.5,0],[7.5,0],[0,-7.5],[0,7.5]]) head([-15.25-T-0.8, dv, 58+dz],[1,0,0]);                              // servo bracket to tower
+})();
+
+// ---------- reference overlays ----------
+function line(pts, color, width){ const g=new THREE.BufferGeometry().setFromPoints(pts.map(p=>new THREE.Vector3(...p))); return new THREE.Line(g,new THREE.LineBasicMaterial({color, linewidth:width||1})); }
+function tube(a,b,r,color){ const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b); const d=B.clone().sub(A); const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12), new THREE.MeshBasicMaterial({color})); c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize()); c.position.copy(A).add(d.multiplyScalar(.5)); return c; }
+function label(text, p, cls){ const d=document.createElement('div'); d.className='lbl '+cls; d.textContent=text; const o=new THREE.CSS2DObject(d); o.position.set(...p); scene.add(o); groups.labels.push(o); return o; }
+
+// axis
+scene.add(tube([AX[0],AX[1],-6],[AX[0],AX[1],118],0.45,C.axis));
+const dot = new THREE.Mesh(new THREE.CircleGeometry(2.2,32), new THREE.MeshBasicMaterial({color:C.axis})); dot.position.set(AX[0],AX[1],0.05); scene.add(dot);
+label('servo 0 axis', [AX[0],AX[1],121], 'axis');
+// seam (top and table level)
+scene.add(tube([0,-HL-6,H+0.15],[0,HL+6,H+0.15],0.35,C.seam));
+scene.add(tube([0,-HL-6,0.15],[0,HL+6,0.15],0.35,C.seam));
+label('seam', [0,HL+10,H+2], 'seam');
+// reference rings on the open half's Ø8 holes (top flange) + the matching table-level points
+for(const v of VROWS){
+  const r = new THREE.Mesh(new THREE.RingGeometry(4.3,5.6,40), new THREE.MeshBasicMaterial({color:C.ref, side:THREE.DoubleSide})); r.position.set(29.5,v,H+0.2); scene.add(r);
+  scene.add(tube([29.5,v,H+0.2],[29.5,v,H+12],0.25,C.ref));
+}
+label('Ø8 holes: x_G = +31.25', [29.5, 35, H+16], 'ref');
+// edge marks on the bottom flanges (x_G = 0 on the end edges, y_G = 0 on the side edges)
+for(const y of [-HL,HL]) scene.add(tube([AX[0],y,-0.3],[AX[0],y,T+0.3],0.6,C.edge)), scene.add(tube([AX[0],y,0.2],[AX[0],y+(y<0?-8:8),0.2],0.4,C.edge));
+for(const x of [-FL,FL]) scene.add(tube([x,AX[1],-0.3],[x,AX[1],T+0.3],0.6,C.edge)), scene.add(tube([x,AX[1],0.2],[x+(x<0?-8:8),AX[1],0.2],0.4,C.edge));
+label('mark: 1.75 from seam', [AX[0],-HL-12,3], 'edge');
+label('mark: 35.5 from end', [FL+12,AX[1],3], 'edge');
+label('mark', [-FL-10,AX[1],3], 'edge');
+label('mark', [AX[0],HL+12,3], 'edge');
+
+// dimension lines (table level, dashed look by thin lines + ticks)
+(function(){
+  const g = groups.dims, z = 0.4;
+  const dim = (a,b,txt,off)=>{ g.add(line([a,b],C.dim)); for(const p of [a,b]) g.add(tube([p[0],p[1],z-0.01],[p[0],p[1],z+3],0.2,C.dim)); const m=[(a[0]+b[0])/2+(off?off[0]:0),(a[1]+b[1])/2+(off?off[1]:0),z+4]; const o=label(txt,m,'plain'); o.userData.dim=true; };
+  dim([AX[0],-HL-20,z],[0,-HL-20,z],'1.75',[0,-5]);
+  dim([AX[0],-HL-20,z],[29.5,-HL-20,z],'31.25',[0,4]);
+  dim([FL+20,-HL,z],[FL+20,AX[1],z],'35.5',[4,0]);
+  dim([FL+20,AX[1],z],[FL+20,HL,z],'54.5',[4,0]);
+  dim([29.5+12,AX[1],z],[29.5+12,0,z],'9.5',[4,0]);
+  g.add(line([[AX[0],-HL-22,z],[AX[0],AX[1],z]],C.axis)); g.add(line([[0,-HL-22,z],[0,-HL,z]],C.seam));
+  g.add(line([[FL,AX[1],z],[FL+22,AX[1],z]],C.axis)); g.add(line([[FL,-HL,z],[FL+22,-HL,z]],C.dim)); g.add(line([[FL,HL,z],[FL+22,HL,z]],C.dim));
+})();
+
+// grid paper aligned to G
+(function(){
+  const g = groups.grid, S=150, z=-0.25;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(2*S,2*S), new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.85}));
+  paper.position.set(AX[0],AX[1],z-0.05); g.add(paper);
+  const pts=[], major=[];
+  for(let k=-S;k<=S;k+=10){ (k%50===0?major:pts).push(AX[0]+k,AX[1]-S,z, AX[0]+k,AX[1]+S,z, AX[0]-S,AX[1]+k,z, AX[0]+S,AX[1]+k,z); }
+  const mk=(arr,c)=>{ const bg=new THREE.BufferGeometry(); bg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3)); return new THREE.LineSegments(bg,new THREE.LineBasicMaterial({color:c})); };
+  g.add(mk(pts,0xcfdbe6)); g.add(mk(major,0x9fb6cc));
+  g.add(tube([AX[0],AX[1],z+0.1],[AX[0]+S,AX[1],z+0.1],0.35,0x333333));
+  g.add(tube([AX[0],AX[1],z+0.1],[AX[0],AX[1]+S,z+0.1],0.35,0x333333));
+  const lx=label('+x_G',[AX[0]+S+8,AX[1],0],'plain'); lx.userData.grid=true;
+  const ly=label('+y_G',[AX[0],AX[1]+S+8,0],'plain'); ly.userData.grid=true;
+})();
+label('tower half', [-29.5,-HL-6,H+50], 'plain').userData.tower=true;
+label('open half', [29.5,-HL-6,H+4], 'plain');
+
+// ---------- controls ----------
+const $=id=>document.getElementById(id);
+function applyVis(){
+  groups.tower.visible=$('cTower').checked; groups.bolts.visible=$('cBolts').checked; groups.grid.visible=$('cGrid').checked; groups.dims.visible=$('cDims').checked;
+  const L=$('cLabels').checked;
+  for(const o of groups.labels){ let v=L; if(o.userData.dim) v=v&&$('cDims').checked; if(o.userData.grid) v=v&&$('cGrid').checked; if(o.userData.tower) v=v&&$('cTower').checked; o.visible=v; o.element.style.display=v?'':'none'; }
+  for(const m of baseMats){ m.transparent=$('cGhost').checked; m.opacity=$('cGhost').checked?0.35:1; m.depthWrite=!$('cGhost').checked; m.needsUpdate=true; }
+}
+['cTower','cBolts','cGrid','cDims','cLabels','cGhost'].forEach(id=>$(id).addEventListener('change',applyVis));
+const VIEWS={ iso:[[170,-230,190],[0,0,25]], top:[[AX[0],AX[1]-0.01,420],[AX[0],AX[1],0]], front:[[0,-360,40],[0,0,35]], side:[[360,0,40],[0,0,35]] };
+function setView(k){ const [p,t]=VIEWS[k]; cam.position.set(...p); ctl.target.set(...t); ctl.update(); }
+document.querySelectorAll('#views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+
+function resize(){ const w=view.clientWidth, h=view.clientHeight; renderer.setSize(w,h); lab.setSize(w,h); cam.aspect=w/h; cam.updateProjectionMatrix(); }
+window.addEventListener('resize',resize);
+resize(); setView('iso'); applyVis();
+(function loop(){ requestAnimationFrame(loop); ctl.update(); renderer.render(scene,cam); lab.render(scene,cam); })();
+})();
+</script>
+</body>
+</html>

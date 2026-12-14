@@ -1,0 +1,179 @@
+{
+ "name": "rot3u_base_brace_far",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "top",
+ "_frame": "spec x = 0 on the servo-side face of the tower's inner leaf (+x toward the robot's front), z = 0 on the table, y = 0 at the end of the base this brace sits at (the end farther from the servo 0 shaft; +y outward). Positions from the Rev B CAD base (sw-parts:rot3u_armA_mass_model parts), placed and snapped on their bolted holes.",
+ "_rev": "rev 1 (2026-11-19): holes and tab raised LIFT = 1.5 over the CAD stack after the shim test on the first print",
+ "params": {
+  "TAB_T": 4.0,
+  "WEB_T": 5.0,
+  "FOOT_T": 5.0,
+  "FOOT_OUT": 16.0,
+  "LIFT": 1.5,
+  "TAB_TOP": "70 + LIFT",
+  "TAB_BOT": "46 + LIFT",
+  "TOE": 28.09,
+  "YW0": 1.73,
+  "TAB_IN": 15.03,
+  "TAB_HOLE_D": 3.6,
+  "FOOT_HOLE_D": 4.8,
+  "FH_Y": "YW0 + WEB_T + 8.5"
+ },
+ "release": {
+  "units": {
+   "part": "MMGS"
+  },
+  "material": "PLA",
+  "title_block": {
+   "description": "ROT3U base brace, far end"
+  },
+  "fab": {
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "+X",
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none"
+  },
+  "after_build": {
+   "leave_open": "part"
+  }
+ },
+ "features": [
+  {
+   "id": "Foot",
+   "op": "extrude",
+   "plane": {
+    "z": 0
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "FOOT_T",
+   "profile": {
+    "rect": {
+     "w": "(TAB_T) - (-TOE)",
+     "h": "(YW0 + WEB_T + FOOT_OUT) - (YW0)",
+     "cx": "((-TOE) + (TAB_T))/2",
+     "cy": "((YW0) + (YW0 + WEB_T + FOOT_OUT))/2"
+    }
+   }
+  },
+  {
+   "id": "Web",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "YW0"
+   },
+   "extent": "blind",
+   "dir": "-n",
+   "depth": "WEB_T",
+   "profile": {
+    "polygon": [
+     [
+      "TAB_T",
+      0
+     ],
+     [
+      "TAB_T",
+      "TAB_TOP"
+     ],
+     [
+      0,
+      "TAB_TOP"
+     ],
+     [
+      "-TOE",
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "id": "Tab",
+   "op": "extrude",
+   "plane": {
+    "z": "TAB_BOT"
+   },
+   "extent": "blind",
+   "dir": "+z",
+   "depth": "TAB_TOP - TAB_BOT",
+   "profile": {
+    "rect": {
+     "w": "(TAB_T) - (0)",
+     "h": "(YW0 + WEB_T) - (-TAB_IN)",
+     "cx": "((0) + (TAB_T))/2",
+     "cy": "((-TAB_IN) + (YW0 + WEB_T))/2"
+    }
+   }
+  },
+  {
+   "id": "TabHoles",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "TAB_T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "TAB_HOLE_D",
+      "cx": -2.53,
+      "cy": "57.86 + LIFT"
+     }
+    },
+    {
+     "circle": {
+      "d": "TAB_HOLE_D",
+      "cx": -10.02,
+      "cy": "65.37 + LIFT"
+     }
+    },
+    {
+     "circle": {
+      "d": "TAB_HOLE_D",
+      "cx": -10.04,
+      "cy": "50.37 + LIFT"
+     }
+    }
+   ],
+   "_note": "coaxial with the CAD holes of the tower's inner leaf (u 22 / 29.5 / 37 from the web, 2.5 and 10 from the end), raised by LIFT"
+  },
+  {
+   "id": "FootHoles",
+   "op": "cut",
+   "plane": {
+    "z": "FOOT_T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "FOOT_HOLE_D",
+      "cx": -4.39,
+      "cy": "FH_Y"
+     }
+    },
+    {
+     "circle": {
+      "d": "FOOT_HOLE_D",
+      "cx": -13.89,
+      "cy": "FH_Y"
+     }
+    },
+    {
+     "circle": {
+      "d": "FOOT_HOLE_D",
+      "cx": -23.39,
+      "cy": "FH_Y"
+     }
+    }
+   ]
+  }
+ ]
+}

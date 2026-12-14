@@ -1,0 +1,18 @@
+# Touch test for tools/touch_refit.py (bring-up guide, stage 5).
+# One line per point: the first five pulses from ik_demo's W line (channels 0 to 4), then where the
+# jaw tips really are on the paper (cm, read to a quarter centimeter) and their height above it (mm).
+# Lines starting with # are skipped.
+#
+# The lines below are a made-up example, not a measurement: a pretend arm with Sir Pinch-a-lot's
+# robot file whose base sits 2 degrees clockwise of its commands and whose wrist leans 2 degrees
+# outward. Try the tool on it from the repository folder:
+#   python tools/touch_refit.py configs/rot3u_sir_pinch_a_lot_revB/robot_config.h configs/tasks/demo3_task_config.h bringup/worksheets/touches-example.csv --joints 0,3
+# It should report offsets near -2 (base) and +2 (wrist). Replace the lines with your own readings.
+#
+# us0, us1, us2, us3, us4, X_cm, Y_cm, tip_mm
+1694,1068,1178,1297,500, 12,4.5, 18
+1203,1025,1112,1319,500, 11.5,-9.5, 18
+2075,1110,1265,1253,500, 5.25,12.75, 14
+1476,940,992,1353,500, 14.75,-1.75, 14
+931,1089,1222,1275,500, 5.75,-15, 16
+1857,983,1047,1342,500, 11,9.5, 17

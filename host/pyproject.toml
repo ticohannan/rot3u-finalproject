@@ -1,0 +1,18 @@
+[project]
+name = "rot3u_host"
+version = "0.2.2"
+description = "Python/Jupyter host link for the rot3u-robots Arduino sketches (DD-HOST v0.1)"
+authors = [{ name = "Tico Hannan" }]
+license = { text = "BSD-3-Clause" }
+requires-python = ">=3.10"
+dependencies = ["pyserial>=3.5"]
+
+[project.optional-dependencies]
+notebook = ["ipywidgets>=8"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["rot3u_host"]

@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calibrate Camera with One Photo</title>
+<!--
+  Calibrate Camera web tool. Copyright (c) 2026 Tico Hannan. BSD-3-Clause (see the repository LICENSE).
+
+  The linear method, the orthocenter step and the sample photo and points come from
+  "Calibrate Camera with one Photo (Linear Method)" v1.2.0, https://www.mathworks.com/matlabcentral/fileexchange/73079
+  by Steban Soto, Cora Yuzhu, Aaron T. Becker, Shreyas Poyrekar, Nima Eskandari and Utkarsh Gupta:
+
+  Copyright (c) 2024, Aaron T. Becker's Robot Swarm Lab. All rights reserved.
+
+  Redistribution and use in source and binary forms, with or without modification, are permitted
+  provided that the following conditions are met:
+  * Redistributions of source code must retain the above copyright notice, this list of conditions
+    and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice, this list of conditions
+    and the following disclaimer in the documentation and/or other materials provided with the distribution
+  * Neither the name of University of Houston nor the names of its contributors may be used to endorse
+    or promote products derived from this software without specific prior written permission.
+
+  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+  WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+  PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+  ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+  TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF
+  ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+-->
+<style>
+/* Layout idea: a bench instrument. One column, a numbered step bar, each step one figure plus its controls. */
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --ink:#15171c; --ink-2:#555b68; --line:#d5d9e2;
+  --accent:#5a3fc0; --accent-ink:#ffffff; --good:#12784f; --warn:#9a5b00; --bad:#b3261e;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --fig:#ffffff;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark;
+    --bg:#14151a; --panel:#1d1f26; --ink:#eef0f4; --ink-2:#a9afbd; --line:#343844;
+    --accent:#a595f2; --accent-ink:#15121f; --good:#4fc79a; --warn:#e3a443; --bad:#f0857d;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; }
+}
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#14151a; --panel:#1d1f26; --ink:#eef0f4; --ink-2:#a9afbd; --line:#343844;
+  --accent:#a595f2; --accent-ink:#15121f; --good:#4fc79a; --warn:#e3a443; --bad:#f0857d;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--font)}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 16px 40px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+h1{font-size:19px;margin:0;font-weight:650;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:15px;margin:0;font-weight:650}
+h3{font-size:14px;margin:6px 0 0;font-weight:650}
+.sub{color:var(--ink-2);font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.grid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:820px){.grid2,.grid2.even{grid-template-columns:minmax(0,1fr)}}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+nav button{flex:0 0 auto;display:flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--panel);
+  color:var(--ink);border-radius:8px;padding:7px 11px;font:inherit;cursor:pointer}
+nav button .n{font:600 12px var(--mono);color:var(--ink-2)}
+nav button .st{font:12px var(--mono);color:var(--ink-2)}
+nav button .st.ok{color:var(--good)}
+nav button[aria-selected="true"]{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:none;flex-direction:column;gap:12px}
+section.on{display:flex}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:6px 11px;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.seg{display:inline-flex}
+.seg .btn{border-radius:0;margin-left:-1px}
+.seg .btn:first-child{border-radius:7px 0 0 7px;margin-left:0}
+.seg .btn:last-child{border-radius:0 7px 7px 0}
+select,input[type=number],input[type=text]{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:5px 8px}
+input[type=number]{width:5.6em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+label{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;max-width:100%}
+select{max-width:100%;min-width:0;text-overflow:ellipsis}
+textarea{width:100%;min-height:300px;border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:8px;
+  font:13px/1.45 var(--mono);white-space:pre;overflow:auto;resize:vertical}
+textarea.out{min-height:220px}
+pre.out{margin:0;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font:12.5px/1.5 var(--mono);overflow-x:auto;white-space:pre}
+.prompt{font-weight:650;font-size:16px;min-height:1.5em}
+.note{font-size:13px;color:var(--ink-2);max-width:72ch}
+.msg{font-size:13px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);max-width:90ch}
+.msg.warn{border-color:var(--warn);color:var(--warn)} .msg.bad{border-color:var(--bad);color:var(--bad)} .msg.ok{border-color:var(--good);color:var(--good)}
+.msg:empty{display:none}
+ul.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.checks li{font-size:13px;padding:6px 10px;border-left:4px solid var(--line);background:var(--bg);border-radius:0 6px 6px 0;max-width:95ch}
+ul.checks li.warn{border-left-color:var(--warn)} ul.checks li.bad{border-left-color:var(--bad)} ul.checks li.ok{border-left-color:var(--good)} ul.checks li.info{border-left-color:var(--s1)}
+ul.checks li b{font-weight:650}
+details.guide{border:1px dashed var(--line);border-radius:8px;padding:6px 10px;font-size:13.5px;max-width:95ch}
+details.guide summary{cursor:pointer;font-weight:600;color:var(--accent)}
+details.guide ul,details.guide ol{margin:6px 0 4px;padding-left:20px}
+details.guide li{margin:3px 0}
+.fig{background:var(--fig);border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative}
+canvas.view{display:block;width:100%;height:min(68vh,640px);touch-action:none;cursor:crosshair}
+canvas.scene{display:block;width:100%;height:340px;touch-action:none;cursor:grab}
+canvas.scene.small{height:230px}
+#topView{display:block;max-width:100%}
+video{display:block;width:100%;max-height:60vh;background:#000;border-radius:8px}
+.count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 120px var(--font);color:#fff;text-shadow:0 2px 12px #000;pointer-events:none}
+#photoPrev canvas{display:block;max-width:100%;height:auto;border-radius:8px}
+table{border-collapse:collapse;font-size:13px}
+td,th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--ink-2)} td:first-child,th:first-child{text-align:left}
+.kv td{font-family:var(--mono)} .kv td:first-child{font-family:var(--font);color:var(--ink-2)}
+tr.pick{cursor:pointer} tr.pick:hover td{background:var(--bg)}
+.scroll{overflow-x:auto}
+.tall{max-height:300px;overflow:auto}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+#chartBox{position:relative}
+#chart{display:block;width:100%;height:auto}
+#tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:6px 9px;font-size:12px;display:none;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px}
+.fields label{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:12.5px;color:var(--ink-2)}
+.fields input{width:100%}
+#tab-guide h3{margin-top:14px} #tab-guide p,#tab-guide li{max-width:80ch} #tab-guide ul,#tab-guide ol{margin:4px 0;padding-left:22px}
+#tab-guide table td,#tab-guide table th{text-align:left;vertical-align:top}
+code{font-family:var(--mono);font-size:.93em}
+footer{font-size:12px;color:var(--ink-2);max-width:95ch}
+a{color:var(--accent)}
+@media (pointer:coarse){
+  .btn,select,input[type=number],input[type=text]{min-height:42px;padding:8px 13px}
+  nav button{padding:10px 13px}
+  input[type=checkbox]{width:22px;height:22px}
+  canvas.view{height:min(62vh,640px)}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>Calibrate Camera with One Photo</h1>
+    <div class="sub">Find where a camera was and how it sees, from one photo and a tape measure. Linear method of Tsai, as in Spong, Hutchinson and Vidyasagar; browser version of the MATLAB tool by Aaron T. Becker's Robot Swarm Lab, with additions for robot cameras.</div>
+  </div>
+  <div class="row">
+    <label for="units">World units
+      <select id="units"><option value="mm">mm</option><option value="cm" selected>cm</option><option value="in">in</option></select></label>
+    <button class="btn" id="saveSession">Save session</button>
+    <button class="btn" id="loadSessionBtn">Load session</button>
+    <input type="file" id="loadSession" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<nav role="tablist" id="nav"></nav>
+<div class="msg" id="globalMsg"></div>
+
+<!-- 1 PHOTO -->
+<section id="tab-photo">
+  <h2>Photo</h2>
+  <details class="guide" open><summary>What makes a good photo</summary>
+    <ul>
+      <li>Many straight edges at right angles to each other (a room corner, a table, boxes), in <b>three</b> directions.</li>
+      <li>Things you can measure at <b>different heights</b>, spread over the whole picture, some of them tall.</li>
+      <li>Mark a world frame in the scene (a right angle drawn on paper is enough) and measure everything from it.</li>
+      <li>For a robot camera: take the photo with <b>that camera, at the size you will use it at</b>. The result does not carry over to another camera or another picture size.</li>
+      <li>Do not use a mirrored picture (selfie cameras mirror the preview). One flip mirrors; two flips are a half turn and are fine.</li>
+    </ul>
+  </details>
+  <div class="row">
+    <button class="btn pri" id="uploadBtn">Upload a photo</button>
+    <input type="file" id="upload" accept="image/*" hidden>
+    <button class="btn" id="snapBtn" hidden>Take a photo with this device</button>
+    <input type="file" id="snap" accept="image/*" capture="environment" hidden>
+    <button class="btn" id="camStart">Use a connected camera</button>
+    <button class="btn" id="sampleBtn">Load the sample photo and points</button>
+  </div>
+  <div class="col" id="camPanel" hidden>
+    <div class="row">
+      <label for="camSel">Camera <select id="camSel"></select></label>
+      <label for="camRes">Size <select id="camRes"><option value="max">largest offered</option><option value="1920x1080">1920 × 1080</option><option value="1280x720">1280 × 720</option><option value="640x480">640 × 480</option></select></label>
+      <label for="camTimer">Self-timer <select id="camTimer"><option value="0">off</option><option value="3">3 s</option><option value="10" selected>10 s</option></select></label>
+      <button class="btn pri" id="camShot">Take photo</button>
+      <button class="btn" id="camStop">Stop camera</button>
+    </div>
+    <div class="sub" id="camInfo"></div>
+    <div class="fig"><video id="video" playsinline muted></video><div class="count" id="count"></div></div>
+    <div class="note">The preview is not mirrored and the photo is saved as the sensor sees it. If the camera is mounted upside down, turn the picture with the buttons below; the same setting is applied to every photo from the camera.</div>
+  </div>
+  <div class="msg" id="camMsg"></div>
+  <div class="row" id="orientRow" hidden>
+    <span class="sub">Turn the picture:</span>
+    <button class="btn" id="rotL">Rotate left</button><button class="btn" id="rotR">Rotate right</button>
+    <button class="btn" id="flipH">Flip left-right</button><button class="btn" id="flipV">Flip up-down</button>
+    <button class="btn" id="orientReset">Reset</button>
+    <span class="sub" id="orientInfo"></span>
+  </div>
+  <div class="row"><span id="photoInfo" class="sub"></span><button class="btn" id="photoDl" hidden>Download this photo (.jpg)</button></div>
+  <div id="photoPrev"></div>
+</section>
+
+<!-- 2 WORLD POINTS -->
+<section id="tab-world">
+  <h2>World points</h2>
+  <details class="guide"><summary>How to enter the points</summary>
+    <ul>
+      <li>One point per line: <b>x, y, z, label</b>, measured from your world frame in the unit chosen at the top right.</li>
+      <li>Points go in groups of four, the corners of a rectangle, in order around it. The label up to the first comma names the rectangle.</li>
+      <li>The axes must follow the right-hand rule: with z up, y is a quarter turn counter-clockwise from x seen from above.</li>
+      <li>Use points in several planes and at several heights. Points that are all on one flat surface only work with the flat-target method (step 5).</li>
+      <li>You can paste the <code>DataW</code> rows of gather3Ddata.m unchanged, or import MATLAB files in step 10.</li>
+    </ul>
+  </details>
+  <div class="note">Units: <b id="unitEcho">cm</b>.</div>
+  <div class="grid2">
+    <div class="col">
+      <textarea id="worldTxt" spellcheck="false" aria-label="World points"></textarea>
+      <div class="row">
+        <label for="convertUnits"><input type="checkbox" id="convertUnits"> Convert these numbers when I change the unit</label>
+      </div>
+      <div class="row">
+        <label for="preset">Replace the list with
+          <select id="preset"><option value="">choose…</option><option value="sample">the sample table (52 points)</option><option value="board">AprilTag checkerboard, tags with borders (24 points, flat)</option><option value="boardnb">AprilTag checkerboard, tags without borders (24 points, flat)</option></select></label>
+      </div>
+      <div class="msg" id="worldMsg"></div>
+    </div>
+    <div class="col">
+      <div class="fig"><canvas class="scene" id="scene2"></canvas></div>
+      <div class="note">Drag to rotate. Check that each rectangle sits where you expect before clicking points.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 CLICK POINTS -->
+<section id="tab-click">
+  <h2>Click the points in the photo</h2>
+  <details class="guide"><summary>How to click accurately</summary>
+    <ul>
+      <li>Click each point the prompt names, in order. Scroll or pinch to zoom in first; the round magnifier shows the exact pixel.</li>
+      <li><b>On a touch screen</b>, keep <i>Finger aim</i> on: put a finger down, slide until the crosshair above it sits on the corner, then lift.</li>
+      <li>A wrong click: <i>Undo</i>, or switch to <i>Adjust</i>, drag the point (or tap it and use the arrow buttons for half-pixel steps).</li>
+      <li>A corner that appears twice in your list is clicked once; the second one is filled in for you (untick the box to click it yourself).</li>
+    </ul>
+  </details>
+  <div class="prompt" id="clickPrompt"></div>
+  <div class="row">
+    <span class="seg"><button class="btn on" id="clickPlace">Place</button><button class="btn" id="clickAdjust">Adjust</button></span>
+    <button class="btn" id="clickUndo">Undo (u)</button>
+    <button class="btn" id="clickFit">Fit photo</button>
+    <button class="btn" id="clickAim" hidden>Finger aim: on</button>
+    <span class="seg" title="Move the selected point by half a pixel"><button class="btn" data-nudge="-1,0" aria-label="left">◀</button><button class="btn" data-nudge="0,-1" aria-label="up">▲</button><button class="btn" data-nudge="0,1" aria-label="down">▼</button><button class="btn" data-nudge="1,0" aria-label="right">▶</button></span>
+    <button class="btn" id="clickClear">Clear all clicks</button>
+  </div>
+  <div class="row"><label for="reuse"><input type="checkbox" id="reuse" checked> Fill in repeated corners from my first click on them</label></div>
+  <div class="grid2">
+    <div class="fig"><canvas class="view" id="viewClick"></canvas></div>
+    <div class="col">
+      <div class="fig"><canvas class="scene small" id="scene3"></canvas></div>
+      <div class="note">The ringed dot is the point to click next.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 ORTHOCENTER -->
+<section id="tab-ortho">
+  <h2>Orthocenter (principal point)</h2>
+  <details class="guide"><summary>What this step does</summary>
+    <ul>
+      <li>The principal point is where the lens axis meets the picture. It is found from three sets of lines that are parallel in the world and at right angles to each other.</li>
+      <li>For each set, mark two lines: two points on the first, two on the second. Long lines far apart work best. Lines that are also parallel in the photo have no vanishing point and cannot be used.</li>
+      <li>The black triangle joins the three vanishing points; the white star is its orthocenter. <i>Fit triangle</i> shows the whole figure.</li>
+      <li>A flat target (a board on a table) has only two directions. Tick <i>Use the photo centre</i> instead.</li>
+    </ul>
+  </details>
+  <div class="prompt" id="orthoPrompt"></div>
+  <div class="row">
+    <span class="seg"><button class="btn on" id="orthoPlace">Place</button><button class="btn" id="orthoAdjust">Adjust</button></span>
+    <button class="btn" id="orthoUndo">Undo (u)</button>
+    <button class="btn" id="orthoClear">Start over</button>
+    <button class="btn" id="orthoFitAll">Fit triangle</button>
+    <button class="btn" id="orthoFit">Fit photo</button>
+    <button class="btn" id="orthoAim" hidden>Finger aim: on</button>
+    <span class="seg"><button class="btn" data-nudge="-1,0" aria-label="left">◀</button><button class="btn" data-nudge="0,-1" aria-label="up">▲</button><button class="btn" data-nudge="0,1" aria-label="down">▼</button><button class="btn" data-nudge="1,0" aria-label="right">▶</button></span>
+    <button class="btn" id="orthoPng">Download figure (.png)</button>
+  </div>
+  <div class="fig"><canvas class="view" id="viewOrtho"></canvas></div>
+  <div class="row">
+    <table class="kv"><tr><td>o<sub>r</sub> (row)</td><td id="orVal">–</td><td>o<sub>c</sub> (column)</td><td id="ocVal">–</td></tr></table>
+    <label for="useCentre"><input type="checkbox" id="useCentre"> Use the photo centre instead</label>
+  </div>
+  <div class="msg" id="orthoMsg"></div>
+</section>
+
+<!-- 5 CALIBRATE -->
+<section id="tab-calib">
+  <h2>Calibration</h2>
+  <details class="guide"><summary>Reading this page</summary>
+    <ul>
+      <li><b>Red</b> rectangles are your clicks. <b>Blue</b> rectangles are the measured world points seen through the camera that was found. They should lie on top of each other.</li>
+      <li><b>T_est</b> is where the camera was, in your world frame. <b>fxe, fye</b> are the focal length in pixels. The white star is the principal point.</li>
+      <li>The figure and the numbers match calibrateCamera.m. If the blue lines are off, step 6 says which rectangles to look at and can correct for lens distortion.</li>
+    </ul>
+  </details>
+  <div class="msg" id="calibMsg"></div>
+  <div class="row">
+    <label for="method">Method <select id="method"><option value="auto">automatic</option><option value="tsai">linear, as calibrateCamera.m</option><option value="planar">flat target (all points in one plane)</option></select></label>
+    <label for="swapFix"><input type="checkbox" id="swapFix"> Draw blue lines with fxe and fye on the axes they were solved for (differs from calibrateCamera.m)</label>
+  </div>
+  <div class="grid2">
+    <div class="col">
+      <div class="fig"><canvas class="view" id="viewCalib"></canvas></div>
+      <div class="row">
+        <button class="btn" id="calibPng">Download figure (.png)</button>
+        <button class="btn" id="calibFit">Fit photo</button>
+      </div>
+    </div>
+    <div class="col">
+      <div class="scroll"><table class="kv" id="paramTbl"></table></div>
+      <div class="fig"><canvas class="scene" id="scene5"></canvas></div>
+      <div class="row"><button class="btn" id="scenePng">Download 3D view (.png)</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 CHECK AND REFINE -->
+<section id="tab-check">
+  <h2>Check and refine</h2>
+  <details class="guide"><summary>What to do here</summary>
+    <ul>
+      <li>Read the checks first. They name the usual causes of a poor fit: a rectangle measured or clicked wrongly, points too flat or too bunched, a mirrored photo, lens distortion.</li>
+      <li>The table lists every rectangle with its error. Click a row to zoom to it. Fix a click in step 3 (<i>Adjust</i>) or a measurement in step 2; nothing else has to be redone.</li>
+      <li><b>Refine</b> starts from the linear answer and adjusts the camera to make the blue and red points agree as well as possible. It can also estimate lens distortion (k1), which the linear method cannot. Small wide-angle cameras need it.</li>
+      <li>The refined camera is extra. For a hand-in that asks for the output of calibrateCamera.m, use the figure in step 5.</li>
+    </ul>
+  </details>
+  <ul class="checks" id="checkList"></ul>
+  <div class="row">
+    <b>Refine:</b>
+    <label for="rfSquare"><input type="checkbox" id="rfSquare" checked> square pixels</label>
+    <label for="rfPP"><input type="checkbox" id="rfPP"> principal point</label>
+    <label for="rfK1"><input type="checkbox" id="rfK1" checked> distortion k1</label>
+    <label for="rfK2"><input type="checkbox" id="rfK2"> k2</label>
+    <button class="btn pri" id="rfRun">Refine</button>
+    <label for="useRefined"><input type="checkbox" id="useRefined"> Use the refined camera in steps 7, 8 and 10</label>
+  </div>
+  <div class="msg" id="rfMsg"></div>
+  <div class="grid2">
+    <div class="col">
+      <div class="legend"><span><i style="background:red"></i>clicked</span><span><i style="background:blue"></i>linear method</span><span><i style="background:#00a651"></i>refined</span><span><i style="background:#e0138c"></i>error, drawn <select id="exag"><option value="1">×1</option><option value="5" selected>×5</option><option value="20">×20</option></select></span></div>
+      <div class="fig"><canvas class="view" id="viewCheck"></canvas></div>
+      <div class="row"><button class="btn" id="checkFit">Fit photo</button><button class="btn" id="checkPng">Download figure (.png)</button></div>
+    </div>
+    <div class="col">
+      <div class="scroll"><table class="kv" id="cmpTbl"></table></div>
+      <div class="scroll tall"><table id="rectTbl"></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 PLANE MAP -->
+<section id="tab-plane">
+  <h2>Plane map: from a pixel to a place on a surface</h2>
+  <details class="guide"><summary>What this is for</summary>
+    <ul>
+      <li>One photo cannot tell how far away a pixel is. If you know the surface it lies on (the table, the board, the top of a 12 mm piece), it can: this step turns pixels into coordinates on that surface, and back.</li>
+      <li><b>From clicked points</b> needs only four clicked points on the surface: no orthocenter and no calibration. It is exact for a lens without distortion.</li>
+      <li><b>From the camera</b> works at any height you type in, for example the top face of a block, and uses the lens correction if you refined in step 6.</li>
+      <li>Move the pointer over the photo to read coordinates. Tap two places to measure the distance between them. The top-down view is the photo redrawn as if seen from straight above; squares should look square.</li>
+    </ul>
+  </details>
+  <div class="row">
+    <label for="planeSrc">Surface <select id="planeSrc"></select></label>
+    <label for="planeZ" id="planeZLab">at height z = <input type="number" id="planeZ" value="0" step="any"> <span class="unitTxt">cm</span></label>
+    <button class="btn" id="planeFit">Fit photo</button>
+    <button class="btn" id="measClear">Clear measurement</button>
+  </div>
+  <div class="msg" id="planeMsg"></div>
+  <div class="prompt" id="planeRead" style="font:600 14px var(--mono)"></div>
+  <div class="grid2 even">
+    <div class="col">
+      <div class="fig"><canvas class="view" id="viewPlane"></canvas></div>
+    </div>
+    <div class="col">
+      <div class="fig"><canvas id="topView" width="10" height="10"></canvas></div>
+      <div class="row"><button class="btn" id="topPng">Download top-down view (.png)</button><span class="sub" id="topInfo"></span></div>
+      <pre class="out" id="planeOut"></pre>
+      <div class="row"><button class="btn" data-copy="planeOut">Copy</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 ROBOT CAMERA -->
+<section id="tab-robot">
+  <h2>Robot camera</h2>
+  <details class="guide"><summary>Using the result on a robot arm</summary>
+    <ol>
+      <li>Hold the arm still in a known pose with the scene in view. Take the photo with the gripper camera at the size the tracking code uses.</li>
+      <li>Calibrate as usual (steps 2 to 6). The world frame can be a sheet of paper or the printed checkerboard on the table.</li>
+      <li>The first table gives the numbers vision code asks for: focal length in pixels, field of view, pixels per degree.</li>
+      <li>To find <b>where the camera sits on the gripper</b>, enter the arm's link lengths, the joint angles of the pose, and where your world frame is in the robot's base frame. The block at the bottom is ready to paste into Python.</li>
+    </ol>
+    The focal length scales with the picture width only between sizes of the same shape (640 × 480 and 1280 × 960). A 16:9 mode usually crops the sensor differently from a 4:3 mode and needs its own calibration.
+  </details>
+  <div class="msg" id="robotMsg"></div>
+  <div class="grid2 even">
+    <div class="col">
+      <h3>Camera</h3>
+      <div class="scroll"><table class="kv" id="camTbl"></table></div>
+      <div class="row">
+        <label for="distZ">At a distance of <input type="number" id="distZ" value="30" step="any"> <span class="unitTxt">cm</span></label>
+        <label for="refW">Focal length for a picture <input type="number" id="refW" value="640" step="1"> pixels wide</label>
+      </div>
+      <div class="scroll"><table class="kv" id="camTbl2"></table></div>
+    </div>
+    <div class="col">
+      <h3>Camera on the gripper (ROT3U, DH frame 5)</h3>
+      <div class="fields">
+        <label>d1, base to shoulder (mm)<input type="number" id="dh_d1" value="113" step="any"></label>
+        <label>r2, shoulder to elbow (mm)<input type="number" id="dh_r2" value="104" step="any"></label>
+        <label>r3, elbow to wrist (mm)<input type="number" id="dh_r3" value="97" step="any"></label>
+        <label>d5, wrist to grasp point (mm)<input type="number" id="dh_d5" value="170" step="any"></label>
+        <label>θ1 base (°)<input type="number" id="q1" value="0" step="any"></label>
+        <label>θ2 shoulder (°)<input type="number" id="q2" value="90" step="any"></label>
+        <label>θ3 elbow (°)<input type="number" id="q3" value="-90" step="any"></label>
+        <label>θ4* wrist pitch (°)<input type="number" id="q4" value="-60" step="any"></label>
+        <label>θ5 wrist roll (°)<input type="number" id="q5" value="0" step="any"></label>
+        <label>World origin in base, x (mm)<input type="number" id="wx" value="0" step="any"></label>
+        <label>World origin in base, y (mm)<input type="number" id="wy" value="0" step="any"></label>
+        <label>World origin in base, z (mm)<input type="number" id="wz" value="0" step="any"></label>
+        <label>World x axis, turned from base x (°)<input type="number" id="wyaw" value="0" step="any"></label>
+      </div>
+      <div class="note">Angles as in <code>docs/robots/rot3u.md</code>. The defaults are the link lengths of Sir Pinch-a-lot Rev B. World z and base z must both point up.</div>
+    </div>
+  </div>
+  <pre class="out" id="robotOut"></pre>
+  <div class="row"><button class="btn" data-copy="robotOut">Copy</button></div>
+</section>
+
+<!-- 9 SENSITIVITY -->
+<section id="tab-sens">
+  <h2>Sensitivity to the number of points</h2>
+  <div class="note">Calibrates with a subset of your points using the linear method, then measures how far every clicked point lands from its reconstruction. The smallest subset is 8 points and the largest is all of them.</div>
+  <div class="row">
+    <label for="sensCount">Subset sizes <input type="number" id="sensCount" min="2" max="60" value="8"></label>
+    <label for="sensMode">Subsets <select id="sensMode"><option value="random">random points, median of trials</option><option value="first">first n points in table order</option></select></label>
+    <label for="sensTrials">Trials <input type="number" id="sensTrials" min="1" max="500" value="30"></label>
+    <label for="sensMetric">Plot <select id="sensMetric"><option value="rmse">RMSE (pixels)</option><option value="var">variance of distance (pixels²)</option></select></label>
+    <label for="sensLog"><input type="checkbox" id="sensLog"> Log y axis</label>
+    <button class="btn pri" id="sensRun">Run</button>
+  </div>
+  <div class="msg" id="sensMsg"></div>
+  <div class="legend" id="legend"></div>
+  <div id="chartBox"><svg id="chart" viewBox="0 0 760 380" role="img" aria-label="Reprojection error against number of calibration points"></svg><div id="tip"></div></div>
+  <div class="row"><button class="btn" id="sensPng">Download plot (.png)</button><button class="btn" id="sensCsv">Download data (.csv)</button></div>
+  <div class="scroll"><table id="sensTbl"></table></div>
+</section>
+
+<!-- 10 FILES -->
+<section id="tab-files">
+  <h2>Import and export</h2>
+  <details class="guide"><summary>Which file for what</summary>
+    <ul>
+      <li><b>Session</b>: everything in this page, photo included. Use it to carry on later or on another device.</li>
+      <li><b>MATLAB .mat files</b>: the same three files gather3Ddata.m, findOrthocenter.m and calibrateCamera.m save. Put them next to the photo and <code>calibrateCamera('photo.jpg')</code> runs with no clicking. Import works the other way: clicks made in MATLAB open here.</li>
+      <li><b>MATLAB script</b>: the same data as text, for pasting, with the camera model and a projection check.</li>
+      <li><b>Camera file / Python</b>: the camera in OpenCV's conventions (K, distortion, R, t). <code>python/calcam.py</code> in the repository reads the camera file; the Python text needs only NumPy.</li>
+    </ul>
+  </details>
+  <div class="row">
+    <b>Import:</b>
+    <button class="btn pri" id="impBtn">MATLAB .mat or session files…</button>
+    <input type="file" id="impFile" accept=".mat,.json,application/json" multiple hidden>
+  </div>
+  <div class="msg" id="impMsg"></div>
+  <div class="row">
+    <b>MATLAB:</b>
+    <button class="btn" id="expMat">Download .mat files</button>
+    <button class="btn" data-exp="m">Script (.m)</button>
+    <button class="btn" data-exp="dataw">DataW block</button>
+  </div>
+  <div class="row">
+    <b>Python and others:</b>
+    <button class="btn" data-exp="camjson">Camera file (.json)</button>
+    <button class="btn" data-exp="py">Python (.py)</button>
+    <button class="btn" data-exp="csv">Points with errors (.csv)</button>
+  </div>
+  <div class="msg" id="expMsg"></div>
+  <div class="sub" id="outName"></div>
+  <textarea class="out" id="outText" readonly spellcheck="false" aria-label="Export text"></textarea>
+  <div class="row"><button class="btn" id="outCopy">Copy</button><button class="btn" id="outDl">Download</button></div>
+</section>
+
+<!-- 11 GUIDE -->
+<section id="tab-guide">
+  <h2>Guide</h2>
+  <h3>The short version</h3>
+  <ol>
+    <li><b>Photo.</b> Upload one, or take one with a connected camera. The sample is loaded so you can try every step first.</li>
+    <li><b>World points.</b> Measure corners of rectangles from a frame you mark in the scene; type them in, four per rectangle.</li>
+    <li><b>Click points.</b> Click each measured point in the photo, in the order of the list.</li>
+    <li><b>Orthocenter.</b> Mark three pairs of parallel lines to find the principal point.</li>
+    <li><b>Calibrate.</b> The camera's position, direction and focal length appear, with the red and blue check figure.</li>
+    <li><b>Check and refine.</b> See which points fit badly and why; optionally correct for lens distortion.</li>
+    <li><b>Plane map.</b> Turn pixels into positions on a table or board.</li>
+    <li><b>Robot camera.</b> Field of view, pixels per degree, and where the camera sits on the gripper.</li>
+    <li><b>Sensitivity.</b> How the error changes with the number of points used.</li>
+    <li><b>Import and export.</b> MATLAB, Python and session files.</li>
+  </ol>
+  <p>Your work is kept in this browser as you go (not the photo). <i>Save session</i> writes one file with everything.</p>
+
+  <h3>Measuring well</h3>
+  <ul>
+    <li>At least 8 points for the linear method; 28 or more is better. Each added rectangle should add something new: another height, another wall, another corner of the picture.</li>
+    <li>Flat scenes fail. If everything is on the table top, add boxes, and something tall.</li>
+    <li>Spread the points to the edges of the photo. A cluster in the middle fixes the camera poorly.</li>
+    <li>Measure to the same feature you will click: the outer corner of a frame, not somewhere near it. A 1 cm slip at 3 m is about 10 pixels in a 4000 pixel photo.</li>
+    <li>Keep the corners in the same order for every rectangle (for example bottom left, bottom right, top right, top left).</li>
+  </ul>
+
+  <h3>When the blue rectangles do not match</h3>
+  <table>
+    <tr><th>What you see</th><th>Usual cause</th><th>What to do</th></tr>
+    <tr><td>One or two rectangles are off, the rest fit</td><td>A wrong measurement, or corners clicked in a different order</td><td>Step 6 names them. Fix the number in step 2 or drag the click in step 3</td></tr>
+    <tr><td>Everything is a little off, more toward the edges</td><td>Lens distortion (phone wide-angle, small USB cameras)</td><td>Step 6, Refine with k1</td></tr>
+    <tr><td>Everything is far off, focal length negative or huge</td><td>Mirrored photo, left-handed axes, clicks shifted by one against the list</td><td>Read the checks in step 6; compare the 3D view in step 5 with the room</td></tr>
+    <tr><td>fxe and fye differ by more than a few percent</td><td>Principal point far from the truth, or flat points</td><td>Redo the orthocenter with longer lines, or use the photo centre; add points at other heights</td></tr>
+    <tr><td>"All the points lie in one plane"</td><td>A flat target</td><td>The flat-target method is used automatically; tilt the camera at least 20° to the surface</td></tr>
+  </table>
+
+  <h3>Robot cameras (ROT3U gripper camera)</h3>
+  <ul>
+    <li><b>Same camera, same size.</b> Calibrate with pictures from the camera on the arm, at the width and height the tracking code runs at. On Windows the driver may deliver a different size or rate than asked; the camera panel shows what actually arrives.</li>
+    <li><b>Upside-down mounting.</b> Turn the picture in step 1 the same way the color picker and the tracker do (both flips equal a half turn). Never use a single flip.</li>
+    <li><b>Printed checkerboard.</b> Step 2 can fill in the corners of the AprilTag checkerboard from <code>tools/apriltag-checkerboard</code> (origin at the board corner next to tag 3, x toward tag 2, y toward tag 1). It is flat, so the flat-target method applies: use the photo centre in step 4 and look at the board from a slant. Check the printed squares with a ruler first (2.5 cm).</li>
+    <li><b>Better than a flat board:</b> stand two or three boxes of known height on it and add their top corners. Then the linear method works and the focal length is firmer.</li>
+    <li><b>Picking and placing.</b> Step 7 gives the board coordinates of any pixel. Set the height to the top of the piece, not the board, or the position is off by height × tan(viewing angle).</li>
+    <li><b>Where the camera is on the gripper.</b> Step 8, with the joint angles of the pose the photo was taken in. Repeat in two or three poses; the answers should agree within a few millimetres. If they do not, the pulse-to-angle calibration or the frame entry is off.</li>
+  </ul>
+
+  <h3>Phones and tablets</h3>
+  <ul>
+    <li>The page adapts to a small screen; the step bar scrolls sideways.</li>
+    <li><i>Take a photo with this device</i> opens the device's own camera app, which gives the full-size picture.</li>
+    <li>Pinch to zoom, drag with two fingers to move. With <i>Finger aim</i> on, one finger places a point at the crosshair shown above it. With it off, one finger moves the photo and a tap places a point under the finger.</li>
+    <li>Use the arrow buttons for the last half pixel.</li>
+  </ul>
+
+  <h3>Conventions</h3>
+  <table>
+    <tr><th>Item</th><th>This page and MATLAB</th><th>Python / OpenCV exports</th></tr>
+    <tr><td>Pixel numbering</td><td>First pixel centre at 1; points are [column, row]</td><td>First pixel centre at 0; (u, v) = (column − 1, row − 1)</td></tr>
+    <tr><td>Camera axes</td><td>x down the picture, y to the left, z forward</td><td>x right, y down, z forward</td></tr>
+    <tr><td>Rotation</td><td><code>R_est</code>: world → camera; <code>T_est</code>: camera position in the world</td><td><code>R</code>, <code>tvec</code>: x_cam = R x_world + tvec</td></tr>
+    <tr><td>Focal lengths</td><td><code>fxe</code> belongs to rows, <code>fye</code> to columns (calibrateCamera.m draws them the other way round; identical when pixels are square)</td><td><code>K[0,0]</code> columns, <code>K[1,1]</code> rows</td></tr>
+    <tr><td>Distortion</td><td colspan="2">k1, k2 as OpenCV defines them, on the normalised image coordinates</td></tr>
+  </table>
+
+  <h3>Camera troubles</h3>
+  <ul>
+    <li><b>No camera button result:</b> the browser only allows cameras on pages opened from a file on the computer, from <code>localhost</code>, or over https.</li>
+    <li><b>"Blocked":</b> allow the camera in the address bar and in the system's privacy settings.</li>
+    <li><b>"Would not start":</b> another program has the camera (a video call, the Windows Camera app, a notebook that opened it). Close it. A camera can serve one program at a time.</li>
+    <li><b>Several cameras:</b> pick by name in the list; the choice is remembered. Names appear after access is allowed.</li>
+  </ul>
+</section>
+
+<footer>
+  Calibrate Camera web tool <span id="ver"></span>. Copyright (c) 2026 Tico Hannan, BSD 3-Clause. The linear method, orthocenter step and sample come from
+  <a href="https://www.mathworks.com/matlabcentral/fileexchange/73079">Calibrate Camera with one Photo (Linear Method)</a> v1.2.0,
+  copyright 2024 Aaron T. Becker's Robot Swarm Lab, BSD licence (full text in this file's source); original authors Steban Soto, Cora Yuzhu, Aaron T. Becker,
+  Shreyas Poyrekar, Nima Eskandari, Utkarsh Gupta. Everything runs in this browser; nothing is uploaded.
+</footer>
+</div>
+
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__MAT__*/
+</script>
+<script>
+/*__IO__*/
+</script>
+<script>
+'use strict';
+var VERSION = '__VERSION__';
+var SAMPLE_IMG = "__SAMPLE_IMG__";
+var SAMPLE_POINTS = /*__SAMPLE_POINTS__*/[];
+var $ = function (id) { return document.getElementById(id); };
+var css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+var COARSE = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+
+/* ---------------- state ---------------- */
+var S = { imageName: '', orig: null, img: null, W: 0, H: 0, units: 'cm', dataW: [], rc: [], auto: [], orthoPts: [], useCentre: false, swapFix: false,
+          orient: { rot: 0, fh: false, fv: false }, method: 'auto', params: null, refined: null, useRefined: false, sens: null, reuse: true,
+          sel: { click: -1, ortho: -1 }, mode: { click: 'place', ortho: 'place' }, meas: [], capture: null };
+var TO_MM = { mm: 1, cm: 10, 'in': 25.4 };
+var KEY = 'calibrateCameraWeb.v2';
+
+function xyz() { return S.dataW.map(function (p) { return [p.x, p.y, p.z]; }); }
+function labels() { return S.dataW.map(function (p) { return p.label; }); }
+function nUsable() { return Math.min(S.rc.length, S.dataW.length); }
+function vanishing() {
+  var v = [];
+  for (var s = 0; s < 3; s++) { var p = S.orthoPts.slice(4 * s, 4 * s + 4); if (p.length === 4) v.push(CC.lineIntersection(p[0], p[1], p[2], p[3])); }
+  return v;
+}
+function orthoResult() { var v = vanishing(); return v.length === 3 ? CC.orthocenter(v[0], v[1], v[2]) : null; }
+function isFlat() { var n = nUsable(); return n >= 4 && CC.coplanar(xyz().slice(0, n)); }
+function orthoc() {
+  if (S.useCentre && S.img) return [(S.W + 1) / 2, (S.H + 1) / 2];
+  var o = orthoResult(); if (o && isFinite(o.orthoc[0]) && isFinite(o.orthoc[1])) return o.orthoc;
+  return S._orthocFixed || null;
+}
+function fmt(v, d) { return isFinite(v) ? Number(v).toFixed(d === undefined ? 2 : d) : String(v); }
+function linearModel() { return S.params ? CC.modelFromLinear(S.params) : null; }
+function activeModel() { return (S.useRefined && S.refined) ? S.refined.M : linearModel(); }
+function modelName() { return (S.useRefined && S.refined) ? 'refined' : (S.params ? (S.params.method === 'planar' ? 'flat target' : 'linear') : 'none'); }
+function dirty() { S.params = null; S.refined = null; S.sens = null; }
+
+/* ---------------- persistence ---------------- */
+function robotInputs() { var o = {}; ['dh_d1', 'dh_r2', 'dh_r3', 'dh_d5', 'q1', 'q2', 'q3', 'q4', 'q5', 'wx', 'wy', 'wz', 'wyaw', 'refW', 'distZ'].forEach(function (k) { o[k] = +$(k).value; }); return o; }
+function exportData() {
+  var M = activeModel(), n = nUsable(), d = { version: VERSION, imageFilename: S.imageName || 'photo.jpg', W: S.W, H: S.H, units: S.units,
+    DataW: S.dataW.map(function (p) { return [p.x, p.y, p.z, p.label]; }), rcVal: S.rc.slice(0, S.dataW.length), orthoc: orthoc(), linear: S.params, M: M, modelName: modelName(),
+    rmse: M && n ? CC.errorsM(M, S.rc.slice(0, n), xyz().slice(0, n)).rmseD : NaN, orientation: { rotate_cw_deg: S.orient.rot, flip_h: S.orient.fh, flip_v: S.orient.fv, order: 'flips first, then rotation' }, plane: null };
+  var pc = planeCtx(true);
+  if (pc && pc.type === 'h') {
+    var sh = [[1, 0, -1], [0, 1, -1], [0, 0, 1]], H0 = CC.matmul(sh, pc.pm.H), pl = pc.pm.plane;
+    d.plane = { note: pc.note, H: pc.pm.H, H0: H0, H0inv: CC.inv3(H0), P0: pl.P0, e1: pl.e1, e2: pl.e2, n: pl.n, rmse: pc.pm.rmse };
+  }
+  return d;
+}
+function cameraFile() { var d = exportData(); return d.M ? CCIO.cameraJSON(d, CC.toOpenCV(d.M), CC.fov(d.M, S.W, S.H)) : null; }
+function snapshot(withPhoto) {
+  var cam = null; try { cam = cameraFile(); } catch (e) { cam = null; }
+  var o = { format: 'calibrate-camera-web', version: 2, tool_version: VERSION, imageFilename: S.imageName, imageSize: [S.W, S.H], units: S.units,
+    DataW: S.dataW.map(function (p) { return [p.x, p.y, p.z, p.label]; }), DataXYZ: xyz(), rcVal: S.rc, autoFilled: S.auto, orthoPts: S.orthoPts,
+    orthoc: orthoc(), useCentre: S.useCentre, swapFix: S.swapFix, method: S.method, orientation: S.orient, reuse: S.reuse, useRefined: S.useRefined,
+    refineOptions: { square: $('rfSquare').checked, pp: $('rfPP').checked, k1: $('rfK1').checked, k2: $('rfK2').checked }, refined: S.refined,
+    robot: robotInputs(), plane: { source: $('planeSrc').value, z: +$('planeZ').value }, capture: S.capture, params: S.params, camera: cam };
+  if (withPhoto && S.orig) o.imageDataURL = S.orig.toDataURL('image/jpeg', 0.92);
+  return o;
+}
+function autosave() { try { localStorage.setItem(KEY, JSON.stringify(snapshot(false))); } catch (e) { /* storage may be unavailable */ } }
+function restore(o, fromFile) {
+  if (o.units && TO_MM[o.units]) { S.units = o.units; $('units').value = o.units; }
+  if (Array.isArray(o.DataW)) S.dataW = o.DataW.map(function (r) { return { x: +r[0], y: +r[1], z: +r[2], label: String(r[3] === undefined ? '' : r[3]) }; });
+  else if (Array.isArray(o.DataXYZ)) S.dataW = o.DataXYZ.map(function (r, i) { return { x: +r[0], y: +r[1], z: +r[2], label: 'point ' + (i + 1) }; });
+  if (Array.isArray(o.rcVal)) S.rc = o.rcVal.map(function (r) { return [+r[0], +r[1]]; });
+  S.auto = Array.isArray(o.autoFilled) ? o.autoFilled.slice() : [];
+  S.orthoPts = Array.isArray(o.orthoPts) ? o.orthoPts.map(function (r) { return [+r[0], +r[1]]; }) : [];
+  S.useCentre = !!o.useCentre; S.swapFix = !!o.swapFix; S.method = o.method || 'auto'; S.reuse = o.reuse !== false;
+  S.orient = o.orientation && typeof o.orientation.rot === 'number' ? { rot: o.orientation.rot, fh: !!o.orientation.fh, fv: !!o.orientation.fv } : { rot: 0, fh: false, fv: false };
+  S._orthocFixed = (!S.orthoPts.length && Array.isArray(o.orthoc)) ? [+o.orthoc[0], +o.orthoc[1]] : null;
+  S._expect = o.imageSize || null; S.imageName = o.imageFilename || S.imageName; S.capture = o.capture || null;
+  S.refined = o.refined && o.refined.M ? o.refined : null; S.useRefined = !!o.useRefined && !!S.refined; S.params = null; S.sens = null;
+  if (o.refineOptions) { $('rfSquare').checked = !!o.refineOptions.square; $('rfPP').checked = !!o.refineOptions.pp; $('rfK1').checked = !!o.refineOptions.k1; $('rfK2').checked = !!o.refineOptions.k2; }
+  if (o.robot) Object.keys(o.robot).forEach(function (k) { if ($(k) && isFinite(o.robot[k])) $(k).value = o.robot[k]; });
+  S._planeWant = o.plane || null; if (o.plane && isFinite(o.plane.z)) $('planeZ').value = o.plane.z;
+  $('worldTxt').value = worldText(); $('useCentre').checked = S.useCentre; $('swapFix').checked = S.swapFix; $('method').value = S.method; $('reuse').checked = S.reuse; $('useRefined').checked = S.useRefined;
+  if (o.imageDataURL) loadImageURL(o.imageDataURL, S.imageName, 'restore');
+  else if (fromFile && !S.img) say('globalMsg', 'Session loaded without its photo. Upload the same photo (' + (S.imageName || 'unknown name') + ') to see the clicks.', 'warn');
+  parseWorld(true); refreshAll();
+}
+function download(name, blob) {
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+}
+function baseName() { return (S.imageName || 'photo').replace(/\.[^.]+$/, ''); }
+function say(id, text, kind) { var e = $(id); e.textContent = text || ''; e.className = 'msg' + (kind ? ' ' + kind : ''); }
+function copyText(text, btn) {
+  var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1200); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); }
+}
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-copy]'); if (b) copyText($(b.getAttribute('data-copy')).textContent, b); });
+
+/* ---------------- image view: pan, zoom, place, adjust ---------------- */
+var AIM_OFFSET = 70;
+function ImageView(canvas, opt) {
+  var self = this; this.c = canvas; this.opt = opt || {}; this.s = 1; this.ox = 0; this.oy = 0; this.hover = null; this.cursor = null; this.fitted = false; this.aim = COARSE;
+  var ptrs = {}, down = null, pinch = null;
+  this.size = function () {
+    var r = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    if (!r.width) return false;
+    if (canvas.width !== Math.round(r.width * d) || canvas.height !== Math.round(r.height * d)) { canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); }
+    self.w = r.width; self.h = r.height; self.d = d; return true;
+  };
+  this.toS = function (m) { return [(m[0] - 0.5) * self.s + self.ox, (m[1] - 0.5) * self.s + self.oy]; };
+  this.toM = function (x, y) { return [(x - self.ox) / self.s + 0.5, (y - self.oy) / self.s + 0.5]; };
+  this.pointer = function () { return self.cursor ? self.cursor.m : (self.hover ? self.hover.m : null); };
+  this.fit = function (b) {
+    if (!self.size() || !S.img) return;
+    b = b || { x0: 0.5, y0: 0.5, x1: S.W + 0.5, y1: S.H + 0.5 };
+    var pad = 14, bw = Math.max(1, b.x1 - b.x0), bh = Math.max(1, b.y1 - b.y0);
+    self.s = Math.min((self.w - 2 * pad) / bw, (self.h - 2 * pad) / bh);
+    self.ox = (self.w - bw * self.s) / 2 - (b.x0 - 0.5) * self.s; self.oy = (self.h - bh * self.s) / 2 - (b.y0 - 0.5) * self.s;
+    self.fitted = true; self.draw();
+  };
+  this.draw = function () {
+    if (!self.size()) return;
+    if (!self.fitted && S.img) { self.fit(); return; }
+    var g = canvas.getContext('2d'); g.setTransform(self.d, 0, 0, self.d, 0, 0);
+    g.fillStyle = '#fff'; g.fillRect(0, 0, self.w, self.h);
+    if (S.img) { g.imageSmoothingEnabled = self.s < 3; g.drawImage(S.img, self.ox, self.oy, S.W * self.s, S.H * self.s); }
+    else { g.fillStyle = '#666'; g.font = '14px system-ui'; g.fillText('No photo yet. Add one in step 1.', 16, 28); }
+    if (self.opt.overlay) self.opt.overlay(g, self);
+    ticks(g);
+    if (self.cursor) { var p = self.toS(self.cursor.m); g.strokeStyle = '#fff'; g.lineWidth = 3; ring(g, p); g.strokeStyle = '#e0138c'; g.lineWidth = 1.5; ring(g, p); }
+    var lp = self.cursor || (self.hover && self.hover.mouse ? self.hover : null);
+    if (self.opt.loupe && lp && S.img) loupe(g, lp);
+  };
+  function ring(g, p) { g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.moveTo(p[0] - 16, p[1]); g.lineTo(p[0] - 4, p[1]); g.moveTo(p[0] + 4, p[1]); g.lineTo(p[0] + 16, p[1]); g.moveTo(p[0], p[1] - 16); g.lineTo(p[0], p[1] - 4); g.moveTo(p[0], p[1] + 4); g.lineTo(p[0], p[1] + 16); g.stroke(); }
+  function nice(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+  function ticks(g) {
+    var step = nice(90 / self.s), a = self.toM(0, 0), b = self.toM(self.w, self.h), v, p;
+    g.font = '11px system-ui'; g.lineWidth = 1; g.textAlign = 'left';
+    function lab(t, x, y) { var w = g.measureText(t).width; g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(x - 2, y - 10, w + 4, 13); g.fillStyle = '#222'; g.fillText(t, x, y); }
+    for (v = Math.ceil(a[0] / step) * step; v < b[0]; v += step) { p = self.toS([v, 0])[0]; if (p < 34 || p > self.w - 20) continue; g.strokeStyle = '#222'; g.beginPath(); g.moveTo(p, self.h); g.lineTo(p, self.h - 6); g.stroke(); lab(String(Math.round(v)), p + 3, self.h - 4); }
+    for (v = Math.ceil(a[1] / step) * step; v < b[1]; v += step) { p = self.toS([0, v])[1]; if (p < 14 || p > self.h - 22) continue; g.strokeStyle = '#222'; g.beginPath(); g.moveTo(0, p); g.lineTo(6, p); g.stroke(); lab(String(Math.round(v)), 9, p + 4); }
+  }
+  function loupe(g, h) {
+    var R = COARSE ? 78 : 62, z = Math.max(4, self.s * 3), sx = h.sx === undefined ? self.toS(h.m)[0] : h.sx, sy = h.sy === undefined ? self.toS(h.m)[1] : h.sy;
+    var cx = (sx > self.w - 2.6 * R && sy < 2.6 * R) ? R + 10 : self.w - R - 10, cy = R + 10, u = h.m[0] - 0.5, v = h.m[1] - 0.5, src = R / z;
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); g.fillStyle = '#fff'; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    g.imageSmoothingEnabled = false; g.drawImage(S.img, u - src, v - src, 2 * src, 2 * src, cx - R, cy - R, 2 * R, 2 * R);
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 3; cross(); g.strokeStyle = '#000'; g.lineWidth = 1; cross(); g.restore();
+    g.strokeStyle = '#222'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke();
+    function cross() { g.beginPath(); g.moveTo(cx - R, cy); g.lineTo(cx - 5, cy); g.moveTo(cx + 5, cy); g.lineTo(cx + R, cy); g.moveTo(cx, cy - R); g.lineTo(cx, cy - 5); g.moveTo(cx, cy + 5); g.lineTo(cx, cy + R); g.stroke(); }
+  }
+  function pos(e) { var r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  function zoomAt(x, y, f) { var ns = Math.min(200, Math.max(0.002, self.s * f)); f = ns / self.s; self.ox = x - (x - self.ox) * f; self.oy = y - (y - self.oy) * f; self.s = ns; }
+  canvas.addEventListener('pointerdown', function (e) {
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { }
+    var p = pos(e), o = self.opt; ptrs[e.pointerId] = p;
+    var ids = Object.keys(ptrs);
+    if (ids.length === 1) {
+      var touch = e.pointerType !== 'mouse', hit = (o.pick && o.adjusting && o.adjusting()) ? o.pick(self, p, touch ? 26 : 12) : -1;
+      if (hit >= 0) { down = { mode: 'drag', idx: hit, m0: o.get(hit).slice() }; if (o.select) o.select(hit); }
+      else if (touch && self.aim && o.tap && (!o.canPlace || o.canPlace())) { down = { mode: 'aim' }; self.cursor = { m: self.toM(p[0], p[1] - AIM_OFFSET) }; }
+      else down = { mode: 'pan', ox: self.ox, oy: self.oy };
+      down.x = p[0]; down.y = p[1]; down.moved = false; down.touch = touch;
+    } else if (ids.length === 2) {
+      var a = ptrs[ids[0]], b = ptrs[ids[1]]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), cx: (a[0] + b[0]) / 2, cy: (a[1] + b[1]) / 2 };
+      if (down && down.mode === 'drag' && down.moved) self.opt.set(down.idx, down.m0);
+      down = { mode: 'none', moved: true }; self.cursor = null;
+    }
+    self.draw();
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    var p = pos(e), ids;
+    if (ptrs[e.pointerId]) ptrs[e.pointerId] = p;
+    ids = Object.keys(ptrs);
+    if (ids.length === 2 && pinch) {
+      var a = ptrs[ids[0]], b = ptrs[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]), cx = (a[0] + b[0]) / 2, cy = (a[1] + b[1]) / 2;
+      self.ox += cx - pinch.cx; self.oy += cy - pinch.cy;
+      if (pinch.d > 0) zoomAt(cx, cy, d / pinch.d);
+      pinch = { d: d, cx: cx, cy: cy };
+    } else if (down && ids.length === 1) {
+      if (Math.hypot(p[0] - down.x, p[1] - down.y) > (down.touch ? 8 : 4)) down.moved = true;
+      if (down.mode === 'pan' && down.moved) { self.ox = down.ox + p[0] - down.x; self.oy = down.oy + p[1] - down.y; }
+      else if (down.mode === 'drag' && down.moved) { var m = [down.m0[0] + (p[0] - down.x) / self.s, down.m0[1] + (p[1] - down.y) / self.s]; self.opt.set(down.idx, m); self.cursor = { m: m }; }
+      else if (down.mode === 'aim') self.cursor = { m: self.toM(p[0], p[1] - AIM_OFFSET) };
+    }
+    self.hover = { m: self.toM(p[0], p[1]), sx: p[0], sy: p[1], mouse: e.pointerType === 'mouse' };
+    if (self.opt.move) self.opt.move(self.pointer());
+    self.draw();
+  });
+  function up(e) {
+    var p = pos(e), was = down, n = Object.keys(ptrs).length, o = self.opt; delete ptrs[e.pointerId];
+    if (n === 2) { pinch = null; down = { mode: 'none', moved: true }; return; }
+    down = null;
+    if (was && e.type === 'pointerup' && S.img) {
+      if (was.mode === 'pan' && !was.moved && o.tap && !(o.adjusting && o.adjusting())) o.tap(self.toM(p[0], p[1]));
+      else if (was.mode === 'aim' && self.cursor && o.tap) o.tap(self.cursor.m);
+      else if (was.mode === 'drag' && was.moved && o.moved) o.moved(was.idx);
+    } else if (was && was.mode === 'drag' && was.moved && e.type !== 'pointerup') self.opt.set(was.idx, was.m0);
+    self.cursor = null; if (e.pointerType !== 'mouse') self.hover = null;
+    self.draw();
+  }
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('pointerleave', function () { self.hover = null; if (self.opt.move) self.opt.move(null); self.draw(); });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e); zoomAt(p[0], p[1], Math.exp(-e.deltaY * 0.0015)); self.draw(); }, { passive: false });
+  if (window.ResizeObserver) new ResizeObserver(function () { self.draw(); }).observe(canvas);
+}
+function nearest(v, pts, p, reach) { var best = -1, bd = reach; pts.forEach(function (m, i) { var q = v.toS(m), d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; best = i; } }); return best; }
+function poly(g, v, pts, close) { g.beginPath(); pts.forEach(function (m, i) { var p = v.toS(m); if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); }); if (close) g.closePath(); }
+function dot(g, v, m, col, r) { var p = v.toS(m); g.fillStyle = col; g.beginPath(); g.arc(p[0], p[1], r || 3, 0, 7); g.fill(); }
+function selRing(g, v, m) { var p = v.toS(m); g.strokeStyle = '#fff'; g.lineWidth = 4; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.stroke(); g.strokeStyle = '#e0138c'; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], 9, 0, 7); g.stroke(); }
+function star(g, v, m) {
+  var p = v.toS(m), i, a;
+  [['#000', 4], ['#fff', 2]].forEach(function (st) {
+    g.strokeStyle = st[0]; g.lineWidth = st[1]; g.beginPath();
+    for (i = 0; i < 4; i++) { a = i * Math.PI / 4; g.moveTo(p[0] - 8 * Math.cos(a), p[1] - 8 * Math.sin(a)); g.lineTo(p[0] + 8 * Math.cos(a), p[1] + 8 * Math.sin(a)); }
+    g.stroke();
+  });
+}
+/* a world-space edge drawn through the camera model: curved when the lens distorts */
+function edge(M, a, b) { var out = [], k = (M.k1 || M.k2) ? 12 : 1; for (var i = 0; i <= k; i++) { var t = i / k; out.push(CC.projectM(M, [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), a[2] + t * (b[2] - a[2])])); } return out; }
+function rectPath(M, c) { var out = []; for (var i = 0; i < 4; i++) out = out.concat(edge(M, c[i], c[(i + 1) % 4]).slice(0, -1)); return out; }
+function figurePNG(canvas, lines, name) {
+  var d = window.devicePixelRatio || 1, th = (lines.length * 22 + 14) * d, c = document.createElement('canvas');
+  c.width = canvas.width; c.height = canvas.height + th; var g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000'; g.textAlign = 'center'; g.font = '600 ' + (16 * d) + 'px system-ui, sans-serif';
+  lines.forEach(function (t, i) { g.fillText(t, c.width / 2, (22 * (i + 1)) * d); });
+  g.drawImage(canvas, 0, th);
+  c.toBlob(function (b) { download(name, b); }, 'image/png');
+}
+
+/* ---------------- 3D scene ---------------- */
+function Scene(canvas, get) {
+  var self = this, az = -1.0, el = 0.55, drag = null;
+  function hue(i) { return 'hsla(' + ((i * 67) % 360) + ',60%,55%,0.5)'; }
+  this.draw = function () {
+    var r = canvas.getBoundingClientRect(), d = window.devicePixelRatio || 1; if (!r.width) return;
+    canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+    var g = canvas.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, r.width, r.height);
+    var o = get(), pts = o.pts, P = o.params, i, all = pts.map(function (p) { return [p.x, p.y, p.z]; });
+    if (!all.length) { g.fillStyle = '#666'; g.font = '13px system-ui'; g.fillText('No world points yet.', 12, 22); return; }
+    var lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    all.forEach(function (p) { for (var k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); } });
+    var ext = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], 1e-9), L = niceLen(ext / 5);
+    var extra = [[0, 0, 0], [L, 0, 0], [0, L, 0], [0, 0, 2 * L]], cam = null;
+    if (P && P.T_est.every(isFinite)) {
+      var T = P.T_est, R = P.R_est, sz = 0.6 * L;
+      var fr = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(function (q) { return T.map(function (t, k) { return t + sz * (2 * R[2][k] + q[0] * 0.75 * R[0][k] + q[1] * R[1][k]); }); });
+      cam = { T: T, R: R, fr: fr }; extra.push(T); fr.forEach(function (f) { extra.push(f); });
+      extra.push(T.map(function (t, k) { return t + 2.2 * L * R[2][k]; }));
+    }
+    var ca = Math.cos(az), sa = Math.sin(az), ce = Math.cos(el), se = Math.sin(el);
+    function pr(p) { return [-p[0] * sa + p[1] * ca, -(-p[0] * ca * se - p[1] * sa * se + p[2] * ce), p[0] * ca * ce + p[1] * sa * ce + p[2] * se]; }
+    var q = all.concat(extra).map(pr), x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    q.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+    var pad = 26, sc = Math.min((r.width - 2 * pad) / Math.max(x1 - x0, 1e-9), (r.height - 2 * pad) / Math.max(y1 - y0, 1e-9));
+    function S2(p) { var t = pr(p); return [(t[0] - (x0 + x1) / 2) * sc + r.width / 2, (t[1] - (y0 + y1) / 2) * sc + r.height / 2, t[2]]; }
+    var patches = [];
+    for (i = 0; i + 3 < pts.length; i += 4) {
+      var c = all.slice(i, i + 4).map(S2), dz = (c[0][2] + c[1][2] + c[2][2] + c[3][2]) / 4;
+      patches.push({ c: c, z: dz, i: i / 4, label: pts[i].label.split(',')[0] });
+    }
+    patches.sort(function (a, b) { return a.z - b.z; });
+    g.font = '11px system-ui'; g.textAlign = 'center';
+    patches.forEach(function (p) {
+      g.beginPath(); p.c.forEach(function (c, k) { if (k) g.lineTo(c[0], c[1]); else g.moveTo(c[0], c[1]); }); g.closePath();
+      g.fillStyle = hue(p.i); g.fill(); g.strokeStyle = 'rgba(0,0,0,.55)'; g.lineWidth = 1; g.stroke();
+    });
+    patches.forEach(function (p) { g.fillStyle = '#000'; g.fillText(p.label, (p.c[0][0] + p.c[2][0]) / 2, (p.c[0][1] + p.c[2][1]) / 2 + 3); });
+    function arrow(a, b, col, t) { var A = S2(a), B = S2(b); g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(A[0], A[1]); g.lineTo(B[0], B[1]); g.stroke(); g.beginPath(); g.arc(B[0], B[1], 2.5, 0, 7); g.fill(); g.font = '600 12px system-ui'; g.fillText(t, B[0] + (B[0] - A[0]) * 0.12, B[1] + (B[1] - A[1]) * 0.12 + 4); }
+    arrow([0, 0, 0], [L, 0, 0], '#d11', 'xʷ'); arrow([0, 0, 0], [0, L, 0], '#d11', 'yʷ'); arrow([0, 0, 0], [0, 0, 2 * L], '#d11', 'zʷ');
+    if (cam) {
+      var T2 = cam.T, ax = function (k, s) { return T2.map(function (t, j) { return t + s * cam.R[k][j]; }); };
+      g.strokeStyle = '#222'; g.lineWidth = 1.2; g.beginPath();
+      cam.fr.forEach(function (f, k) { var a = S2(T2), b = S2(f), n = S2(cam.fr[(k + 1) % 4]); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(n[0], n[1]); }); g.stroke();
+      arrow(T2, ax(0, 1.1 * L), '#c0c', 'xᶜ'); arrow(T2, ax(1, 1.1 * L), '#c0c', 'yᶜ'); arrow(T2, ax(2, 2.2 * L), '#c0c', 'zᶜ');
+    }
+    if (o.highlight !== undefined && pts[o.highlight]) {
+      var h = S2(all[o.highlight]); g.fillStyle = '#000'; g.beginPath(); g.arc(h[0], h[1], 4, 0, 7); g.fill();
+      g.strokeStyle = '#e0138c'; g.lineWidth = 3; g.beginPath(); g.arc(h[0], h[1], 10, 0, 7); g.stroke();
+    }
+    g.textAlign = 'left'; g.fillStyle = '#333'; g.font = '12px system-ui';
+    g.fillText('World frame arrows: x, y = ' + L + ' ' + S.units + ', z = ' + 2 * L + ' ' + S.units, 10, r.height - 10);
+  };
+  function niceLen(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+  canvas.addEventListener('pointerdown', function (e) { try { canvas.setPointerCapture(e.pointerId); } catch (err) { } drag = [e.clientX, e.clientY, az, el]; });
+  canvas.addEventListener('pointermove', function (e) { if (!drag) return; az = drag[2] - (e.clientX - drag[0]) * 0.01; el = Math.max(-1.5, Math.min(1.5, drag[3] + (e.clientY - drag[1]) * 0.01)); self.draw(); });
+  canvas.addEventListener('pointerup', function () { drag = null; }); canvas.addEventListener('pointercancel', function () { drag = null; });
+  if (window.ResizeObserver) new ResizeObserver(function () { self.draw(); }).observe(canvas);
+}
+
+/* ---------------- tabs ---------------- */
+var TABS = [['photo', 'Photo'], ['world', 'World points'], ['click', 'Click points'], ['ortho', 'Orthocenter'], ['calib', 'Calibrate'], ['check', 'Check and refine'], ['plane', 'Plane map'], ['robot', 'Robot camera'], ['sens', 'Sensitivity'], ['files', 'Import and export'], ['guide', 'Guide']];
+var current = 'photo';
+function buildNav() {
+  $('nav').innerHTML = '';
+  TABS.forEach(function (t, i) {
+    var b = document.createElement('button'); b.setAttribute('role', 'tab'); b.id = 'nav-' + t[0];
+    b.innerHTML = '<span class="n">' + (t[0] === 'guide' ? '?' : i + 1) + '</span><span>' + t[1] + '</span><span class="st" id="st-' + t[0] + '"></span>';
+    b.addEventListener('click', function () { show(t[0]); }); $('nav').appendChild(b);
+  });
+}
+function show(id) {
+  current = id;
+  TABS.forEach(function (t) { $('tab-' + t[0]).classList.toggle('on', t[0] === id); $('nav-' + t[0]).setAttribute('aria-selected', t[0] === id ? 'true' : 'false'); });
+  if (['calib', 'check', 'plane', 'robot', 'files'].indexOf(id) >= 0 && !S.params) runCalib();
+  if (id === 'plane') { planeOptions(); S._topStale = true; }
+  refreshAll();
+}
+function status() {
+  function st(id, text, ok) { var e = $('st-' + id); e.textContent = text; e.className = 'st' + (ok ? ' ok' : ''); }
+  var N = S.dataW.length, o = orthoc();
+  st('photo', S.img ? '✓' : '', true); st('world', N ? String(N) : '', N >= 8 && N % 4 === 0);
+  st('click', N ? Math.min(S.rc.length, N) + '/' + N : '', S.rc.length >= N && N > 0);
+  st('ortho', o ? '✓' : (S.orthoPts.length ? S.orthoPts.length + '/12' : ''), !!o);
+  st('calib', S.params ? '✓' : '', true); st('check', S.refined ? '✓' : '', true); st('sens', S.sens ? '✓' : '', true);
+}
+
+/* ---------------- step 1: photo ---------------- */
+function orientCanvas(src, o) {
+  var w = src.width, h = src.height, sw = (o.rot % 180) ? h : w, sh = (o.rot % 180) ? w : h, c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  var g = c.getContext('2d'); g.translate(sw / 2, sh / 2); g.rotate(o.rot * Math.PI / 180); g.scale(o.fh ? -1 : 1, o.fv ? -1 : 1); g.drawImage(src, -w / 2, -h / 2); return c;
+}
+function orientText() {
+  var o = S.orient, t = []; if (o.fh) t.push('flipped left-right'); if (o.fv) t.push('flipped up-down'); if (o.rot) t.push('rotated ' + o.rot + '° clockwise');
+  return t.length ? t.join(', then ') : 'as taken';
+}
+/* how: 'upload' (resets the turn), 'camera' (keeps it), 'restore' (keeps it and the clicks), 'orient' */
+function setPhoto(canvas, name, how) {
+  if (how === 'upload' && !(S._expect && (S.rc.length || S.orthoPts.length))) S.orient = { rot: 0, fh: false, fv: false };
+  S.orig = canvas; var img = (S.orient.rot || S.orient.fh || S.orient.fv) ? orientCanvas(canvas, S.orient) : canvas;
+  var same = S._expect && S._expect[0] === img.width && S._expect[1] === img.height, had = S.rc.length || S.orthoPts.length;
+  S.img = img; S.W = img.width; S.H = img.height; S.imageName = name || S.imageName || 'photo.jpg'; S._small = null;
+  if (how === 'orient' || (how !== 'restore' && !same)) { if (had) say('globalMsg', (how === 'orient' ? 'The picture was turned' : 'New photo loaded') + ', so the earlier clicks were cleared.', 'warn'); S.rc = []; S.auto = []; S.orthoPts = []; S._orthocFixed = null; S.meas = []; dirty(); }
+  else if (how !== 'restore' || same) { if (how !== 'restore') say('globalMsg', same && had ? 'Photo matched to your saved clicks.' : '', 'ok'); }
+  S._expect = [S.W, S.H];
+  [vClick, vOrtho, vCalib, vCheck, vPlane].forEach(function (v) { v.fitted = false; });
+  var prev = document.createElement('canvas'), k = Math.min(1, 1100 / S.W); prev.width = Math.round(S.W * k); prev.height = Math.round(S.H * k); prev.getContext('2d').drawImage(img, 0, 0, prev.width, prev.height);
+  $('photoPrev').innerHTML = ''; $('photoPrev').appendChild(prev);
+  $('photoInfo').textContent = S.imageName + ', ' + S.W + ' × ' + S.H + ' pixels'; $('photoDl').hidden = false; $('orientRow').hidden = false;
+  var one = S.orient.fh !== S.orient.fv;
+  $('orientInfo').textContent = orientText() + (one ? '. This is a mirror image: calibration will fail. Add the other flip, or remove this one.' : ''); $('orientInfo').style.color = one ? css('--bad') : '';
+  autosave(); refreshAll();
+}
+function loadImageURL(url, name, how, done) {
+  var im = new Image();
+  im.onload = function () { var c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight; c.getContext('2d').drawImage(im, 0, 0); setPhoto(c, name, how); if (done) done(); };
+  im.onerror = function () { say('camMsg', 'That file could not be read as an image. Try a .jpg or .png.', 'bad'); };
+  im.src = url;
+}
+function pickFile(input) { var f = input.files[0]; if (!f) return; var u = URL.createObjectURL(f); S.capture = null; loadImageURL(u, f.name, 'upload', function () { URL.revokeObjectURL(u); }); input.value = ''; }
+$('uploadBtn').onclick = function () { $('upload').click(); };
+$('upload').onchange = function () { pickFile(this); };
+$('snapBtn').hidden = !COARSE; $('snapBtn').onclick = function () { $('snap').click(); };
+$('snap').onchange = function () { pickFile(this); };
+$('photoDl').onclick = function () { S.img.toBlob(function (b) { download(baseName() + '.jpg', b); }, 'image/jpeg', 0.95); };
+function turn(f) { if (!S.orig) return; f(S.orient); S.orient.rot = ((S.orient.rot % 360) + 360) % 360; setPhoto(S.orig, S.imageName, 'orient'); }
+$('rotL').onclick = function () { turn(function (o) { o.rot -= 90; }); };
+$('rotR').onclick = function () { turn(function (o) { o.rot += 90; }); };
+$('flipH').onclick = function () { turn(function (o) { if (o.rot % 180) o.fv = !o.fv; else o.fh = !o.fh; }); };
+$('flipV').onclick = function () { turn(function (o) { if (o.rot % 180) o.fh = !o.fh; else o.fv = !o.fv; }); };
+$('orientReset').onclick = function () { turn(function (o) { o.rot = 0; o.fh = false; o.fv = false; }); };
+$('sampleBtn').onclick = loadSample;
+function loadSample() {
+  S.dataW = SAMPLE_POINTS.map(function (r) { return { x: r[0], y: r[1], z: r[2], label: r[3] }; }); S.units = 'cm'; $('units').value = 'cm';
+  S.rc = []; S.auto = []; S.orthoPts = []; S._expect = null; S._orthocFixed = null; S.orient = { rot: 0, fh: false, fv: false }; S.capture = null; dirty(); $('worldTxt').value = worldText();
+  loadImageURL(SAMPLE_IMG, 'CameraCalP1.jpg', 'restore', function () { parseWorld(true); say('globalMsg', 'Example data loaded: the sample photo and 52 points from the original package (cm). Replace them with your own in steps 1 and 2.', 'ok'); refreshAll(); });
+}
+
+/* camera: list every camera the system reports, let the user choose, remember the choice, show what really arrives */
+var Cam = { stream: null, timer: null, fps: null };
+function camExplain(e) {
+  var n = e && e.name;
+  if (n === 'NotAllowedError' || n === 'SecurityError') return 'Camera access was blocked. Allow it in the browser address bar (and in the system privacy settings), or upload a photo instead.';
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No camera was detected. Plug one in and press Use a connected camera again, or upload a photo instead.';
+  if (n === 'NotReadableError' || n === 'AbortError') return 'The camera was found but would not start. Another program (a video call, the Windows Camera app, a notebook) is probably using it. Close that program or pick another camera, or upload a photo instead.';
+  return 'The camera could not be started (' + (n || e) + '). Upload a photo instead.';
+}
+function camStop() { if (Cam.stream) Cam.stream.getTracks().forEach(function (t) { t.stop(); }); Cam.stream = null; clearInterval(Cam.timer); $('count').textContent = ''; }
+function camWant() { var v = $('camRes').value; if (v === 'max') return { width: { ideal: 4096 }, height: { ideal: 2160 } }; var p = v.split('x'); return { width: { ideal: +p[0] }, height: { ideal: +p[1] } }; }
+async function camOpen(id) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { say('camMsg', 'This page cannot reach a camera here. Open it from a file on the computer, from localhost or over https, in Chrome, Edge or Firefox; or upload a photo instead.', 'warn'); return; }
+  camStop(); say('camMsg', '');
+  var big = camWant(), tries, err = null, i;
+  tries = id ? [Object.assign({ deviceId: { exact: id } }, big), { deviceId: { exact: id } }] : [big, true];
+  for (i = 0; i < tries.length && !Cam.stream; i++) {
+    try { Cam.stream = await navigator.mediaDevices.getUserMedia({ video: tries[i], audio: false }); } catch (e) { err = e; if (e.name === 'NotAllowedError') break; }
+  }
+  if (!Cam.stream) { try { await camList(null); } catch (e2) { } say('camMsg', camExplain(err), 'bad'); return; }
+  $('camPanel').hidden = false; $('video').srcObject = Cam.stream;
+  try { await $('video').play(); } catch (e) { /* autoplay refusal: the video still shows after a tap */ }
+  var st = Cam.stream.getVideoTracks()[0].getSettings(), devs = await camList(st.deviceId);
+  if (!id) { var want = null; try { want = localStorage.getItem(KEY + '.camera'); } catch (e) { }
+    var m = want && devs.filter(function (d) { return d.label === want; })[0];
+    if (m && m.deviceId !== st.deviceId) return camOpen(m.deviceId); }
+  camDescribe(devs.length); camMeasure();
+}
+function camDescribe(nDev) {
+  if (!Cam.stream) return;
+  var tr = Cam.stream.getVideoTracks()[0], st = tr.getSettings(), want = $('camRes').value;
+  var t = 'Arriving: ' + (st.width || '?') + ' × ' + (st.height || '?') + ' pixels' + (st.frameRate ? ', driver reports ' + Math.round(st.frameRate) + ' frames/s' : '') + (Cam.fps ? ', measured ' + Cam.fps.toFixed(1) + ' frames/s' : '') + '. ' + (nDev !== undefined ? nDev + (nDev === 1 ? ' camera found. ' : ' cameras found. ') : '');
+  if (want !== 'max' && (st.width + 'x' + st.height) !== want) t += 'The camera did not give the size asked for (' + want.replace('x', ' × ') + '); calibrate for the size shown here. ';
+  $('camInfo').textContent = t; Cam.label = tr.label;
+}
+function camMeasure() {
+  var v = $('video'), n = 0, t0 = performance.now(), stream = Cam.stream; Cam.fps = null;
+  if (!v.requestVideoFrameCallback) return;
+  (function tick() { v.requestVideoFrameCallback(function () { if (Cam.stream !== stream) return; n++; var dt = performance.now() - t0; if (dt < 2000) tick(); else { Cam.fps = (n - 1) * 1000 / dt; camDescribe(); } }); })();
+}
+async function camList(currentId) {
+  var devs = (await navigator.mediaDevices.enumerateDevices()).filter(function (d) { return d.kind === 'videoinput'; }), sel = $('camSel');
+  sel.innerHTML = '';
+  devs.forEach(function (d, i) { var o = document.createElement('option'); o.value = d.deviceId; o.textContent = d.label || ('Camera ' + (i + 1)); sel.appendChild(o); });
+  if (currentId) sel.value = currentId;
+  if (devs.length) $('camPanel').hidden = false;
+  return devs;
+}
+$('camStart').onclick = function () { camOpen(null); };
+$('camSel').onchange = function () { var o = this.options[this.selectedIndex]; try { localStorage.setItem(KEY + '.camera', o.textContent); } catch (e) { } camOpen(this.value); };
+$('camRes').onchange = function () { if (Cam.stream) camOpen($('camSel').value || null); };
+$('camStop').onclick = function () { camStop(); $('camPanel').hidden = true; };
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', function () { if (Cam.stream) camList(Cam.stream.getVideoTracks()[0].getSettings().deviceId); });
+$('camShot').onclick = function () {
+  if (!Cam.stream) return;
+  var left = +$('camTimer').value; clearInterval(Cam.timer);
+  function shoot() {
+    var v = $('video'), c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+    if (!c.width) { say('camMsg', 'The camera has not produced a picture yet. Wait a second and try again.', 'warn'); return; }
+    c.getContext('2d').drawImage(v, 0, 0);
+    var t = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
+    S.capture = { camera: Cam.label || '', width: c.width, height: c.height, measured_fps: Cam.fps, time: t.toISOString() };
+    setPhoto(c, 'capture-' + t.getFullYear() + p(t.getMonth() + 1) + p(t.getDate()) + '-' + p(t.getHours()) + p(t.getMinutes()) + p(t.getSeconds()) + '.jpg', 'camera');
+    $('count').textContent = '';
+  }
+  if (!left) return shoot();
+  $('count').textContent = left;
+  Cam.timer = setInterval(function () { left--; if (left <= 0) { clearInterval(Cam.timer); shoot(); } else $('count').textContent = left; }, 1000);
+};
+
+/* ---------------- step 2: world points ---------------- */
+function worldText() { return S.dataW.map(function (p) { return p.x + ', ' + p.y + ', ' + p.z + ', ' + p.label; }).join('\n'); }
+function parseWorld(quiet) {
+  var out = [], bad = [];
+  $('worldTxt').value.split(/\r?\n/).forEach(function (line, i) {
+    var t = line.replace(/\.\.\.\s*$/, '').trim();
+    if (!t || /^[%#\[\]]/.test(t) || /^DataW/.test(t)) return;
+    var m = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*[,;\t ]\s*(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*[,;\t ]\s*(-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*[,;\t ]?\s*(.*)$/);
+    if (!m) { bad.push(i + 1); return; }
+    var label = m[4].replace(/%.*$/, '').replace(/^\{?\s*['"]?/, '').replace(/['"]?\s*\}?\s*;?\s*$/, '');
+    out.push({ x: +m[1], y: +m[2], z: +m[3], label: label || ('point ' + (out.length + 1)) });
+  });
+  S.dataW = out;
+  var msg = out.length + ' points, ' + Math.floor(out.length / 4) + ' rectangles.', kind = 'ok';
+  if (bad.length) { msg += ' Could not read line ' + bad.slice(0, 6).join(', ') + (bad.length > 6 ? '…' : '') + '. Each line needs three numbers, then a label.'; kind = 'bad'; }
+  else if (out.length % 4) { msg += ' The count is not a multiple of four, so the last ' + (out.length % 4) + ' will not be drawn as a rectangle.'; kind = 'warn'; }
+  else if (out.length < 8) { msg += ' The linear method needs at least 8 points; 28 or more is better.'; kind = 'warn'; }
+  var notes = CC.diagnose([], xyz(), labels(), null, 0, 0).filter(function (d) { return d.code !== 'coplanar'; }).map(function (d) { return d.text; });
+  if (out.length >= 4 && CC.coplanar(xyz())) notes.push('All the points lie in one plane, so the flat-target method will be used in step 5.');
+  say('worldMsg', msg + (notes.length ? ' ' + notes.join(' ') : ''), kind === 'ok' && notes.length ? 'warn' : kind);
+  if (!quiet) { S.auto = []; dirty(); }
+}
+$('worldTxt').addEventListener('input', function () { parseWorld(); autosave(); refreshAll(); });
+$('units').onchange = function () {
+  var f = TO_MM[S.units] / TO_MM[this.value];
+  if ($('convertUnits').checked) {
+    var r = function (v) { return +(v * f).toPrecision(10); };
+    S.dataW.forEach(function (p) { p.x = r(p.x); p.y = r(p.y); p.z = r(p.z); }); $('worldTxt').value = worldText(); dirty();
+    ['planeZ', 'distZ'].forEach(function (k) { $(k).value = r(+$(k).value); });
+  }
+  S.units = this.value; autosave(); if (current === 'calib') runCalib(); refreshAll();
+};
+$('preset').onchange = function () {
+  var v = this.value, rows; this.value = ''; if (!v) return;
+  if (v === 'sample') rows = SAMPLE_POINTS; else rows = CC.boardPoints(v === 'boardnb' ? { border: false } : {});
+  var f = TO_MM.cm / TO_MM[S.units], r = function (x) { return +(x * f).toPrecision(10); };
+  S.dataW = rows.map(function (q) { return { x: r(q[0]), y: r(q[1]), z: r(q[2]), label: q[3] }; });
+  $('worldTxt').value = worldText(); S.rc = []; S.auto = []; parseWorld(); autosave(); refreshAll();
+  if (v !== 'sample') say('worldMsg', $('worldMsg').textContent + ' Board frame: origin at the board corner next to tag 3, x toward tag 2, y toward tag 1, z up. Tag corners are the outer corners of the black frame.', 'warn');
+};
+
+/* ---------------- step 3: click points ---------------- */
+function sameXYZ(a, b) { return a.x === b.x && a.y === b.y && a.z === b.z; }
+function autoFill() {
+  if (!S.reuse) return;
+  while (S.rc.length < S.dataW.length) {
+    var i = S.rc.length, j = -1;
+    for (var k = 0; k < i; k++) if (sameXYZ(S.dataW[k], S.dataW[i])) { j = k; break; }
+    if (j < 0) break;
+    S.rc.push(S.rc[j].slice()); S.auto[i] = true;
+  }
+}
+var vClick = new ImageView($('viewClick'), { loupe: true,
+  adjusting: function () { return S.mode.click === 'adjust'; }, canPlace: function () { return S.mode.click === 'place' && S.rc.length < S.dataW.length; },
+  pick: function (v, p, reach) { return nearest(v, S.rc.slice(0, S.dataW.length), p, reach); }, get: function (i) { return S.rc[i]; },
+  set: function (i, m) { var old = S.rc[i]; S.rc.forEach(function (q, k) { if (k !== i && S.auto[k] !== undefined && sameXYZ(S.dataW[k], S.dataW[i]) && q[0] === old[0] && q[1] === old[1]) S.rc[k] = m.slice(); }); S.rc[i] = m; },
+  select: function (i) { S.sel.click = i; }, moved: function () { dirty(); autosave(); refreshAll(); },
+  tap: function (m) {
+    if (S.mode.click !== 'place' || S.rc.length >= S.dataW.length) return;
+    S.auto[S.rc.length] = false; S.rc.push(m); S.sel.click = S.rc.length - 1; autoFill(); dirty(); autosave(); refreshAll();
+  }, overlay: function (g, v) {
+    var n = Math.min(S.rc.length, S.dataW.length), i, grp, ptr = v.pointer();
+    g.lineJoin = 'round';
+    for (i = 0; i + 3 < n; i += 4) { g.strokeStyle = 'red'; g.lineWidth = 2; g.setLineDash([]); poly(g, v, S.rc.slice(i, i + 4), true); g.stroke(); }
+    grp = S.rc.slice(n - n % 4, n);
+    if (grp.length) {
+      var live = S.mode.click === 'place' && ptr;
+      if (grp.length === 3 && live) { g.fillStyle = 'rgba(0,0,255,.2)'; poly(g, v, grp.concat([ptr]), true); g.fill(); }
+      g.strokeStyle = '#00d000'; g.lineWidth = 2; g.setLineDash([6, 4]); poly(g, v, live ? grp.concat([ptr]) : grp, false); g.stroke(); g.setLineDash([]);
+      grp.forEach(function (m) { dot(g, v, m, '#00d000'); });
+    }
+    if (S.mode.click === 'adjust') for (i = 0; i < n; i++) dot(g, v, S.rc[i], S.auto[i] ? '#ffb000' : 'red', 3.5);
+    if (S.sel.click >= 0 && S.sel.click < n) selRing(g, v, S.rc[S.sel.click]);
+  } });
+function clickUndo() {
+  if (!S.rc.length) return;
+  while (S.rc.length && S.auto[S.rc.length - 1]) { S.rc.pop(); S.auto.pop(); }
+  if (S.rc.length) { S.rc.pop(); S.auto.pop(); }
+  S.sel.click = S.rc.length - 1; dirty(); autosave(); refreshAll();
+}
+$('clickUndo').onclick = clickUndo;
+$('clickClear').onclick = function () { S.rc = []; S.auto = []; S.sel.click = -1; dirty(); autosave(); refreshAll(); };
+$('clickFit').onclick = function () { vClick.fit(); };
+$('reuse').onchange = function () { S.reuse = this.checked; if (S.reuse) { autoFill(); dirty(); } autosave(); refreshAll(); };
+function setMode(step, mode) { S.mode[step] = mode; $(step + 'Place').classList.toggle('on', mode === 'place'); $(step + 'Adjust').classList.toggle('on', mode === 'adjust'); refreshAll(); }
+['click', 'ortho'].forEach(function (step) {
+  $(step + 'Place').onclick = function () { setMode(step, 'place'); };
+  $(step + 'Adjust').onclick = function () { setMode(step, 'adjust'); };
+  var b = $(step + 'Aim'), v = function () { return step === 'click' ? vClick : vOrtho; };
+  b.onclick = function () { v().aim = !v().aim; b.textContent = 'Finger aim: ' + (v().aim ? 'on' : 'off'); };
+  $('tab-' + step).addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' && b.hidden) { b.hidden = false; b.textContent = 'Finger aim: ' + (v().aim ? 'on' : 'off'); } }, true);
+  b.hidden = !COARSE; b.textContent = 'Finger aim: ' + (COARSE ? 'on' : 'off');
+});
+function nudge(dx, dy) {
+  var step = current, arr = step === 'click' ? S.rc : step === 'ortho' ? S.orthoPts : null; if (!arr) return false;
+  var i = S.sel[step]; if (!(i >= 0 && i < arr.length)) i = arr.length - 1; if (i < 0) return false;
+  var m = [arr[i][0] + dx, arr[i][1] + dy]; if (step === 'click') vClick.opt.set(i, m); else arr[i] = m;
+  S.sel[step] = i; dirty(); autosave(); refreshAll(); return true;
+}
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-nudge]'); if (!b) return; var d = b.getAttribute('data-nudge').split(','); nudge(+d[0] * 0.5, +d[1] * 0.5); });
+
+/* ---------------- step 4: orthocenter ---------------- */
+var OCOL = ['red', 'blue', '#00c000'];
+var OSTR = ['step 1: find parallel lines', 'step 2: find lines perpendicular to red lines', 'step 3: find lines perpendicular to red and blue lines'];
+function orthoBounds() {
+  var b = { x0: 0.5, y0: 0.5, x1: S.W + 0.5, y1: S.H + 0.5 }, cap = 60 * Math.max(S.W, S.H);
+  vanishing().forEach(function (p) { if (isFinite(p[0]) && isFinite(p[1]) && Math.abs(p[0]) < cap && Math.abs(p[1]) < cap) { b.x0 = Math.min(b.x0, p[0]); b.x1 = Math.max(b.x1, p[0]); b.y0 = Math.min(b.y0, p[1]); b.y1 = Math.max(b.y1, p[1]); } });
+  return b;
+}
+function clampPhoto(m) { return [Math.min(S.W + 0.5, Math.max(0.5, m[0])), Math.min(S.H + 0.5, Math.max(0.5, m[1]))]; }   // check_axis: keep clicks on the photo
+var vOrtho = new ImageView($('viewOrtho'), { loupe: true,
+  adjusting: function () { return S.mode.ortho === 'adjust'; }, canPlace: function () { return S.mode.ortho === 'place' && S.orthoPts.length < 12; },
+  pick: function (v, p, reach) { return nearest(v, S.orthoPts, p, reach); }, get: function (i) { return S.orthoPts[i]; }, set: function (i, m) { S.orthoPts[i] = clampPhoto(m); },
+  select: function (i) { S.sel.ortho = i; }, moved: function () { dirty(); autosave(); refreshAll(); },
+  tap: function (m) {
+    if (S.mode.ortho !== 'place' || S.orthoPts.length >= 12) return;
+    S.orthoPts.push(clampPhoto(m)); S.sel.ortho = S.orthoPts.length - 1; S._orthocFixed = null; dirty(); autosave();
+    if (S.orthoPts.length === 12) vOrtho.fit(orthoBounds());
+    refreshAll();
+  }, overlay: function (g, v) {
+    var s, p, vp = vanishing(), o = orthoResult(), ptr = v.pointer();
+    g.lineJoin = 'round'; g.setLineDash([]);
+    for (s = 0; s < 3; s++) {
+      p = S.orthoPts.slice(4 * s, 4 * s + 4); if (!p.length) break;
+      g.strokeStyle = OCOL[s]; g.lineWidth = 2;
+      if (p.length >= 2) { poly(g, v, [p[0], p[1]]); g.stroke(); }
+      if (p.length === 4) { poly(g, v, [p[2], p[3]]); g.stroke(); if (isFinite(vp[s][0])) { g.lineWidth = 1; poly(g, v, [p[2], vp[s], p[0]]); g.stroke(); } }
+      if (p.length % 2 && ptr && S.mode.ortho === 'place') { g.lineWidth = 2; poly(g, v, [p[p.length - 1], ptr]); g.stroke(); }
+      p.forEach(function (m) { dot(g, v, m, OCOL[s], S.mode.ortho === 'adjust' ? 4 : 3); });
+    }
+    if (o) {
+      g.strokeStyle = '#000'; g.lineWidth = 2; poly(g, v, vp, true); g.stroke();
+      g.lineWidth = 1; g.strokeStyle = '#06c'; poly(g, v, o.alt[0]); g.stroke(); g.strokeStyle = '#c50'; poly(g, v, o.alt[1]); g.stroke();
+    }
+    var oc = orthoc(); if (oc) star(g, v, oc);
+    if (S.sel.ortho >= 0 && S.sel.ortho < S.orthoPts.length) selRing(g, v, S.orthoPts[S.sel.ortho]);
+  } });
+function orthoUndo() { if (S.orthoPts.length) { S.orthoPts.pop(); S.sel.ortho = S.orthoPts.length - 1; dirty(); autosave(); refreshAll(); } }
+$('orthoUndo').onclick = orthoUndo;
+$('orthoClear').onclick = function () { S.orthoPts = []; S._orthocFixed = null; S.sel.ortho = -1; dirty(); autosave(); vOrtho.fit(); refreshAll(); };
+$('orthoFit').onclick = function () { vOrtho.fit(); };
+$('orthoFitAll').onclick = function () { vOrtho.fit(orthoBounds()); };
+$('useCentre').onchange = function () { S.useCentre = this.checked; dirty(); autosave(); refreshAll(); };
+$('orthoPng').onclick = function () { var o = orthoc(); figurePNG($('viewOrtho'), ['Orthocenter of the three vanishing points', o ? 'o_r = ' + fmt(o[1]) + ',  o_c = ' + fmt(o[0]) + '  (pixels)' : ''], baseName() + '-orthocenter.png'); };
+
+/* ---------------- step 5: calibrate ---------------- */
+function methodInUse() { return S.method === 'auto' ? (isFlat() ? 'planar' : 'tsai') : S.method; }
+function principal() { var o = orthoc(); if (o) return { p: o, note: '' }; if (methodInUse() === 'planar' && S.img) return { p: [(S.W + 1) / 2, (S.H + 1) / 2], note: 'Principal point: the photo centre (a flat target has no third direction for an orthocenter).' }; return null; }
+function ready() {
+  var need = methodInUse() === 'planar' ? 4 : 8;
+  if (!S.img) return 'Add a photo in step 1.';
+  if (S.dataW.length < need) return 'Enter at least ' + need + ' world points in step 2.';
+  if (nUsable() < need) return 'Click at least ' + need + ' points in step 3 (' + nUsable() + ' so far).';
+  if (!principal()) return 'Find the orthocenter in step 4, or tick “Use the photo centre” there.';
+  return '';
+}
+function runCalib() {
+  var why = ready(); S.params = null;
+  if (why) { say('calibMsg', why, 'warn'); return; }
+  var n = nUsable(), rc = S.rc.slice(0, n), W = xyz().slice(0, n), pp = principal(), use = methodInUse(), P, notes = [], bad = false;
+  try { P = use === 'planar' ? CC.planarCalibrate(rc, W, pp.p) : CC.calibrate(rc, W, pp.p); }
+  catch (e) { say('calibMsg', e.message, 'bad'); return; }
+  P.method = use; P.err = CC.errors(P, rc, W, S.swapFix); S.params = P;
+  if (S.refined && S.refined.n !== n) { S.refined = null; }
+  if (use === 'planar') notes.push('Flat-target method: all the points are in one plane, square pixels assumed.');
+  if (pp.note) notes.push(pp.note);
+  if (use === 'tsai' && isFlat()) { notes.push('All the points lie in one plane: the linear method cannot work with them. Choose the flat-target method.'); bad = true; }
+  if (n < S.dataW.length) notes.push('Used the ' + n + ' points clicked so far, out of ' + S.dataW.length + '.');
+  if (!(P.fxe > 0) || !(P.fye > 0) || P.alpha < 0.7 || P.alpha > 1.4 || P.T_est.some(function (v) { return !isFinite(v); })) { notes.push('These numbers look wrong for a real camera. Step 6 lists the likely causes.'); bad = true; }
+  else if (CC.behind(CC.modelFromLinear(P), W) > 0.5) { notes.push('The scene comes out behind the camera: the photo is mirrored, or the world axes are left-handed. See step 6.'); bad = true; }
+  say('calibMsg', notes.join(' '), bad ? 'bad' : (notes.length ? 'warn' : ''));
+  autosave();
+}
+var vCalib = new ImageView($('viewCalib'), { overlay: function (g, v) {
+  var P = S.params, n = nUsable(), i, W = xyz();
+  g.lineJoin = 'round'; g.setLineDash([]);
+  if (P) {
+    star(g, v, [P.oc, P.or]);
+    g.strokeStyle = '#fff'; g.lineWidth = 2; poly(g, v, [[P.oc, P.or], [P.oc - 0.4 * P.fxe, P.or]]); g.stroke(); poly(g, v, [[P.oc, P.or], [P.oc, P.or - 0.4 * P.fye]]); g.stroke();
+  }
+  for (i = 0; i + 3 < n; i += 4) {
+    g.strokeStyle = 'red'; g.lineWidth = 2; poly(g, v, S.rc.slice(i, i + 4), true); g.stroke();
+    if (P) { g.strokeStyle = 'blue'; poly(g, v, W.slice(i, i + 4).map(function (w) { return CC.project(P, w, S.swapFix); }), true); g.stroke(); }
+  }
+} });
+$('swapFix').onchange = function () { S.swapFix = this.checked; S.sens = null; runCalib(); refreshAll(); };
+$('method').onchange = function () { S.method = this.value; dirty(); runCalib(); refreshAll(); };
+$('calibFit').onclick = function () { vCalib.fit(); };
+$('calibPng').onclick = function () { figurePNG($('viewCalib'), ['Red are points clicked by user,', 'blue are reconstructed from 3D data and camera params'], baseName() + '-reconstruction.png'); };
+$('scenePng').onclick = function () { figurePNG($('scene5'), ['3D and Camera reconstruction (' + S.units + ')'], baseName() + '-3d.png'); };
+function paramTable() {
+  var P = S.params, t = $('paramTbl'); if (!P) { t.innerHTML = ''; return; }
+  var u = ' ' + S.units, rows = [['Method', P.method === 'planar' ? 'flat target' : 'linear (calibrateCamera.m)'], ['o_r, o_c (pixels)', fmt(P.or) + ', ' + fmt(P.oc)], ['fxe (pixels)', fmt(P.fxe)], ['fye (pixels)', fmt(P.fye)], ['fxe / fye', fmt(P.alpha, 4)],
+    ['T_est, camera position', '[' + P.T_est.map(function (v) { return fmt(v); }).join(', ') + ']' + u]];
+  P.R_est.forEach(function (r, i) { rows.push([i ? '' : 'R_est', '[' + r.map(function (v) { return (v < 0 ? '' : ' ') + fmt(v, 4); }).join('  ') + ']']); });
+  rows.push(['RMSE, clicked vs reconstructed', fmt(P.err.rmseD) + ' pixels over ' + P.err.n + ' points']);
+  t.innerHTML = rows.map(function (r) { return '<tr><td>' + r[0] + '</td><td style="text-align:left;white-space:pre">' + r[1] + '</td></tr>'; }).join('');
+}
+
+/* ---------------- step 6: check and refine ---------------- */
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function checkPanel() {
+  var n = nUsable(), rc = S.rc.slice(0, n), W = xyz().slice(0, n), Ml = linearModel(), M = activeModel(), list = [], why = ready();
+  if (why) list.push({ level: 'warn', text: why });
+  else if (!Ml) list.push({ level: 'bad', text: $('calibMsg').textContent || 'The calibration did not run.' });
+  if (S.orient.fh !== S.orient.fv) list.push({ level: 'bad', text: 'The picture has a single flip, which makes it a mirror image. Add the other flip or remove this one in step 1.' });
+  list = list.concat(CC.diagnose(rc, W, labels().slice(0, n), M, S.W, S.H));
+  if (Ml && !list.some(function (d) { return d.level === 'bad' || d.level === 'warn'; })) list.unshift({ level: 'ok', text: 'No problems found in the data.' });
+  if (M) { var e = CC.errorsM(M, rc, W); list.unshift({ level: e.rmseD < 5 ? 'ok' : 'info', text: 'Camera in use: <b>' + modelName() + '</b>, RMSE ' + fmt(e.rmseD) + ' pixels over ' + n + ' points (rows ' + fmt(e.rmseR) + ', columns ' + fmt(e.rmseC) + ').', html: true }); }
+  $('checkList').innerHTML = list.map(function (d) { return '<li class="' + d.level + '">' + (d.html ? d.text : esc(d.text)) + '</li>'; }).join('');
+  /* comparison table */
+  var R = S.refined, cols = [['Linear', Ml]], t = '';
+  if (R) cols.push(['Refined', R.M]);
+  if (Ml) {
+    var row = function (name, f) { return '<tr><td>' + name + '</td>' + cols.map(function (c) { return '<td>' + f(c[1]) + '</td>'; }).join('') + '</tr>'; };
+    t = '<tr><th></th>' + cols.map(function (c) { return '<th>' + c[0] + '</th>'; }).join('') + '</tr>' +
+      row('RMSE (pixels)', function (m) { return fmt(CC.errorsM(m, rc, W).rmseD); }) + row('Focal length, columns (px)', function (m) { return fmt(m.fc, 1); }) + row('Focal length, rows (px)', function (m) { return fmt(m.fr, 1); }) +
+      row('Principal point, column', function (m) { return fmt(m.oc, 1); }) + row('Principal point, row', function (m) { return fmt(m.or, 1); }) + row('k1', function (m) { return fmt(m.k1, 4); }) + row('k2', function (m) { return fmt(m.k2, 4); }) +
+      row('Camera x (' + S.units + ')', function (m) { return fmt(m.C[0]); }) + row('Camera y', function (m) { return fmt(m.C[1]); }) + row('Camera z', function (m) { return fmt(m.C[2]); });
+  }
+  $('cmpTbl').innerHTML = t;
+  /* rectangles */
+  var h = '';
+  if (M) {
+    var res = CC.residuals(M, rc, W), rows = [];
+    for (var i = 0; i + 3 < n; i += 4) { var d4 = res.slice(i, i + 4).map(function (q) { return q.d; }); rows.push({ i: i, name: S.dataW[i].label.split(',')[0], mean: (d4[0] + d4[1] + d4[2] + d4[3]) / 4, max: Math.max.apply(null, d4) }); }
+    rows.sort(function (a, b) { return b.mean - a.mean; });
+    h = '<tr><th>Rectangle (worst first)</th><th>Points</th><th>Mean error (px)</th><th>Largest (px)</th></tr>' + rows.map(function (r) { return '<tr class="pick" data-rect="' + r.i + '"><td>' + esc(r.name) + '</td><td>' + (r.i + 1) + '–' + (r.i + 4) + '</td><td>' + fmt(r.mean, 1) + '</td><td>' + fmt(r.max, 1) + '</td></tr>'; }).join('');
+  }
+  $('rectTbl').innerHTML = h;
+  $('useRefined').disabled = !S.refined; $('useRefined').checked = S.useRefined && !!S.refined;
+}
+$('rectTbl').addEventListener('click', function (e) {
+  var tr = e.target.closest('tr[data-rect]'); if (!tr) return; var i = +tr.getAttribute('data-rect'), p = S.rc.slice(i, i + 4), b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+  p.forEach(function (m) { b.x0 = Math.min(b.x0, m[0]); b.x1 = Math.max(b.x1, m[0]); b.y0 = Math.min(b.y0, m[1]); b.y1 = Math.max(b.y1, m[1]); });
+  var pad = 0.6 * Math.max(b.x1 - b.x0, b.y1 - b.y0, 40); vCheck.fit({ x0: b.x0 - pad, y0: b.y0 - pad, x1: b.x1 + pad, y1: b.y1 + pad });
+});
+var vCheck = new ImageView($('viewCheck'), { loupe: true, overlay: function (g, v) {
+  var n = nUsable(), W = xyz(), Ml = linearModel(), Mr = S.refined && S.refined.M, M = activeModel(), i, k = +$('exag').value;
+  g.lineJoin = 'round'; g.setLineDash([]); g.lineWidth = 2;
+  for (i = 0; i + 3 < n; i += 4) {
+    g.strokeStyle = 'red'; poly(g, v, S.rc.slice(i, i + 4), true); g.stroke();
+    if (Ml) { g.strokeStyle = 'blue'; poly(g, v, rectPath(Ml, W.slice(i, i + 4)), true); g.stroke(); }
+    if (Mr) { g.strokeStyle = '#00a651'; poly(g, v, rectPath(Mr, W.slice(i, i + 4)), true); g.stroke(); }
+  }
+  if (M) { CC.residuals(M, S.rc.slice(0, n), W.slice(0, n)).forEach(function (e, j) {
+    var a = v.toS(S.rc[j]), b = [a[0] + e.dc * v.s * k, a[1] + e.dr * v.s * k]; g.strokeStyle = '#e0138c'; g.lineWidth = 2; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); g.fillStyle = '#e0138c'; g.beginPath(); g.arc(b[0], b[1], 2.5, 0, 7); g.fill(); }); star(g, v, [M.oc, M.or]); }
+} });
+$('exag').onchange = function () { vCheck.draw(); };
+$('checkFit').onclick = function () { vCheck.fit(); };
+$('checkPng').onclick = function () { figurePNG($('viewCheck'), ['Red: clicked. Blue: linear method. Green: refined. Magenta: error × ' + $('exag').value], baseName() + '-check.png'); };
+$('rfRun').onclick = function () {
+  if (!S.params) runCalib();
+  var Ml = linearModel(), n = nUsable();
+  if (!Ml) { say('rfMsg', ready() || 'Run the calibration in step 5 first.', 'warn'); return; }
+  try {
+    var r = CC.refine(Ml, S.rc.slice(0, n), xyz().slice(0, n), { square: $('rfSquare').checked, pp: $('rfPP').checked, k1: $('rfK1').checked, k2: $('rfK2').checked });
+    r.n = n; S.refined = r; S.useRefined = r.ok; $('useRefined').checked = S.useRefined;
+    var flat = isFlat() && ($('rfPP').checked || $('rfK2').checked);
+    say('rfMsg', 'RMSE ' + fmt(r.rmse0) + ' → ' + fmt(r.rmse) + ' pixels, ' + r.unknowns + ' unknowns from ' + n + ' points.' + (r.ok ? '' : ' The result is not a valid camera; it is not used.') +
+      (2 * n < 3 * r.unknowns ? ' There are few points for this many unknowns: the fit may follow click noise. Untick options or add points.' : '') + (flat ? ' With a flat target the principal point and k2 are poorly fixed; prefer square pixels and k1 only.' : ''), r.ok ? (2 * n < 3 * r.unknowns || flat ? 'warn' : 'ok') : 'bad');
+  } catch (e) { say('rfMsg', e.message, 'bad'); }
+  S._topStale = true; autosave(); refreshAll();
+};
+$('useRefined').onchange = function () { S.useRefined = this.checked && !!S.refined; S._topStale = true; autosave(); refreshAll(); };
+
+/* ---------------- step 7: plane map ---------------- */
+function planeOptions() {
+  var sel = $('planeSrc'), keep = (S._planeWant && S._planeWant.source) || sel.value, n = nUsable(), W = xyz(), zs = {}, h = '';
+  S._planeWant = null;
+  for (var i = 0; i < n; i++) { var k = String(W[i][2]); zs[k] = (zs[k] || 0) + 1; }
+  Object.keys(zs).sort(function (a, b) { return zs[b] - zs[a]; }).forEach(function (k) { if (zs[k] >= 4) h += '<option value="z:' + k + '">from the ' + zs[k] + ' clicked points at z = ' + k + ' ' + S.units + '</option>'; });
+  if (n >= 4 && isFlat() && Object.keys(zs).length > 1) h += '<option value="all">from all ' + n + ' clicked points (one plane)</option>';
+  h += '<option value="cam">from the camera, at a height I choose</option>';
+  sel.innerHTML = h; if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+}
+function planeCtx(quiet) {
+  var sel = $('planeSrc').value, n = nUsable(), W = xyz().slice(0, n), rc = S.rc.slice(0, n), idx = [], i;
+  if (!sel) return null;
+  if (sel === 'cam') {
+    var M = activeModel(), z = +$('planeZ').value || 0; if (!M) { if (!quiet) say('planeMsg', ready() || 'Run the calibration in step 5 first.', 'warn'); return null; }
+    return { type: 'cam', note: modelName() + ' camera, plane z = ' + z + ' ' + S.units, p2w: function (px) { return CC.pixelToPlaneZ(M, px, z); }, w2p: function (uv) { return CC.projectM(M, [uv[0], uv[1], z]); },
+             uvOf: function (p) { return [p[0], p[1]]; }, pts: W, rmse: null, axes: ['x', 'y'] };
+  }
+  for (i = 0; i < n; i++) if (sel === 'all' || String(W[i][2]) === sel.slice(2)) idx.push(i);
+  try {
+    var pm = CC.planeMap(idx.map(function (q) { return rc[q]; }), idx.map(function (q) { return W[q]; })), hz = Math.abs(pm.plane.n[2]) > 1 - 1e-9;
+    return { type: 'h', pm: pm, note: sel === 'all' ? 'plane through all clicked points' : 'plane z = ' + sel.slice(2) + ' ' + S.units + ', from ' + idx.length + ' clicked points', p2w: function (px) { return CC.mapPixelToWorld(pm, px); },
+             w2p: function (uv) { return CC.applyH(pm.H, uv); }, uvOf: function (p) { return CC.planeUV(pm.plane, p); }, pts: idx.map(function (q) { return W[q]; }), rmse: pm.rmse, axes: hz ? ['x', 'y'] : ['u', 'v'] };
+  } catch (e) { if (!quiet) say('planeMsg', e.message, 'bad'); return null; }
+}
+function planeBounds(pc) {
+  var b = { u0: Infinity, u1: -Infinity, v0: Infinity, v1: -Infinity };
+  pc.pts.forEach(function (p) { var q = pc.uvOf(p); b.u0 = Math.min(b.u0, q[0]); b.u1 = Math.max(b.u1, q[0]); b.v0 = Math.min(b.v0, q[1]); b.v1 = Math.max(b.v1, q[1]); });
+  var m = 0.1 * Math.max(b.u1 - b.u0, b.v1 - b.v0, 1e-9); b.u0 -= m; b.u1 += m; b.v0 -= m; b.v1 += m; return b;
+}
+function niceStep(v) { var p = Math.pow(10, Math.floor(Math.log10(v))), f = v / p; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; }
+var vPlane = new ImageView($('viewPlane'), { loupe: true,
+  move: function (m) { planeReadout(m); },
+  tap: function (m) { if (S.meas.length >= 2) S.meas = []; S.meas.push(m); planeReadout(null); vPlane.draw(); },
+  overlay: function (g, v) {
+    var pc = S._pc; if (!pc) return;
+    var b = planeBounds(pc), st = niceStep(Math.max(b.u1 - b.u0, b.v1 - b.v0) / 8), u, w, k;
+    g.setLineDash([]); g.lineJoin = 'round';
+    function line(f, strong) { var pts = []; for (k = 0; k <= 24; k++) { var q = pc.w2p(f(k / 24)); if (isFinite(q[0]) && isFinite(q[1])) pts.push(q); } if (pts.length < 2) return; g.strokeStyle = strong ? 'rgba(255,255,255,.95)' : 'rgba(255,255,255,.55)'; g.lineWidth = strong ? 3.5 : 2.2; poly(g, v, pts); g.stroke(); g.strokeStyle = strong ? '#0a58ca' : 'rgba(10,88,202,.75)'; g.lineWidth = strong ? 2 : 1; poly(g, v, pts); g.stroke(); }
+    for (u = Math.ceil(b.u0 / st) * st; u <= b.u1 + 1e-9; u += st) (function (uu) { line(function (t) { return [uu, b.v0 + t * (b.v1 - b.v0)]; }, Math.abs(uu) < st / 1e6); })(u);
+    for (w = Math.ceil(b.v0 / st) * st; w <= b.v1 + 1e-9; w += st) (function (ww) { line(function (t) { return [b.u0 + t * (b.u1 - b.u0), ww]; }, Math.abs(ww) < st / 1e6); })(w);
+    if (S.meas.length) { g.strokeStyle = '#e0138c'; g.lineWidth = 2.5; poly(g, v, S.meas); g.stroke(); S.meas.forEach(function (m) { dot(g, v, m, '#e0138c', 4.5); }); }
+  } });
+function planeReadout(m) {
+  var pc = S._pc, t = '';
+  if (pc && m) { var w = pc.p2w(m); t = 'pixel (' + fmt(m[0], 1) + ', ' + fmt(m[1], 1) + ')  →  x ' + fmt(w[0]) + '   y ' + fmt(w[1]) + '   z ' + fmt(w[2]) + '  ' + S.units; }
+  if (pc && S.meas.length === 2) { var a = pc.p2w(S.meas[0]), b = pc.p2w(S.meas[1]); t = (t ? t + '      ' : '') + 'distance ' + fmt(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])) + ' ' + S.units; }
+  else if (pc && S.meas.length === 1 && !m) t = 'Tap a second place to measure the distance.';
+  $('planeRead').textContent = t || (pc ? 'Move over the photo to read coordinates. Tap two places to measure.' : '');
+}
+function planePanel() {
+  say('planeMsg', '');
+  var pc = planeCtx(false); S._pc = pc; $('planeZLab').style.display = $('planeSrc').value === 'cam' ? '' : 'none';
+  if (!pc) { $('planeOut').textContent = ''; return; }
+  var L = [], f = function (M) { return M.map(function (r) { return '  [' + r.map(function (v) { return v.toPrecision(9); }).join(', ') + ']'; }).join('\n'); };
+  if (pc.type === 'h') {
+    var sh = [[1, 0, -1], [0, 1, -1], [0, 0, 1]], H0 = CC.matmul(sh, pc.pm.H), pl = pc.pm.plane;
+    say('planeMsg', 'Fit of the map to its ' + pc.pm.n + ' points: ' + fmt(pc.rmse) + ' pixels RMSE.' + (pc.pm.n === 4 ? ' With exactly 4 points the fit is always exact, so this says nothing about accuracy; add points on the surface to check.' : ''), pc.rmse > 5 ? 'warn' : 'ok');
+    L.push('Surface: ' + pc.note); L.push('Plane point = origin + u * u_axis + v * v_axis   (' + S.units + ')');
+    L.push('origin = [' + pl.P0.map(function (v) { return fmt(v, 4); }).join(', ') + ']   u_axis = [' + pl.e1.map(function (v) { return fmt(v, 4); }).join(', ') + ']   v_axis = [' + pl.e2.map(function (v) { return fmt(v, 4); }).join(', ') + ']');
+    L.push(''); L.push('MATLAB (pixels from 1):  [column; row; 1] ~ H * [u; v; 1]'); L.push('H = [\n' + f(pc.pm.H) + ' ]');
+    L.push(''); L.push('Python / OpenCV (pixels from 0):  [u_px, v_px, 1] ~ H0 @ [u, v, 1]'); L.push('H0 = [\n' + f(H0) + ' ]');
+    L.push(''); L.push('Pixel to plane: use the inverse matrix (inv(H) in MATLAB, np.linalg.inv(H0) in Python).');
+  } else {
+    L.push('Surface: ' + pc.note); L.push('Pixels are turned into points on this plane with the camera of step ' + (modelName() === 'refined' ? '6 (lens distortion included)' : '5') + '.');
+    L.push('In Python: calcam.load("…-camera.json").pixel_to_plane(uv, z=' + (+$('planeZ').value || 0) + ')');
+  }
+  $('planeOut').textContent = L.join('\n');
+  if (S._topStale) { S._topStale = false; renderTop(pc); }
+  planeReadout(null);
+}
+function renderTop(pc) {
+  var cv = $('topView'), b = planeBounds(pc), box = cv.parentNode.getBoundingClientRect().width || 480, maxW = Math.min(560, Math.max(240, box)), sc = Math.min(maxW / (b.u1 - b.u0), 520 / (b.v1 - b.v0));
+  var w = Math.max(2, Math.round((b.u1 - b.u0) * sc)), h = Math.max(2, Math.round((b.v1 - b.v0) * sc)), g = cv.getContext('2d'), i, j;
+  cv.width = w; cv.height = h;
+  if (!S._small) { var k = Math.min(1, 1400 / S.W), c = document.createElement('canvas'); c.width = Math.round(S.W * k); c.height = Math.round(S.H * k); c.getContext('2d').drawImage(S.img, 0, 0, c.width, c.height); S._small = { k: c.width / S.W, w: c.width, h: c.height, d: c.getContext('2d').getImageData(0, 0, c.width, c.height).data }; }
+  var sm = S._small, out = g.createImageData(w, h), o = out.data;
+  for (j = 0; j < h; j++) for (i = 0; i < w; i++) {
+    var p = pc.w2p([b.u0 + (i + 0.5) / sc, b.v1 - (j + 0.5) / sc]), x = Math.floor((p[0] - 0.5) * sm.k), y = Math.floor((p[1] - 0.5) * sm.k), q = 4 * (j * w + i);
+    if (x >= 0 && y >= 0 && x < sm.w && y < sm.h) { var s = 4 * (y * sm.w + x); o[q] = sm.d[s]; o[q + 1] = sm.d[s + 1]; o[q + 2] = sm.d[s + 2]; o[q + 3] = 255; } else { o[q] = o[q + 1] = o[q + 2] = 225; o[q + 3] = 255; }
+  }
+  g.putImageData(out, 0, 0);
+  var st = niceStep(Math.max(b.u1 - b.u0, b.v1 - b.v0) / 8), u, v; g.font = '11px system-ui'; g.lineWidth = 1;
+  function lab(t, x, y) { var tw = g.measureText(t).width; g.fillStyle = 'rgba(255,255,255,.8)'; g.fillRect(x - 2, y - 10, tw + 4, 13); g.fillStyle = '#111'; g.fillText(t, x, y); }
+  for (u = Math.ceil(b.u0 / st) * st; u <= b.u1; u += st) { var X = (u - b.u0) * sc; g.strokeStyle = Math.abs(u) < st / 1e6 ? '#0a58ca' : 'rgba(10,88,202,.45)'; g.beginPath(); g.moveTo(X, 0); g.lineTo(X, h); g.stroke(); lab(String(+u.toPrecision(6)), X + 3, h - 4); }
+  for (v = Math.ceil(b.v0 / st) * st; v <= b.v1; v += st) { var Y = (b.v1 - v) * sc; g.strokeStyle = Math.abs(v) < st / 1e6 ? '#0a58ca' : 'rgba(10,88,202,.45)'; g.beginPath(); g.moveTo(0, Y); g.lineTo(w, Y); g.stroke(); lab(String(+v.toPrecision(6)), 3, Y - 3); }
+  $('topInfo').textContent = 'Seen from straight above the surface; grid every ' + st + ' ' + S.units + ' (' + pc.axes[0] + ' right, ' + pc.axes[1] + ' up).';
+}
+$('planeSrc').onchange = function () { S._topStale = true; S.meas = []; autosave(); refreshAll(); };
+$('planeZ').oninput = function () { S._topStale = true; autosave(); refreshAll(); };
+$('planeFit').onclick = function () { vPlane.fit(); };
+$('measClear').onclick = function () { S.meas = []; planeReadout(null); vPlane.draw(); };
+$('topPng').onclick = function () { $('topView').toBlob(function (b) { download(baseName() + '-topdown.png', b); }, 'image/png'); };
+
+/* ---------------- step 8: robot camera ---------------- */
+function robotPanel() {
+  var M = activeModel(), u = S.units;
+  if (!M) { say('robotMsg', ready() || $('calibMsg').textContent || 'Run the calibration in step 5 first.', 'warn'); $('camTbl').innerHTML = $('camTbl2').innerHTML = ''; $('robotOut').textContent = ''; return; }
+  say('robotMsg', '');
+  var f = CC.fov(M, S.W, S.H), n = nUsable(), e = CC.errorsM(M, S.rc.slice(0, n), xyz().slice(0, n)), Z = +$('distZ').value || 0, refW = +$('refW').value || S.W, r = robotInputs();
+  var rows = [['Camera', modelName() + ', RMSE ' + fmt(e.rmseD) + ' px'], ['Picture', S.W + ' × ' + S.H + ' pixels' + (S.capture && S.capture.camera ? ', ' + S.capture.camera : '') + ', ' + orientText()],
+    ['Focal length', fmt(M.fc, 1) + ' px (columns), ' + fmt(M.fr, 1) + ' px (rows)'], ['Principal point', 'column ' + fmt(M.oc, 1) + ', row ' + fmt(M.or, 1) + '  (centre is ' + fmt((S.W + 1) / 2, 1) + ', ' + fmt((S.H + 1) / 2, 1) + ')'],
+    ['Distortion', 'k1 ' + fmt(M.k1, 4) + ', k2 ' + fmt(M.k2, 4)], ['Field of view', fmt(f.h, 1) + '° wide, ' + fmt(f.v, 1) + '° high, ' + fmt(f.d, 1) + '° diagonal'],
+    ['Pixels per degree', fmt(f.pxPerDegC, 2) + ' (near the centre)'], ['Camera position', '[' + M.C.map(function (v) { return fmt(v); }).join(', ') + '] ' + u]];
+  $('camTbl').innerHTML = rows.map(function (q) { return '<tr><td>' + q[0] + '</td><td style="text-align:left">' + esc(q[1]) + '</td></tr>'; }).join('');
+  $('camTbl2').innerHTML = [['One pixel covers', fmt(Z / M.fc, 4) + ' ' + u], ['The picture covers', fmt(S.W * Z / M.fc, 1) + ' × ' + fmt(S.H * Z / M.fr, 1) + ' ' + u],
+    ['Focal length at ' + refW + ' px wide', fmt(M.fc * refW / S.W, 1) + ' px (same picture shape only)']].map(function (q) { return '<tr><td>' + q[0] + '</td><td style="text-align:left">' + q[1] + '</td></tr>'; }).join('');
+  var cm = CC.cameraMount(M, S.W, { d1: r.dh_d1, r2: r.dh_r2, r3: r.dh_r3, d5: r.dh_d5 }, [r.q1, r.q2, r.q3, r.q4, r.q5], { x: r.wx, y: r.wy, z: r.wz, yaw: r.wyaw }, TO_MM[u], refW);
+  var v3 = function (a, d) { return '(' + a.map(function (x) { return fmt(x, d); }).join(', ') + ')'; }, tilt = Math.acos(Math.max(-1, Math.min(1, cm.axis_5[2]))) * 180 / Math.PI;
+  $('robotOut').textContent = ['# Camera on the gripper, in DH frame 5, from ' + (S.imageName || 'the photo') + ' (' + modelName() + ' camera, RMSE ' + fmt(e.rmseD) + ' px)',
+    '# pose: theta = ' + v3([r.q1, r.q2, r.q3, r.q4, r.q5], 1) + ' deg;  grasp point in base ' + v3(cm.grasp_base, 1) + ' mm;  camera in base ' + v3(cm.camera_base, 1) + ' mm',
+    '# optical axis in frame 5: ' + v3(cm.axis_5, 3) + '  (' + fmt(tilt, 1) + ' deg from the approach direction z5)',
+    'mount = geometry.CameraMount(', '    pos_5=' + v3(cm.pos_5, 1) + ',      # optical centre, mm', '    up_5=' + v3(cm.up_5, 3) + ',    # image-up direction', '    right_5=' + v3(cm.right_5, 3) + ', # image-right direction',
+    '    f_px=' + fmt(cm.f_px, 1) + ', ref_width=' + refW + ')', '# Design values for gripper_camera_bracket rev 2.1: pos_5 (29.5, 0.0, -55.0), up_5 (1, 0, 0), right_5 (0, 1, 0), f_px 720 at 640.']
+    .concat(Math.hypot(cm.pos_5[0], cm.pos_5[1], cm.pos_5[2]) > 300 ? ['# NOTE: this puts the camera ' + fmt(Math.hypot(cm.pos_5[0], cm.pos_5[1], cm.pos_5[2]), 0) + ' mm from the grasp point, which is not on the gripper.', '# Check the joint angles, the world-frame entries and the units; or the photo was not taken by the gripper camera.'] : []).join('\n');
+}
+['dh_d1', 'dh_r2', 'dh_r3', 'dh_d5', 'q1', 'q2', 'q3', 'q4', 'q5', 'wx', 'wy', 'wz', 'wyaw', 'refW', 'distZ'].forEach(function (k) { $(k).addEventListener('input', function () { autosave(); if (current === 'robot') robotPanel(); }); });
+
+/* ---------------- step 9: sensitivity ---------------- */
+$('sensRun').onclick = function () {
+  var why = ready(), n = nUsable();
+  if (!why && isFlat()) why = 'Sensitivity uses the linear method, which needs points that are not all in one plane.';
+  if (!why && n < 9) why = 'Sensitivity needs more than 8 clicked points.';
+  if (why) { S.sens = null; say('sensMsg', why, 'warn'); drawChart(); return; }
+  var sizes = CC.evenSizes(8, n, Math.max(2, +$('sensCount').value || 5)), mode = $('sensMode').value, trials = Math.max(1, +$('sensTrials').value || 1);
+  S.sens = { rows: CC.sensitivity(S.rc.slice(0, n), xyz().slice(0, n), principal().p, sizes, { mode: mode, trials: trials, swapFix: S.swapFix, seed: 12345 }), mode: mode, trials: trials, n: n };
+  say('sensMsg', sizes.length < 5 ? 'Only ' + sizes.length + ' subset sizes fit between 8 and ' + n + ' points.' : '', 'warn');
+  drawChart(); status();
+};
+['sensMetric', 'sensLog'].forEach(function (id) { $(id).onchange = drawChart; });
+function sensSeries() {
+  return $('sensMetric').value === 'var' ? [{ key: 'varD', name: 'Variance of distance', col: '--s1' }] :
+    [{ key: 'rmseR', name: 'Rows (r)', col: '--s1' }, { key: 'rmseC', name: 'Columns (c)', col: '--s2' }, { key: 'rmseD', name: 'Distance (vector error)', col: '--s3' }];
+}
+function drawChart() {
+  var svg = $('chart'), rows = S.sens && S.sens.rows, ser = sensSeries(), isVar = $('sensMetric').value === 'var', log = $('sensLog').checked;
+  var W = 760, H = 380, m = { l: 74, r: 18, t: 16, b: 50 }, pw = W - m.l - m.r, ph = H - m.t - m.b, h = '';
+  var ink = css('--ink'), ink2 = css('--ink-2'), line = css('--line'), surf = css('--panel');
+  $('legend').innerHTML = ser.length > 1 ? ser.map(function (s) { return '<span><i style="background:var(' + s.col + ')"></i>' + s.name + '</span>'; }).join('') : '';
+  if (!rows) { svg.innerHTML = '<text x="' + W / 2 + '" y="' + H / 2 + '" text-anchor="middle" fill="' + ink2 + '" font-size="14">Press Run to draw the plot.</text>'; $('sensTbl').innerHTML = ''; return; }
+  var vals = []; rows.forEach(function (r) { ser.forEach(function (s) { if (isFinite(r[s.key]) && (!log || r[s.key] > 0)) vals.push(r[s.key]); }); });
+  var x0 = rows[0].n, x1 = rows[rows.length - 1].n, ymax = Math.max.apply(null, vals), ymin = log ? Math.min.apply(null, vals) : 0, ticks = [], i, v;
+  if (log) { var a = Math.floor(Math.log10(ymin)), b = Math.ceil(Math.log10(ymax)); if (b === a) b++; ymin = Math.pow(10, a); ymax = Math.pow(10, b); for (i = a; i <= b; i++) ticks.push(Math.pow(10, i)); }
+  else { var st = ymax / 5, p = Math.pow(10, Math.floor(Math.log10(st))), f = st / p; st = (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p; ymax = Math.ceil(ymax / st) * st; for (v = 0; v <= ymax + st / 2; v += st) ticks.push(v); }
+  var X = function (n) { return m.l + (x1 === x0 ? pw / 2 : (n - x0) / (x1 - x0) * pw); };
+  var Y = function (y) { return log ? m.t + ph - (Math.log10(y) - Math.log10(ymin)) / (Math.log10(ymax) - Math.log10(ymin)) * ph : m.t + ph - (y - ymin) / (ymax - ymin) * ph; };
+  var tf = function (t) { return t >= 1000 || (t < 0.01 && t > 0) ? t.toExponential(0) : String(+t.toPrecision(3)); };
+  ticks.forEach(function (t) { h += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="' + line + '"/><text x="' + (m.l - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end" font-size="12" fill="' + ink2 + '">' + tf(t) + '</text>'; });
+  rows.forEach(function (r) { h += '<text x="' + X(r.n) + '" y="' + (m.t + ph + 18) + '" text-anchor="middle" font-size="12" fill="' + ink2 + '">' + r.n + '</text>'; });
+  h += '<text x="' + (m.l + pw / 2) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="13" fill="' + ink + '">Number of data points used for calibration</text>';
+  h += '<text transform="translate(16,' + (m.t + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="13" fill="' + ink + '">' + (isVar ? 'Variance of clicked-to-reconstructed distance (pixels²)' : 'RMSE, clicked vs reconstructed (pixels)') + '</text>';
+  ser.forEach(function (s) {
+    var col = css(s.col), pts = rows.filter(function (r) { return isFinite(r[s.key]) && (!log || r[s.key] > 0); });
+    h += '<polyline fill="none" stroke="' + col + '" stroke-width="2" stroke-linejoin="round" points="' + pts.map(function (r) { return X(r.n) + ',' + Y(r[s.key]); }).join(' ') + '"/>';
+    pts.forEach(function (r) { h += '<circle cx="' + X(r.n) + '" cy="' + Y(r[s.key]) + '" r="4" fill="' + col + '" stroke="' + surf + '" stroke-width="2"/>'; });
+  });
+  h += '<line id="cross" y1="' + m.t + '" y2="' + (m.t + ph) + '" stroke="' + ink2 + '" stroke-dasharray="3 3" visibility="hidden"/><rect id="hit" x="' + m.l + '" y="' + m.t + '" width="' + pw + '" height="' + ph + '" fill="transparent"/>';
+  svg.innerHTML = h;
+  var hit = svg.querySelector('#hit'), cross = svg.querySelector('#cross'), tip = $('tip');
+  hit.onpointermove = function (e) {
+    var bb = svg.getBoundingClientRect(), sx = (e.clientX - bb.left) / bb.width * W, best = rows[0];
+    rows.forEach(function (r) { if (Math.abs(X(r.n) - sx) < Math.abs(X(best.n) - sx)) best = r; });
+    cross.setAttribute('x1', X(best.n)); cross.setAttribute('x2', X(best.n)); cross.setAttribute('visibility', 'visible');
+    tip.innerHTML = '<b>' + best.n + ' points</b><br>' + ser.map(function (s) { return '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(' + s.col + ');margin-right:5px"></span>' + s.name + ': ' + fmt(best[s.key], 2); }).join('<br>');
+    tip.style.display = 'block'; var px = X(best.n) / W * bb.width;
+    tip.style.left = (px > bb.width / 2 ? px - tip.offsetWidth - 12 : px + 12) + 'px'; tip.style.top = '20px';
+  };
+  hit.onpointerleave = function () { cross.setAttribute('visibility', 'hidden'); tip.style.display = 'none'; };
+  $('sensTbl').innerHTML = '<tr><th>Points used</th><th>RMSE r (px)</th><th>RMSE c (px)</th><th>RMSE distance (px)</th><th>Variance of distance (px²)</th><th>Subsets tried</th></tr>' +
+    rows.map(function (r) { return '<tr><td>' + r.n + '</td><td>' + fmt(r.rmseR) + '</td><td>' + fmt(r.rmseC) + '</td><td>' + fmt(r.rmseD) + '</td><td>' + fmt(r.varD) + '</td><td>' + r.trials + '</td></tr>'; }).join('');
+}
+$('sensCsv').onclick = function () {
+  if (!S.sens) return;
+  var t = 'points_used,rmse_r_px,rmse_c_px,rmse_distance_px,variance_distance_px2,subsets_tried\n' + S.sens.rows.map(function (r) { return [r.n, r.rmseR, r.rmseC, r.rmseD, r.varD, r.trials].join(','); }).join('\n') + '\n';
+  download(baseName() + '-sensitivity.csv', new Blob([t], { type: 'text/csv' }));
+};
+$('sensPng').onclick = function () {
+  if (!S.sens) return;
+  var svg = $('chart').cloneNode(true), leg = sensSeries(), W = 760, H = 380;
+  svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg'); svg.setAttribute('width', W); svg.setAttribute('height', H);
+  svg.querySelectorAll('[font-size]').forEach(function (e) { e.setAttribute('font-family', 'Arial, sans-serif'); });
+  var im = new Image(), top = leg.length > 1 ? 30 : 8;
+  im.onload = function () {
+    var c = document.createElement('canvas'); c.width = W * 2; c.height = (H + top) * 2; var g = c.getContext('2d'); g.scale(2, 2);
+    g.fillStyle = css('--panel'); g.fillRect(0, 0, W, H + top); g.font = '13px Arial, sans-serif'; var x = 74;
+    if (leg.length > 1) leg.forEach(function (s) { g.fillStyle = css(s.col); g.fillRect(x, 13, 16, 3); g.fillStyle = css('--ink'); g.fillText(s.name, x + 22, 19); x += g.measureText(s.name).width + 46; });
+    g.drawImage(im, 0, top, W, H); c.toBlob(function (b) { download(baseName() + '-sensitivity.png', b); }, 'image/png');
+  };
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+};
+
+/* ---------------- step 10: files ---------------- */
+var Out = { name: '', type: 'text/plain' };
+function showOut(name, text, type) { Out.name = name; Out.type = type || 'text/plain'; $('outName').textContent = name; $('outText').value = text; }
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('[data-exp]'); if (!b) return;
+  var kind = b.getAttribute('data-exp'), d = exportData(), s = baseName(); say('expMsg', '');
+  if (kind === 'm') showOut(s + '_calibration.m', CCIO.matlabScript(d));
+  else if (kind === 'dataw') showOut('DataW block for gather3Ddata.m', CCIO.dataWBlock(d));
+  else if (kind === 'csv') showOut(s + '-points.csv', CCIO.pointsCSV(d, d.M ? CC.residuals(d.M, S.rc.slice(0, nUsable()), xyz().slice(0, nUsable())) : null), 'text/csv');
+  else if (!d.M) { say('expMsg', ready() || 'Run the calibration in step 5 first.', 'warn'); showOut('', ''); }
+  else if (kind === 'camjson') showOut(s + '-camera.json', JSON.stringify(cameraFile(), null, 1), 'application/json');
+  else if (kind === 'py') showOut(s.replace(/[^A-Za-z0-9_]/g, '_') + '_camera.py', CCIO.pythonSnippet(d, CC.toOpenCV(d.M)), 'text/x-python');
+});
+$('outCopy').onclick = function () { if ($('outText').value) copyText($('outText').value, this); };
+$('outDl').onclick = function () { if ($('outText').value && Out.name && !/ /.test(Out.name)) download(Out.name, new Blob([$('outText').value], { type: Out.type })); else if ($('outText').value) say('expMsg', 'This text is for pasting. Use Copy.', 'warn'); };
+$('expMat').onclick = function () {
+  var d = exportData(), files = CCIO.matFiles(d), miss = [];
+  if (S.rc.length < S.dataW.length || !S.dataW.length) miss.push('Data (click all the points first)');
+  if (!d.orthoc) miss.push('Ortho (find the orthocenter first)');
+  if (!d.linear) miss.push('Param (run the calibration first)');
+  files.forEach(function (f, i) { setTimeout(function () { download(f[0], new Blob([MAT.write(f[1], 'calibrate-camera web tool ' + VERSION)], { type: 'application/octet-stream' })); }, 350 * i); });
+  say('expMsg', (files.length ? 'Downloading ' + files.map(function (f) { return f[0]; }).join(', ') + '. Put them in the folder with the photo. ' : '') + (miss.length ? 'Not written: ' + miss.join('; ') + '.' : '') + (S.orient.rot || S.orient.fh || S.orient.fv ? ' The picture was turned in step 1: download the turned photo there and use that one in MATLAB.' : ''), miss.length ? 'warn' : 'ok');
+};
+$('impBtn').onclick = function () { $('impFile').click(); };
+$('impFile').onchange = async function () {
+  var files = Array.prototype.slice.call(this.files), got = [], bad = [], mat = 0; this.value = '';
+  for (var i = 0; i < files.length; i++) {
+    var f = files[i];
+    try {
+      if (/\.json$/i.test(f.name)) { var o = JSON.parse(await f.text()); if (o.format !== 'calibrate-camera-web') throw new Error('not a session saved by this page'); dirty(); restore(o, true); got.push(f.name + ': session'); continue; }
+      var v = await MAT.read(await f.arrayBuffer()), parts = [];
+      if (v.DataW && v.DataW.kind === 'cell') { S.dataW = MAT.rows(v.DataW).map(function (r, k) { return { x: +r[0], y: +r[1], z: +r[2], label: typeof r[3] === 'string' ? r[3] : 'point ' + (k + 1) }; }); parts.push(S.dataW.length + ' world points with labels'); }
+      else if (v.DataXYZ && v.DataXYZ.kind === 'double') { S.dataW = MAT.rows(v.DataXYZ).map(function (r, k) { return { x: r[0], y: r[1], z: r[2], label: 'point ' + (k + 1) }; }); parts.push(S.dataW.length + ' world points'); }
+      if (v.rcVal && v.rcVal.kind === 'double') { S.rc = MAT.rows(v.rcVal).map(function (r) { return [r[0], r[1]]; }); S.auto = []; parts.push(S.rc.length + ' clicks'); }
+      if (v.orthoc && v.orthoc.kind === 'double' && v.orthoc.data.length >= 2) { S._orthocFixed = [v.orthoc.data[0], v.orthoc.data[1]]; S.orthoPts = []; S.useCentre = false; $('useCentre').checked = false; parts.push('orthocenter (' + fmt(v.orthoc.data[0], 1) + ', ' + fmt(v.orthoc.data[1], 1) + ')'); }
+      if (v.T_est && !parts.length) parts.push('camera parameters (shown for reference only; the page recomputes them)');
+      if (v.imageFilename && v.imageFilename.text) parts.push('photo name ' + v.imageFilename.text);
+      if (!parts.length) throw new Error('no rcVal, DataXYZ, DataW or orthoc inside');
+      got.push(f.name + ': ' + parts.join(', ')); mat++;
+    } catch (e) { bad.push(f.name + ': ' + e.message); }
+  }
+  if (mat) { $('worldTxt').value = worldText(); parseWorld(true); dirty(); autosave(); }
+  say('impMsg', (got.length ? 'Read ' + got.join('; ') + '. ' : '') + (bad.length ? 'Could not read ' + bad.join('; ') + '. ' : '') + (got.length && !S.img ? 'Now load the photo in step 1.' : '') +
+    (got.length && S.img && S.rc.some(function (p) { return p[0] > S.W + 1 || p[1] > S.H + 1; }) ? 'Some clicks fall outside the photo that is loaded: load the photo they were made on.' : ''), bad.length ? (got.length ? 'warn' : 'bad') : 'ok');
+  refreshAll();
+};
+
+/* ---------------- sessions, keys, refresh ---------------- */
+$('saveSession').onclick = function () { download(baseName() + '-session.json', new Blob([JSON.stringify(snapshot(true))], { type: 'application/json' })); };
+$('loadSessionBtn').onclick = function () { $('loadSession').click(); };
+$('loadSession').onchange = function () {
+  var f = this.files[0]; if (!f) return; this.value = '';
+  f.text().then(function (t) { var o = JSON.parse(t); if (o.format !== 'calibrate-camera-web') throw new Error('format'); dirty(); S.img = null; restore(o, true); }).catch(function () { say('globalMsg', 'That file is not a session saved by this page.', 'bad'); });
+};
+document.addEventListener('keydown', function (e) {
+  if (/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement.tagName)) return;
+  if (e.key === 'u' || e.key === 'U') { if (current === 'click') clickUndo(); else if (current === 'ortho') orthoUndo(); return; }
+  var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (d && (current === 'click' || current === 'ortho')) { var k = e.shiftKey ? 5 : 0.5; if (nudge(d[0] * k, d[1] * k)) e.preventDefault(); }
+});
+var sc2 = new Scene($('scene2'), function () { return { pts: S.dataW }; });
+var sc3 = new Scene($('scene3'), function () { return { pts: S.dataW, highlight: S.rc.length < S.dataW.length ? S.rc.length : (S.sel.click >= 0 ? S.sel.click : undefined) }; });
+var sc5 = new Scene($('scene5'), function () { return { pts: S.dataW, params: S.params }; });
+
+function refreshAll() {
+  var N = S.dataW.length, i = S.rc.length, o = orthoc(), k = S.orthoPts.length;
+  $('unitEcho').textContent = S.units; Array.prototype.forEach.call(document.querySelectorAll('.unitTxt'), function (e) { e.textContent = S.units; });
+  var filled = S.auto.filter(Boolean).length;
+  $('clickPrompt').textContent = !N ? 'Enter world points in step 2 first.' : S.mode.click === 'adjust' ? 'Adjust: drag a point, or tap it and use the arrows. ' + (S.sel.click >= 0 && S.dataW[S.sel.click] ? 'Selected: ' + S.dataW[S.sel.click].label + ' (' + (S.sel.click + 1) + '/' + N + ')' : '') :
+    i >= N ? 'All ' + N + ' points clicked' + (filled ? ' (' + filled + ' repeated corners filled in)' : '') + '. Go on to step 4.' : S.dataW[i].label + ' (click ' + (i + 1) + '/' + N + ')';
+  $('orthoPrompt').textContent = S.mode.ortho === 'adjust' ? 'Adjust: drag a point, or tap it and use the arrows.' : (S._orthocFixed && !k) ? 'Orthocenter taken from an imported file. Click 12 points to replace it.' : k >= 12 ? 'Done. The white star is the orthocenter.' : OSTR[Math.floor(k / 4)] + ': select two points on line ' + (Math.floor((k % 4) / 2) + 1) + (k % 4 >= 2 ? ' parallel to line 1' : '') + ' (point ' + (k % 2 + 1) + '/2)';
+  $('orVal').textContent = o ? fmt(o[1]) : '–'; $('ocVal').textContent = o ? fmt(o[0]) : '–';
+  var or = orthoResult();
+  say('orthoMsg', (k === 12 && or && !isFinite(or.orthoc[0])) ? 'Two of those lines are exactly parallel in the photo, so they have no vanishing point. Start over with lines that converge, or use the photo centre.' : '', 'bad');
+  if (['calib', 'check', 'plane', 'robot'].indexOf(current) >= 0 && !S.params) runCalib();
+  if (current === 'click') { vClick.draw(); sc3.draw(); }
+  if (current === 'ortho') vOrtho.draw();
+  if (current === 'world') sc2.draw();
+  if (current === 'calib') { vCalib.draw(); sc5.draw(); paramTable(); }
+  if (current === 'check') { checkPanel(); vCheck.draw(); }
+  if (current === 'plane') { planePanel(); vPlane.draw(); }
+  if (current === 'robot') robotPanel();
+  if (current === 'sens') drawChart();
+  status();
+}
+
+/* ---------------- start ---------------- */
+$('ver').textContent = VERSION;
+buildNav();
+(function () {
+  var saved = null; try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { }
+  show('photo');
+  if (saved && saved.format === 'calibrate-camera-web' && (saved.rcVal || []).length + (saved.orthoPts || []).length > 0) {
+    restore(saved, false);
+    say('globalMsg', 'Restored your last clicks. Upload the same photo (' + (saved.imageFilename || 'unknown') + ') to carry on, or load the sample to start again.', 'warn');
+  } else loadSample();
+})();
+window.__cc = { S: S, refresh: refreshAll, show: show, CC: CC, MAT: MAT, CCIO: CCIO, parseWorld: parseWorld, exportData: exportData, snapshot: snapshot, restore: restore };
+</script>
+</body>
+</html>

@@ -1,42 +1,80 @@
-# rot3u-finalproject
+# rot3u-finalproject: a checkers-playing robot arm
 
-Tools and tests on the way to the ECE 6311 final project, for ROT3U-type 6-servo arms driven by an
-Arduino Mega 2560 and a PCA9685 servo board, with a USB camera on the gripper.
+ECE 6311 final project. Sir Pinch-a-lot, a ROT3U 6-servo desktop arm (MG996R servos, Arduino Mega 2560,
+PCA9685 servo board, USB camera on the gripper), plays American checkers against a person: it finds the
+board with its own camera, reads the position, picks its move, and moves the pieces with a small
+electromagnet hung from the gripper.
 
-Copyright (c) 2026 Tico Hannan. BSD-3-Clause (see `LICENSE`).
+Team: Tico Hannan (arm, motion, camera, magnet pick-up, printed parts, game logic), Justin (solver),
+Omar (board reader), Tyrece (board-to-robot coordinates, voice tests).
 
-**New here? Start with [`docs/GETTING-STARTED.md`](docs/GETTING-STARTED.md):** it goes from an empty laptop
-to an arm that tracks a colored block with its camera, step by step.
+Copyright (c) 2026 Tico Hannan. BSD-3-Clause, except the folders listed in
+[`LICENSING.md`](LICENSING.md) (SOLIDWORKS files, teammates' code). Where each folder came from:
+[`SOURCES.md`](SOURCES.md).
 
-## What is here
+## Status (2026-12-14)
 
-Shared by every demo: `firmware/`, `robots/`, `docs/`. Each demo has its own folder: `demo4/` now; later
-versions with more tracking joints (`demo4-3servo`, `demo4-4servo`, `demo4-5servo`, ...) will sit next to it.
+What has run on the arm, and what has run only on the PC simulator or the bench:
 
-| Folder | What | Status |
+| Subsystem | Where it is | Run on the arm? |
 | --- | --- | --- |
-| `demo4/` | Robot Demo 4 (`demo4_tracking.ipynb`, package `rot3u_demo4`): keep a colored block centered in the gripper camera, with the camera as the only sensor. Color picker set-up, object profiles, camera diagnostics, start-pose pictures, image-Jacobian and slop measurements, input shaping against the arm's wobble, PID tracking with the gripper's axis drawn on the picture | ran on Sir Pinch-a-lot 2026-11-15 (demo recorded); v0.3 (any arm, from its `robot_config.h`) tested on the PC simulator |
-| `checkers-game/` | Checkers game logic (`checkers_game`: WCDF rules, the game record, reading the human's turn from the camera's colors, arm steps for the robot's turn), suggested changes for the group's solver (`justin/`) and vision code (`omar/`), and 57 game-play tests. Rules with WCDF rule numbers: [`checkers-game/RULES.md`](checkers-game/RULES.md) | 57 tests pass on the PC (Python 3.13); not yet run on WinPython or with the arm |
-| `stackable-checkers/` | Stackable 3D-printed checkers the arm can stack into kings when it places the top piece off center: constraints, Python package `stackpieces` (geometry and print checks, 2D/3D settling simulations, stacking-rate curves, design search), notebooks, browser tool, reference report, and the S40 SolidWorks part and print files in `cad/checker_s40/`. **To reproduce the results: [`stackable-checkers/REPRODUCE.md`](stackable-checkers/REPRODUCE.md)** | 33 tests pass on Linux and in a fresh Python 3.12 install; not yet run on WinPython; no printed piece tested yet |
-| `magnet-driver/` | Driver board for the P20/15 electromagnet that picks up the checkers: schematic, perfboard layout, DigiKey parts list, multimeter checks before power, first power-up; `drawings.py` checks the layout against the schematic | layout checked on the PC; board built by Tico and switching the magnet from channel 6 with `servo_bridge` 0.5 (2026-12-12) |
-| `magnet-hanger/` | Printed parts that hang the electromagnet from Sir Pinch-a-lot's left jaw tip: tip bracket, slotted hanger, centering cup (STL); the T40 checker for a truss-head screw, with sections and a 3D cutaway; 3D view of the arm and camera at every square | checked on the arm model on the PC; not yet printed |
-| `firmware/servo_bridge/` | Minimal sketch the notebook drives: smooth, limited moves to pulse targets; input shaping | v0.1 ran on the arm; v0.3 tested on a PC simulation |
-| `firmware/servo_tester/` | Joint mapping: measure each joint's pulse-to-angle line and safe range, export a `robot_config.h` block | v3.0, from `ticohannan/rot3u-robots`; mapping commands not yet run on hardware |
-| `robots/` | One `robot_config.h` per arm: `sir_pinch_a_lot_revB/` (Tico's arm A), `template/` for a new arm | |
-| `tools/apriltag-checkerboard/` | Checkers play mat v2.1.0 (v2.0.0 plus square numbers, row numbers and 12 tags in the far margin): 25 mm board placed for the arm's reach, storage slots for captured pieces, corner tags 0-3 and small tags 200-255 in every square a piece never uses, layout JSON with every tag corner, 3D preview page; v1.0.0 board kept. Letter or A4 pages, folded and taped; directions in its README | v2.1.0 tested on the PC; not yet printed |
-| `docs/` | `GETTING-STARTED.md`, `joint-mapping.md` (full mapping reference), `rot3u-conventions.md` (DH model and angle conventions), `servos.md` (MG996R and the DS3235 replacements: voltage, torque, size, what a swap changes) | |
+| Board and pieces: play mat 2.1.0 (8 × 8 board, 72 AprilTags, storage slots), stackable S40 and magnet T40 pieces | `tools/apriltag-checkerboard`, `parts/checkers`, `studies/stackable-pieces`, `studies/magnet-pickup/hanger` | Yes |
+| Finding the board from the gripper camera (6 looks, fit 7 mm rms on an empty mat, 11.5-12.9 mm rms with pieces) | `studies/arm-precision` | Yes |
+| Gripper pick and place: 5 clean moves between squares 22 and 18, not dependable elsewhere; paused 2026-12-11 | `studies/arm-precision` | Partly |
+| Magnet pick and place: first move (square 22 to 18, 2026-12-13) picked, carried and set the piece down standing; aim check at six squares | `studies/arm-precision` (`armprec/magnet.py`), `studies/magnet-pickup` | First moves |
+| Camera: ELP board on a 20° bracket, lens and mount calibrated (the HBVCAM was replaced) | `parts/camera-brackets`, `tools/calibrate-camera`, `studies/arm-precision` | Yes |
+| Reading the pieces on the board from the gripper camera | `studies/arm-precision` (`piecevision`) | Partly |
+| Game logic: WCDF rules, compulsory and multiple captures, kings, draws; 57 tests | `checkers-game`, `team/justin-solver` | Simulator |
+| Voice hand-off between turns | `voice` | Bench, not connected to the game |
+| A full game against a person | | **Not yet** |
 
-Related repositories: [`ticohannan/rot3u-robots`](https://github.com/ticohannan/rot3u-robots) (firmware,
-`ik_demo`, the host link and the design documents these tools come from) and
-[`ticohannan/camera-color-picker`](https://github.com/ticohannan/camera-color-picker) (the color picker used in part A
-of the notebook).
+Firmware and tools that have not been run on hardware say so in their own README and in
+[`CHANGELOG.md`](CHANGELOG.md).
 
-## Tests (PC only, no hardware)
+## Where everything is
+
+| Reported item | Folder |
+| --- | --- |
+| **Magnet pick-up study**: checker weight, coil and magnet candidates, pull on each screw, lifting a king by its top screw, tether swing, heating | [`studies/magnet-pickup`](studies/magnet-pickup/README.md) |
+| **Electromagnet driver**: MOSFET perfboard switched by PCA9685 channel 6, schematic, perfboard layout, parts list, checks before power | [`studies/magnet-pickup/driver`](studies/magnet-pickup/driver/README.md); firmware command `MAG` with a heat limit in [`studies/arm-precision/firmware/servo_bridge`](studies/arm-precision/firmware/servo_bridge) |
+| **Magnet hanger, cone cup, tip bracket and the T40 piece** (printed parts, two releases, 3D views) | [`studies/magnet-pickup/hanger`](studies/magnet-pickup/hanger/README.md) |
+| **Magnet motion study** (tour of the board on the simulated arm) | [`studies/magnet-pickup/motion`](studies/magnet-pickup/motion) |
+| **Arm precision and motion**: camera calibration on the arm, dead band and backlash per joint, mat search, pick and place with the gripper and the magnet, safety envelope, notebooks, recorded runs | [`studies/arm-precision`](studies/arm-precision/README.md) |
+| **Gravity and backlash**: torque per joint from a per-link mass model, where backlash flips along a path, sag | [`studies/gravity-backlash`](studies/gravity-backlash/README.md) |
+| **Base axis**: where the waist servo's axis sits on the base platform, with a printable template (proposed, not yet checked on the arm) | [`studies/base-axis`](studies/base-axis/README.md) |
+| **Stackable pieces**: the S40 design (cone and socket), print checks, 2D/3D settling simulations, design search, browser tool | [`studies/stackable-pieces`](studies/stackable-pieces/README.md) |
+| **Camera calibration** from one photo | [`tools/calibrate-camera`](tools/calibrate-camera/README.md) |
+| **Color picking** and camera testing | [`vision/camera-color-picker`](vision/camera-color-picker/README.md); overview of all camera code: [`vision/`](vision/README.md) |
+| **Table mat**: v1.0, v2.0 (reach study), v2.1 (square numbers, far-row tags) | [`tools/apriltag-checkerboard`](tools/apriltag-checkerboard/README.md) |
+| **Camera brackets**: HBVCAM upright and 45°, ELP upright and 20° | [`parts/camera-brackets`](parts/README.md#camera-brackets-camera-brackets) |
+| **Arduino and PCA9685 mount** on the robot's front plate (frame, J-clips, fit coupon) | [`parts/controller-mount`](parts/README.md#controller-mount-controller-mount) |
+| **Base braces** | [`parts/base-braces`](parts/README.md#base-braces-base-braces) |
+| **SOLIDWORKS parts** of the brackets, mount and S40 | [`solidworks/`](solidworks/README.md) |
+| **Game logic and game-play tests** | [`checkers-game`](checkers-game/README.md) |
+| **Teammates' code**: solver (Justin), board reader (Omar), board-to-robot converter (Tyrece) | [`team/`](team/README.md) |
+| **Voice commands** and noise tests | [`voice/`](voice/README.md) |
+| **Robot Demo 4**: block tracking with the gripper camera, HBVCAM captures and logs | [`demo4/`](demo4/README.md) |
+| **Firmware**: servo tester (joint mapping), IK demo, servo bridge | [`firmware/`](firmware), [`studies/arm-precision/firmware`](studies/arm-precision/firmware) |
+| **Bring-up guide**: from a new kit to an arm that follows a block with its camera | [`bringup/`](bringup/README.md) |
+| **Design documents, robot conventions (DH), servos, guides** | [`docs/`](docs/README.md) |
+| **Robot calibrations** | [`configs/`](configs) (firmware and studies), [`robots/`](robots) (Demo 4) |
+| **PC host link and its tests** | [`host/`](host), [`tests/`](tests) |
+
+## Running the tests
+
+Each part has its own tests; GitHub Actions runs all of them on every push
+([`.github/workflows/tests.yml`](.github/workflows/tests.yml)).
 
 ```
-cd demo4
-python -m pytest tests -q
+python tests/run_tests.py                     # firmware on a PC simulation, tools
+cd checkers-game && python -m pytest tests -q # game logic, solver, sample photo
+cd studies/<name> && python tests/run_tests.py
 ```
-Some tests build the sketch for the PC and need `g++`; on Windows they are skipped without it.
+
+## Safety
+
+These programs move a real arm and switch an electromagnet. Keep the servo power switch within
+reach, rehearse new sequences with `DRY 1` and `AIR 40`, and do not leave the magnet on: the
+firmware switches it off after 60 s.
 
 Prepared with assistance from AI.

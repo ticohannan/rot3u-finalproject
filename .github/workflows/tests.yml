@@ -1,0 +1,203 @@
+# Runs on every push and pull request: the full test suite (host simulations, Python tools,
+# avr-gcc builds), an Arduino IDE-equivalent compile of both sketches with arduino-cli, and the
+# stackable-pieces study's tests (Python package, browser engine parity under Node, MuJoCo), the
+# gravity-backlash study's tests and reference run, the magnet-pickup study's tests, and the checkers game,
+# Demo 4 and color picker tests, and the check that SOLIDWORKS output stays in solidworks/
+name: tests
+on: [push, pull_request]
+
+jobs:
+  host-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numpy and the AVR toolchain
+        run: |
+          pip install numpy
+          sudo apt-get update
+          sudo apt-get install -y gcc-avr avr-libc binutils-avr
+      - name: Fetch ArduinoCore-avr 1.8.8 and Servo 1.2.2 (for the avr-gcc build tests)
+        run: |
+          git clone --depth 1 --branch 1.8.8 https://github.com/arduino/ArduinoCore-avr.git ../ext/ArduinoCore-avr
+          git clone --depth 1 --branch 1.2.2 https://github.com/arduino-libraries/Servo.git ../ext/Servo
+      - name: Run the tests
+        run: python tests/run_tests.py
+
+  arduino-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:mega
+          libraries: |
+            - name: Servo
+          sketch-paths: |
+            - firmware/servo_tester
+            - firmware/ik_demo
+
+  stackable-pieces:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/stackable-pieces
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the package (wheels only)
+        run: pip install -e .
+      - name: Run the tests
+        run: python tests/run_tests.py
+
+  gravity-backlash:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/gravity-backlash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package (wheels only)
+        run: pip install -e .
+      - name: Run the tests
+        run: python tests/run_tests.py
+      - name: Run the analysis
+        run: python -m gravbacklash arms/rot3u_sir_pinch_a_lot_revB.json results/latest
+
+  magnet-pickup:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/magnet-pickup
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package (wheels only)
+        run: pip install -e .
+      - name: Run the tests
+        run: python tests/run_tests.py
+
+  magnet-hanger:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/magnet-pickup/hanger
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the arm model and the solid modeler (wheels only)
+        run: pip install -e ../../arm-precision manifold3d trimesh
+      - name: Run the tests
+        run: python tests/test_hanger.py
+
+  base-axis:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/base-axis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install NumPy and reportlab (wheels only)
+        run: pip install --only-binary=":all:" numpy reportlab
+      - name: Run the tests
+        run: python tests/run_tests.py
+
+  arm-precision:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studies/arm-precision
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the package (wheels only)
+        run: pip install -e .
+      - name: Run the tests
+        run: python tests/run_tests.py
+
+  calibrate-camera:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/calibrate-camera
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install NumPy and SciPy
+        run: pip install numpy scipy
+      - name: Run the tests (the browser step is skipped without Playwright)
+        run: python tests/run_tests.py
+
+  checkers-game:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: checkers-game
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the solver library and the vision code's packages
+        run: pip install pytest py-draughts==1.10.1 opencv-python-headless pupil-apriltags numpy
+      - name: Run the game-play tests (solver and sample photo from team/)
+        run: python -m pytest tests -q
+
+  demo4:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: demo4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install pytest pyserial opencv-python-headless numpy matplotlib ipywidgets
+      - name: Run the tests (they build servo_bridge for the PC with g++)
+        run: python -m pytest tests -q
+
+  color-picker:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: vision/camera-color-picker
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install opencv-python-headless numpy ipywidgets ipyevents pytest nbclient nbformat ipykernel
+      - run: python -m pytest -q
+
+  origin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SOLIDWORKS output only under solidworks/
+        run: python tools/origin_check.py --strict

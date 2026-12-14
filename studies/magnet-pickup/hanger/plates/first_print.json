@@ -1,0 +1,18 @@
+{
+ "inside_bed": true,
+ "size_mm": [
+  170.3,
+  27.5,
+  19.7
+ ],
+ "closest_gap_mm": 10.0,
+ "all_watertight": true,
+ "volumes_mm3": {
+  "magnet_tip_bracket": 2137.5,
+  "magnet_hanger": 921.0,
+  "magnet_cup": 1436.3,
+  "t40_1": 6018.1,
+  "t40_2": 6018.1
+ },
+ "objects_read_back": 5
+}

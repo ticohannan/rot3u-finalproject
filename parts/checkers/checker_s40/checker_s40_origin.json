@@ -1,0 +1,62 @@
+{
+ "origin": "spec",
+ "spec_only": true,
+ "name": "checker_s40",
+ "kit_version": "0.17.3",
+ "spec": {
+  "file": "checker_s40.json",
+  "sha256": "3d8003dc2c72da96eef0dce7f4b4cde196992c91ab2d090fdd6d484af9fc014a",
+  "overrides": {}
+ },
+ "files": {
+  "step": "checker_s40.step",
+  "stl": "checker_s40.stl",
+  "3mf": "checker_s40.3mf"
+ },
+ "tessellation": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "triangles": 4052
+ },
+ "orient": {
+  "down": "-Z",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "unit": "millimeter",
+ "solid_volume_mm3": 5659.463,
+ "mesh": {
+  "triangles": 4052,
+  "min": [
+   -12.5,
+   -12.5,
+   0.0
+  ],
+  "max": [
+   12.5,
+   12.5,
+   22.13
+  ],
+  "size": [
+   25.0,
+   25.0,
+   22.13
+  ],
+  "volume_mm3": 5657.821,
+  "longest_edge_mm": 11.1134,
+  "bed_contact_mm2": 79.8
+ },
+ "checks": [
+  {
+   "check": "mesh_vs_solid",
+   "ok": true,
+   "detail": "mesh 5657.821 mm3 vs solid 5659.463 (limit \u00b10.5 %)"
+  },
+  {
+   "check": "solid_vs_reference",
+   "ok": true,
+   "detail": "solid 5659.463 mm3 vs reference 5659.463 (+0.000%, limit \u00b10.5 %)"
+  }
+ ],
+ "ok": true
+}

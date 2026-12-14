@@ -1,0 +1,70 @@
+{
+ "source": "<sandbox>\\exports\\gripper_camera_bracket_45_part.stl",
+ "source_info": {
+  "unit": "mm (STL has no units; from --input-unit)"
+ },
+ "file": "<sandbox>\\exports\\gripper_camera_bracket_45.3mf",
+ "unit": "millimeter",
+ "orient": {
+  "down": "-Y",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "machine": "x2d",
+ "head": "left",
+ "mesh": {
+  "triangles": 3084,
+  "min": [
+   -9.0,
+   -15.575,
+   0.0
+  ],
+  "max": [
+   43.9203,
+   15.575,
+   28.2242
+  ],
+  "size": [
+   52.9203,
+   31.15,
+   28.2242
+  ],
+  "volume_mm3": 3732.122,
+  "longest_edge_mm": 39.9871,
+  "bed_contact_mm2": 499.29
+ },
+ "checks": [
+  {
+   "check": "volume",
+   "ok": true,
+   "detail": "mesh 3732.122 mm³ vs SolidWorks 3732.235 (-0.003 %, limit ±0.5 %)"
+  },
+  {
+   "check": "envelope",
+   "ok": true,
+   "detail": "part 52.9 × 31.1 × 28.2 mm vs x2d left head 256 × 256 × 260 mm"
+  }
+ ],
+ "ok": true,
+ "stl": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "file": "<sandbox>\\exports\\gripper_camera_bracket_45_part.stl"
+ },
+ "settings": {
+  "fab": {
+   "extensions": [],
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-Y",
+    "spin_deg": 0,
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none",
+   "check_dims": []
+  }
+ }
+}

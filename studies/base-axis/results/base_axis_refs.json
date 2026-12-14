@@ -1,0 +1,180 @@
+{
+  "format": "base-axis 1",
+  "arm": "Sir Pinch-a-lot (ROT3U arm A)",
+  "rev": "B",
+  "units": "mm",
+  "frames": {
+    "P": "origin at table level on the seam, mid-length; x across the seam toward the open half; y along the seam; z up",
+    "G": "P moved to the servo 0 shaft axis"
+  },
+  "design": {
+    "bracket_length": 90.0,
+    "bracket_width": 28.5,
+    "flange_width": 42.0,
+    "sheet": 1.5,
+    "flange_hole_u": 29.5,
+    "row_v": [
+      -35.0,
+      0.0,
+      35.0
+    ],
+    "cross": 7.5,
+    "mfb_wall_to_ear_centre": 13.5,
+    "servo_shaft_offset": 9.5
+  },
+  "axis_P": [
+    -1.75,
+    -9.5
+  ],
+  "axis_P_steps": [
+    "tower centre line x = -29.5 (web holes coaxial with the flange's 8 mm holes)",
+    "tower inner flange outer face x = -29.5 + 28.5/2 = -15.25",
+    "servo ear-hole centre x = -15.25 + 13.5 = -1.75",
+    "servo bracket cross on the tower's middle hole (y = 0); shaft 9.5 toward one end: y = -9.5"
+  ],
+  "references_G": {
+    "seam_x": 1.75,
+    "open_half_8mm_holes_x": 31.25,
+    "open_half_8mm_holes_y": [
+      -25.5,
+      9.5,
+      44.5
+    ],
+    "end_edge_near_shaft_y": -35.5,
+    "end_edge_far_y": 54.5,
+    "outer_edge_tower_half_x": -40.25,
+    "outer_edge_open_half_x": 43.75,
+    "marks": {
+      "end_edges": "x_G = 0: 1.75 from the seam, on the tower side",
+      "side_edges": "y_G = 0: 35.50 from the end nearer the shaft, 54.50 from the other end"
+    }
+  },
+  "cad": {
+    "part_checks": {
+      "mg996r_servo": {
+        "volume_mm3": 28544.0,
+        "volume_brep_mm3": 28547.021,
+        "bbox_mm": [
+          -9.991,
+          -26.0,
+          -0.0,
+          9.991,
+          26.0,
+          43.25
+        ],
+        "bbox_brep_mm": [
+          -10.0,
+          -26.0,
+          0.0,
+          10.0,
+          26.0,
+          43.25
+        ]
+      },
+      "multi_functional_servo_bracket": {
+        "volume_mm3": 3014.2,
+        "volume_brep_mm3": 3012.42,
+        "bbox_mm": [
+          -0.0,
+          0.0,
+          0.0,
+          25.0,
+          36.5,
+          58.0
+        ],
+        "bbox_brep_mm": [
+          0.0,
+          0.0,
+          0.0,
+          25.0,
+          36.5,
+          58.0
+        ]
+      },
+      "u_type_robot_waist_bracket": {
+        "volume_mm3": 13640.0,
+        "volume_brep_mm3": 13629.584,
+        "bbox_mm": [
+          -14.25,
+          0.0,
+          0.0,
+          14.25,
+          42.0,
+          90.0
+        ],
+        "bbox_brep_mm": [
+          -14.25,
+          0.0,
+          0.0,
+          14.25,
+          42.0,
+          90.0
+        ]
+      }
+    },
+    "bolted_joints": {
+      "half_tower-half_open": {
+        "coaxial_holes": 15,
+        "mean_offset_mm": [
+          -0.004,
+          0.86,
+          -0.083
+        ],
+        "max_spread_mm": 0.103
+      },
+      "half_tower-tower": {
+        "coaxial_holes": 15,
+        "mean_offset_mm": [
+          0.1,
+          0.565,
+          -0.0
+        ],
+        "max_spread_mm": 0.22
+      },
+      "tower-mfb": {
+        "coaxial_holes": 5,
+        "mean_offset_mm": [
+          -0.0,
+          -0.035,
+          0.063
+        ],
+        "max_spread_mm": 0.022
+      },
+      "mfb-servo": {
+        "coaxial_holes": 4,
+        "mean_offset_mm": [
+          0.017,
+          -0.026,
+          -0.0
+        ],
+        "max_spread_mm": 0.007
+      }
+    },
+    "axis_P_unsnapped": [
+      -1.504,
+      -9.113
+    ],
+    "axis_P_snapped": [
+      -1.622,
+      -9.617
+    ],
+    "axis_P_snapped_at_ends": [
+      [
+        -1.77,
+        -9.55,
+        49.84
+      ],
+      [
+        -1.48,
+        -9.68,
+        93.09
+      ]
+    ],
+    "axis_tilt_to_platform_normal_deg": 0.42,
+    "shaft_to_dh_frame0_axis_mm": 0.76,
+    "snapped_minus_design_mm": [
+      0.128,
+      -0.117
+    ]
+  }
+}

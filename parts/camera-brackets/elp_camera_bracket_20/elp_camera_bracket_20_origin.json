@@ -1,0 +1,22 @@
+{
+ "origin": "spec",
+ "name": "elp_camera_bracket_20",
+ "kit_version": "0.17.3",
+ "source": "full_model.py (this folder)",
+ "note": "full part from drafts/elp_camera_bracket_20/full_model.py --tilt 20: spec steps plus Bosses, CamHoles, NutPockets",
+ "source_sha256": "494e4cdebcd652d06c8f57968312d7e23b3e2f2fb9d5ed5e63ac4873f3cb9b52",
+ "solid_volume_mm3": 3471.731,
+ "checks": [
+  {
+   "check": "mesh_vs_solid",
+   "ok": true,
+   "detail": "mesh 3471.687 vs solid 3471.731"
+  },
+  {
+   "check": "solid_vs_reference",
+   "ok": true,
+   "detail": "solid 3471.731 vs reference 3471.731 (+0.000%)"
+  }
+ ],
+ "ok": true
+}

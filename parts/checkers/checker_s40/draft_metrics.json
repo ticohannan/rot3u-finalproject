@@ -1,0 +1,32 @@
+{
+  "volume_mm3": 5659.4632,
+  "area_mm2": 2271.4808,
+  "bbox_mm": [
+    -12.5,
+    -12.5,
+    0.0,
+    12.5,
+    12.5,
+    22.13
+  ],
+  "size_mm": [
+    25.0,
+    25.0,
+    22.13
+  ],
+  "faces": 9,
+  "edges": 13,
+  "valid": true,
+  "steps": [
+    {
+      "id": "body",
+      "op": "revolve",
+      "volume_mm3": 7309.3305
+    },
+    {
+      "id": "socket",
+      "op": "revolve_cut",
+      "volume_mm3": 5659.4632
+    }
+  ]
+}

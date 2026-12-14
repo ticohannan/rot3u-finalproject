@@ -1,0 +1,169 @@
+{
+  "time": "2026-11-15T22:11:14.102",
+  "tool": "camera_color_picker 0.2.0",
+  "source": {
+    "label": "1: HBVCAM camera (058F:3861)",
+    "kind": "camera",
+    "name": "HBVCAM camera",
+    "index": 1,
+    "vid": 1423,
+    "pid": 14433
+  },
+  "requested": "MJPG 1280x720 @ 30",
+  "driver": {
+    "w": 1280,
+    "h": 720,
+    "fps": 30.0,
+    "fmt": "YUY2"
+  },
+  "measured_capture_fps": 7.52,
+  "frozen": false,
+  "orientation": {
+    "rotate_cw_deg": 0,
+    "flip_h": true,
+    "flip_v": true,
+    "order": "flips first, then rotation",
+    "camera_size": [
+      1280,
+      720
+    ],
+    "image_size": [
+      1280,
+      720
+    ]
+  },
+  "crosshair": {
+    "corner": [
+      640,
+      360
+    ],
+    "center": [
+      0,
+      0
+    ],
+    "camera_pixels": [
+      639,
+      359
+    ]
+  },
+  "sampling": {
+    "mode": "Cluster",
+    "diameter": 143,
+    "points": 300,
+    "pattern": "random",
+    "seed": 0,
+    "exclude": true,
+    "k": 2.8000000000000003
+  },
+  "camera_properties": {
+    "backend": "DSHOW",
+    "focus": null,
+    "autofocus": null,
+    "zoom": null,
+    "exposure": null,
+    "auto exposure": null,
+    "gain": null,
+    "brightness": 5.0,
+    "contrast": 15.0,
+    "saturation": 32.0,
+    "white balance (K)": null,
+    "auto white balance": 1.0,
+    "sharpness": 4.0,
+    "backlight comp.": 1.0
+  },
+  "focal": {
+    "frame": [
+      1280,
+      720
+    ],
+    "A": null,
+    "B": null,
+    "ab_px": 0.0,
+    "L_mm": 0.0,
+    "Z_mm": 0.0,
+    "f_px_measured": null,
+    "datasheet_dfov_deg": null,
+    "f_px_datasheet": null,
+    "pixel_pitch_um": null
+  },
+  "readout": "mode=cluster  frame=1280x720  diameter=143px  points kept 290 of 293 (excluded beyond 2.8 sd)\ncenter xy_corner=(640, 360)  xy_center=(0, 0)   (x right, y down)\nrange  x 571..709  y 290..429 (corner)   x -69..69  y -70..69 (center)\nmean rgb=(45, 19, 18)  hex=#2D1312\nmean hsv_opencv=(0.8, 158.3, 44.5)  sd=(6.4, 38.8, 13.6)\n# OpenCV inRange (HSV, min..max of kept points); hue wraps: OR the two masks\nlower = (164, 64, 19); upper = (179, 245, 71)\nlower2 = (0, 64, 19); upper2 = (18, 245, 71)",
+  "stats": {
+    "n": 293,
+    "kept": 290,
+    "rows": {
+      "H": {
+        "mean": 0.7877053558699866,
+        "std": 6.444366407631577,
+        "min": 164,
+        "max": 18
+      },
+      "S": {
+        "mean": 158.31034482758622,
+        "std": 38.77708481536029,
+        "min": 64,
+        "max": 245
+      },
+      "V": {
+        "mean": 44.53448275862069,
+        "std": 13.625553474669646,
+        "min": 19,
+        "max": 71
+      },
+      "R": {
+        "mean": 44.53448275862069,
+        "std": 13.625553474669646,
+        "min": 19,
+        "max": 71
+      },
+      "G": {
+        "mean": 19.020689655172415,
+        "std": 4.525740885077106,
+        "min": 8,
+        "max": 29
+      },
+      "B": {
+        "mean": 17.517241379310345,
+        "std": 6.442962959722547,
+        "min": 1,
+        "max": 33
+      }
+    },
+    "mean_bgr": [
+      18,
+      19,
+      45
+    ],
+    "inrange": [
+      [
+        [
+          164,
+          64,
+          19
+        ],
+        [
+          179,
+          245,
+          71
+        ]
+      ],
+      [
+        [
+          0,
+          64,
+          19
+        ],
+        [
+          18,
+          245,
+          71
+        ]
+      ]
+    ],
+    "wraps": true,
+    "low_sat": "False"
+  },
+  "files": {
+    "raw": "20261115_221113_980_cam1-HBVCAM-camera.png",
+    "annotated": "20261115_221113_980_cam1-HBVCAM-camera_annotated.png"
+  }
+}

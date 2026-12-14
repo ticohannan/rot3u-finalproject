@@ -1,0 +1,62 @@
+{
+ "origin": "spec",
+ "spec_only": true,
+ "name": "pinch_bracket_frame",
+ "kit_version": "0.17.3",
+ "spec": {
+  "file": "pinch_bracket_frame.json",
+  "sha256": "aaf41e17501efb2e51c896cefd7d99e363c94a0dafd0abd522ade239b9fa6e40",
+  "overrides": {}
+ },
+ "files": {
+  "step": "pinch_bracket_frame.step",
+  "stl": "pinch_bracket_frame.stl",
+  "3mf": "pinch_bracket_frame.3mf"
+ },
+ "tessellation": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "triangles": 17512
+ },
+ "orient": {
+  "down": "-Z",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "unit": "millimeter",
+ "solid_volume_mm3": 10526.612,
+ "mesh": {
+  "triangles": 17512,
+  "min": [
+   -40.8,
+   -65.3,
+   0.0
+  ],
+  "max": [
+   50.28,
+   24.5,
+   10.9
+  ],
+  "size": [
+   91.08,
+   89.8,
+   10.9
+  ],
+  "volume_mm3": 10526.433,
+  "longest_edge_mm": 91.1294,
+  "bed_contact_mm2": 3274.53
+ },
+ "checks": [
+  {
+   "check": "mesh_vs_solid",
+   "ok": true,
+   "detail": "mesh 10526.433 mm3 vs solid 10526.612 (limit \u00b10.5 %)"
+  },
+  {
+   "check": "solid_vs_reference",
+   "ok": true,
+   "detail": "solid 10526.612 mm3 vs reference 10526.612 (-0.000%, limit \u00b10.5 %)"
+  }
+ ],
+ "ok": true
+}

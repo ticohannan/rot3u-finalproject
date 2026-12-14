@@ -1,0 +1,377 @@
+[
+ {
+  "TILT": 15.0,
+  "LZ": 23.0,
+  "XF": 14.6347,
+  "solids": 1,
+  "valid": true,
+  "steps": [
+   {
+    "id": "Tab",
+    "volume_mm3": 894.161
+   },
+   {
+    "id": "Plate",
+    "volume_mm3": 4258.7832
+   },
+   {
+    "id": "Gusset",
+    "volume_mm3": 4329.7787
+   },
+   {
+    "id": "Holes",
+    "volume_mm3": 4275.3035
+   },
+   {
+    "id": "CableSlot",
+    "volume_mm3": 2851.1435
+   },
+   {
+    "id": "Ledge",
+    "volume_mm3": 3422.224
+   },
+   {
+    "id": "Bosses",
+    "volume_mm3": 3704.9673
+   },
+   {
+    "id": "CamHoles",
+    "volume_mm3": 3577.5443
+   },
+   {
+    "id": "NutPockets",
+    "volume_mm3": 3500.479
+   }
+  ],
+  "volume_mm3": 3500.479,
+  "mass_g_pla": 4.34,
+  "bbox_sw": {
+   "X": [
+    -9.0,
+    28.355
+   ],
+   "Y": [
+    0.0,
+    39.838
+   ],
+   "Z": [
+    -17.6,
+    17.6
+   ]
+  },
+  "bed_contact_mm2": 513.04,
+  "camera_sw": {
+   "board_front_centre": [
+    25.572,
+    20.803,
+    0.0
+   ],
+   "hole_pattern_centre_front": [
+    25.591,
+    20.876,
+    0.0
+   ],
+   "lens_front_centre": [
+    41.2,
+    16.693,
+    0.0
+   ],
+   "lens_front_lowest_d16p5": [
+    39.065,
+    8.724,
+    0.0
+   ],
+   "board_lower_front_edge": [
+    20.654,
+    2.451,
+    0.0
+   ],
+   "board_upper_front_edge": [
+    30.489,
+    39.156,
+    0.0
+   ]
+  },
+  "camera_change_from_rev14": {
+   "board_front_centre": [
+    5.842,
+    -0.122
+   ],
+   "hole_pattern_centre_front": [
+    5.861,
+    -0.124
+   ],
+   "lens_front_centre": [
+    5.31,
+    -4.307
+   ],
+   "lens_front_lowest_d16p5": [
+    3.175,
+    -4.026
+   ],
+   "board_lower_front_edge": [
+    0.924,
+    0.526
+   ],
+   "board_upper_front_edge": [
+    10.759,
+    -0.769
+   ]
+  },
+  "lens_axis_sw": [
+   0.96593,
+   -0.25882,
+   0.0
+  ]
+ },
+ {
+  "TILT": 20.0,
+  "LZ": 23.0,
+  "XF": 14.704,
+  "solids": 1,
+  "valid": true,
+  "steps": [
+   {
+    "id": "Tab",
+    "volume_mm3": 902.0993
+   },
+   {
+    "id": "Plate",
+    "volume_mm3": 4273.8754
+   },
+   {
+    "id": "Gusset",
+    "volume_mm3": 4342.9428
+   },
+   {
+    "id": "Holes",
+    "volume_mm3": 4288.4676
+   },
+   {
+    "id": "CableSlot",
+    "volume_mm3": 2864.3076
+   },
+   {
+    "id": "Ledge",
+    "volume_mm3": 3393.4761
+   },
+   {
+    "id": "Bosses",
+    "volume_mm3": 3676.2194
+   },
+   {
+    "id": "CamHoles",
+    "volume_mm3": 3548.7964
+   },
+   {
+    "id": "NutPockets",
+    "volume_mm3": 3471.7311
+   }
+  ],
+  "volume_mm3": 3471.731,
+  "mass_g_pla": 4.3,
+  "bbox_sw": {
+   "X": [
+    -9.0,
+    31.622
+   ],
+   "Y": [
+    0.0,
+    38.972
+   ],
+   "Z": [
+    -17.6,
+    17.6
+   ]
+  },
+  "bed_contact_mm2": 520.55,
+  "camera_sw": {
+   "board_front_centre": [
+    27.412,
+    19.771,
+    0.0
+   ],
+   "hole_pattern_centre_front": [
+    27.438,
+    19.841,
+    0.0
+   ],
+   "lens_front_centre": [
+    42.624,
+    14.314,
+    0.0
+   ],
+   "lens_front_lowest_d16p5": [
+    39.802,
+    6.562,
+    0.0
+   ],
+   "board_lower_front_edge": [
+    20.914,
+    1.917,
+    0.0
+   ],
+   "board_upper_front_edge": [
+    33.911,
+    37.625,
+    0.0
+   ]
+  },
+  "camera_change_from_rev14": {
+   "board_front_centre": [
+    7.682,
+    -1.154
+   ],
+   "hole_pattern_centre_front": [
+    7.708,
+    -1.159
+   ],
+   "lens_front_centre": [
+    6.734,
+    -6.686
+   ],
+   "lens_front_lowest_d16p5": [
+    3.912,
+    -6.188
+   ],
+   "board_lower_front_edge": [
+    1.184,
+    -0.008
+   ],
+   "board_upper_front_edge": [
+    14.181,
+    -2.3
+   ]
+  },
+  "lens_axis_sw": [
+   0.93969,
+   -0.34202,
+   0.0
+  ]
+ },
+ {
+  "TILT": 25.0,
+  "LZ": 23.0,
+  "XF": 14.7981,
+  "solids": 1,
+  "valid": true,
+  "steps": [
+   {
+    "id": "Tab",
+    "volume_mm3": 911.3095
+   },
+   {
+    "id": "Plate",
+    "volume_mm3": 4289.9604
+   },
+   {
+    "id": "Gusset",
+    "volume_mm3": 4356.574
+   },
+   {
+    "id": "Holes",
+    "volume_mm3": 4302.0988
+   },
+   {
+    "id": "CableSlot",
+    "volume_mm3": 2877.9388
+   },
+   {
+    "id": "Ledge",
+    "volume_mm3": 3362.4383
+   },
+   {
+    "id": "Bosses",
+    "volume_mm3": 3645.1817
+   },
+   {
+    "id": "CamHoles",
+    "volume_mm3": 3517.7587
+   },
+   {
+    "id": "NutPockets",
+    "volume_mm3": 3440.6933
+   }
+  ],
+  "volume_mm3": 3440.693,
+  "mass_g_pla": 4.27,
+  "bbox_sw": {
+   "X": [
+    -9.0,
+    34.786
+   ],
+   "Y": [
+    0.0,
+    37.81
+   ],
+   "Z": [
+    -17.6,
+    17.6
+   ]
+  },
+  "bed_contact_mm2": 530.73,
+  "camera_sw": {
+   "board_front_centre": [
+    29.181,
+    18.588,
+    0.0
+   ],
+   "hole_pattern_centre_front": [
+    29.213,
+    18.656,
+    0.0
+   ],
+   "lens_front_centre": [
+    43.859,
+    11.826,
+    0.0
+   ],
+   "lens_front_lowest_d16p5": [
+    40.372,
+    4.349,
+    0.0
+   ],
+   "board_lower_front_edge": [
+    21.152,
+    1.368,
+    0.0
+   ],
+   "board_upper_front_edge": [
+    37.211,
+    35.808,
+    0.0
+   ]
+  },
+  "camera_change_from_rev14": {
+   "board_front_centre": [
+    9.451,
+    -2.337
+   ],
+   "hole_pattern_centre_front": [
+    9.483,
+    -2.344
+   ],
+   "lens_front_centre": [
+    7.969,
+    -9.174
+   ],
+   "lens_front_lowest_d16p5": [
+    4.482,
+    -8.401
+   ],
+   "board_lower_front_edge": [
+    1.422,
+    -0.557
+   ],
+   "board_upper_front_edge": [
+    17.481,
+    -4.117
+   ]
+  },
+  "lens_axis_sw": [
+   0.90631,
+   -0.42262,
+   0.0
+  ]
+ }
+]

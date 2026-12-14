@@ -1,0 +1,62 @@
+{
+ "origin": "spec",
+ "spec_only": true,
+ "name": "elp_camera_bracket",
+ "kit_version": "0.17.3",
+ "spec": {
+  "file": "elp_camera_bracket.json",
+  "sha256": "cfc736b4490451d24186d72bd31e0f8506a902cc8004870af70c07dfdb594f43",
+  "overrides": {}
+ },
+ "files": {
+  "step": "elp_camera_bracket.step",
+  "stl": "elp_camera_bracket.stl",
+  "3mf": "elp_camera_bracket.3mf"
+ },
+ "tessellation": {
+  "deviation_mm": 0.01,
+  "angle_deg": 5.0,
+  "triangles": 6088
+ },
+ "orient": {
+  "down": "-Z",
+  "spin_deg": 0,
+  "z0": "min"
+ },
+ "unit": "millimeter",
+ "solid_volume_mm3": 3060.29,
+ "mesh": {
+  "triangles": 6088,
+  "min": [
+   -9.0,
+   -17.6,
+   0.0
+  ],
+  "max": [
+   19.53,
+   17.6,
+   38.6
+  ],
+  "size": [
+   28.53,
+   35.2,
+   38.6
+  ],
+  "volume_mm3": 3060.248,
+  "longest_edge_mm": 38.6,
+  "bed_contact_mm2": 503.88
+ },
+ "checks": [
+  {
+   "check": "mesh_vs_solid",
+   "ok": true,
+   "detail": "mesh 3060.248 mm3 vs solid 3060.290 (limit \u00b10.5 %)"
+  },
+  {
+   "check": "solid_vs_reference",
+   "ok": true,
+   "detail": "solid 3060.290 mm3 vs reference 3060.290 (-0.000%, limit \u00b10.5 %)"
+  }
+ ],
+ "ok": true
+}

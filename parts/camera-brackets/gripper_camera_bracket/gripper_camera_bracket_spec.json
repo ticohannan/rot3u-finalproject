@@ -1,0 +1,314 @@
+{
+ "name": "gripper_camera_bracket",
+ "units": "mm",
+ "document_units": "MMGS",
+ "base_plane": "top",
+ "_frame": "spec (x, y, z) = SolidWorks (X, -Z, Y): spec x toward the fingertips, spec z up (SW +Y), spec y = -SW Z",
+ "_rev": "rev 2.1 (2026-11-04): PCB_T 0.97, LEDGE_H = PCB_T - 0.2, BOSS_L 3.6, LedgeRelief; lower-row positions cross zero between LZ 10 and 15.5: kit 0.17.2 or later builds them sign-safe (scripts/gripper_bracket_datums.py check 10 verifies)",
+ "params": {
+  "T": 3.0,
+  "PT": 2.4,
+  "PITCH": 10.0,
+  "HOLE_M3": 3.4,
+  "SERVO_FRONT": 10.045,
+  "GAP": 2.105,
+  "PX0": "SERVO_FRONT + GAP",
+  "SERVO_END": 4.4,
+  "TAB_IN_GAP": 1.0,
+  "TAB_OUT": 9.0,
+  "GUS": 7.0,
+  "LZ": 15.5,
+  "PL_BELOW": 15.5,
+  "PL_ABOVE": 16.0,
+  "PL_W": 31.15,
+  "SLOT_W": 16.0,
+  "SLOT_D": 20.5,
+  "BH": 25.03,
+  "NOTCH_PITCH": 24.18,
+  "BOSS_D": 5.0,
+  "BOSS_L": 3.6,
+  "CAM_HOLE": 2.6,
+  "NUT_AF": 4.3,
+  "NUT_D": 1.8,
+  "PCB_T": 0.97,
+  "LEDGE_H": "PCB_T - 0.2",
+  "RELIEF_D": 6.0,
+  "FIL": 1.0,
+  "BW": 30.15,
+  "NOTCH_R": 1.45,
+  "EAR_W": 18.53
+ },
+ "features": [
+  {
+   "id": "Tab",
+   "op": "extrude",
+   "profile": {
+    "rect": {
+     "w": "PX0 + PT + PITCH / 2 + 4",
+     "h": "TAB_OUT + SERVO_END - TAB_IN_GAP",
+     "cx": "(PX0 + PT - PITCH / 2 - 4) / 2",
+     "cy": "(SERVO_END - TAB_IN_GAP - TAB_OUT) / 2"
+    }
+   },
+   "depth": "T"
+  },
+  {
+   "id": "Plate",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0"
+   },
+   "profile": {
+    "rect": {
+     "w": "PL_W",
+     "h": "PL_BELOW + PL_ABOVE",
+     "cx": 0,
+     "cy": "LZ + (PL_ABOVE - PL_BELOW) / 2"
+    }
+   },
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "PT"
+  },
+  {
+   "id": "Gusset",
+   "op": "extrude",
+   "plane": {
+    "normal": "y",
+    "offset": "-(TAB_OUT - T)"
+   },
+   "profile": [
+    {
+     "polygon": [
+      [
+       "PX0 - GUS",
+       "T"
+      ],
+      [
+       "PX0",
+       "T"
+      ],
+      [
+       "PX0",
+       "T + GUS"
+      ]
+     ]
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "T"
+  },
+  {
+   "id": "Holes",
+   "op": "cut",
+   "plane": {
+    "z": "T"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "HOLE_M3",
+      "cx": "-PITCH / 2",
+      "cy": 0
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": "PITCH",
+       "dy": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "CableSlot",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "rect": {
+      "w": "SLOT_W",
+      "h": "SLOT_D",
+      "cx": 0,
+      "cy": "LZ + PL_ABOVE - SLOT_D / 2"
+     }
+    }
+   ]
+  },
+  {
+   "id": "Bosses",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT"
+   },
+   "profile": [
+    {
+     "circle": {
+      "d": "BOSS_D",
+      "cx": "-NOTCH_PITCH / 2",
+      "cy": "LZ + BH / 2"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "NOTCH_PITCH",
+       "dy": "-BH"
+      }
+     }
+    }
+   ],
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "BOSS_L"
+  },
+  {
+   "id": "Ledge",
+   "op": "extrude",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT"
+   },
+   "profile": {
+    "rect": {
+     "w": "NOTCH_PITCH",
+     "h": "PL_BELOW - BH / 2",
+     "cx": 0,
+     "cy": "LZ - PL_BELOW + (PL_BELOW - BH / 2) / 2"
+    }
+   },
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "BOSS_L + LEDGE_H"
+  },
+  {
+   "id": "CamHoles",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT + BOSS_L + LEDGE_H"
+   },
+   "extent": "through_all",
+   "profile": [
+    {
+     "circle": {
+      "d": "CAM_HOLE",
+      "cx": "-NOTCH_PITCH / 2",
+      "cy": "LZ + BH / 2"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "NOTCH_PITCH",
+       "dy": "-BH"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "LedgeRelief",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0 + PT + BOSS_L + LEDGE_H"
+   },
+   "extent": "blind",
+   "dir": "-n",
+   "depth": "LEDGE_H",
+   "profile": [
+    {
+     "circle": {
+      "d": "RELIEF_D",
+      "cx": "-NOTCH_PITCH / 2",
+      "cy": "LZ - BH / 2"
+     },
+     "pattern": {
+      "linear": {
+       "count": 2,
+       "dx": "NOTCH_PITCH",
+       "dy": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "NutPockets",
+   "op": "cut",
+   "plane": {
+    "normal": "x",
+    "offset": "PX0"
+   },
+   "extent": "blind",
+   "dir": "+n",
+   "depth": "NUT_D",
+   "profile": [
+    {
+     "hex": {
+      "af": "NUT_AF",
+      "cx": "-NOTCH_PITCH / 2",
+      "cy": "LZ + BH / 2",
+      "flat": "u"
+     },
+     "pattern": {
+      "grid": {
+       "nx": 2,
+       "ny": 2,
+       "dx": "NOTCH_PITCH",
+       "dy": "-BH"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "Fillet",
+   "op": "fillet",
+   "radius": "FIL",
+   "edges": {
+    "type": "line",
+    "parallel": "Y",
+    "near": [
+     "PX0",
+     0,
+     "T"
+    ],
+    "count": 1
+   }
+  }
+ ],
+ "release": {
+  "units": {
+   "part": "MMGS"
+  },
+  "material": "PLA",
+  "title_block": {
+   "description": "GRIPPER CAMERA BRACKET"
+  },
+  "fab": {
+   "machine": "x2d",
+   "head": "left",
+   "material": "PLA",
+   "orient": {
+    "down": "-Y",
+    "z0": "min"
+   },
+   "supports": false,
+   "compensate": "none"
+  },
+  "after_build": {
+   "leave_open": "part"
+  }
+ }
+}

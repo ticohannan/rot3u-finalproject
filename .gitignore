@@ -9,3 +9,24 @@ demo4/videos/
 # PC build of the sketch for the tests
 demo4/tests/sim/sim_servo_bridge
 demo4/tests/sim/sim_servo_bridge.exe
+
+# build output of the tests
+tests/build/
+# editors and OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
+# serial-monitor logs (keep the ones you want under logs/ by force-adding them)
+*.log
+
+# arm-precision study: run output stays on the laptop
+studies/arm-precision/notebooks/results/
+studies/arm-precision/*.egg-info/
+studies/arm-precision/notebooks/my_settings.py
+studies/arm-precision/notebooks/profiles/
+
+# Vosk model archives: setup_models.py downloads them
+voice/vosk-voice-command-tester/models/*.zip
+voice/vosk-voice-command-tester/models/vosk-model-*/

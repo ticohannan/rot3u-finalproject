@@ -1,7 +1,7 @@
 # checkers-game
 
 Game logic and game-play tests for the checkers robot, plus suggested changes for the group's solver
-and vision code. Rules: [`RULES.md`](RULES.md) (WCDF rule numbers, with the test for each).
+and vision code (copies of their code: [`../team/`](../team/README.md)). Rules: [`RULES.md`](RULES.md) (WCDF rule numbers, with the test for each).
 
 | Folder | What | Needs |
 | --- | --- | --- |
@@ -60,8 +60,9 @@ python -m pip install pytest                   # add py-draughts==1.10.1 for the
 python -m pytest tests -q
 ```
 
-The solver tests are skipped without py-draughts. The photo test runs only when
-`CHECKERS_VISION_REPO` points to a checkout of the vision code:
+The solver tests are skipped without py-draughts. The photo test reads Omar's sample photo with his
+vision code in [`../team/omar-vision`](../team/omar-vision) and needs `opencv-python` and
+`pupil-apriltags`; to test against another checkout, point `CHECKERS_VISION_REPO` at it:
 
 ```
 set CHECKERS_VISION_REPO=C:\path\to\checkers-bot        (Windows)

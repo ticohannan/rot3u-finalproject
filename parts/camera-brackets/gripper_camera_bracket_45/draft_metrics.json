@@ -1,0 +1,52 @@
+{
+  "volume_mm3": 3700.2089,
+  "area_mm2": 3192.1551,
+  "bbox_mm": [
+    -9.0,
+    -15.575,
+    -0.0,
+    42.0712,
+    15.575,
+    28.2242
+  ],
+  "size_mm": [
+    51.0712,
+    31.15,
+    28.2242
+  ],
+  "faces": 22,
+  "edges": 60,
+  "valid": true,
+  "steps": [
+    {
+      "id": "Tab",
+      "op": "extrude",
+      "volume_mm3": 968.841
+    },
+    {
+      "id": "Plate",
+      "op": "extrude",
+      "volume_mm3": 3736.9134
+    },
+    {
+      "id": "Gusset",
+      "op": "extrude",
+      "volume_mm3": 3821.7662
+    },
+    {
+      "id": "Holes",
+      "op": "cut",
+      "volume_mm3": 3767.291
+    },
+    {
+      "id": "CableSlot",
+      "op": "cut",
+      "volume_mm3": 2980.091
+    },
+    {
+      "id": "Ledge",
+      "op": "extrude",
+      "volume_mm3": 3700.2089
+    }
+  ]
+}
