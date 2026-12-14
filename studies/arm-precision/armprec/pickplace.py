@@ -532,7 +532,7 @@ class PickPlace:
         jump = None
         if same is not None and np.hypot(*(r - same)) > self.bump_mm:
             jump = float(np.hypot(*(r - same)))
-        elif same is None and last is not None and np.hypot(*(r - last)) > 2.0 * self.bump_mm:
+        elif same is None and last is not None and np.hypot(*(r - last)) > getattr(self, "bump_cross", 2.0) * self.bump_mm:
             jump = float(np.hypot(*(r - last)))
         if jump is not None:
             self.log("mat_jump", jump_mm=jump)

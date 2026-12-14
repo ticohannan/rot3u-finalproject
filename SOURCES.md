@@ -1,12 +1,14 @@
 # Sources
 
-This repository is the project's single public copy. Most folders are copied from the repositories
-where the work was done; later work there is copied here again when it is ready. Each row gives the
-source and the commit the copy was made from.
+This repository is the project's single public copy. Since 2026-12-14 the folders that came from
+rot3u-robots are developed here and copied back to rot3u-robots after each change (its commit message
+names the commit here it was copied from). The other folders are copied from the repositories where
+their work is done; later work there is copied here again when it is ready. Each row gives the source
+and the commit the copy was made from.
 
 | Folders here | Source | Commit |
 | --- | --- | --- |
-| `bringup/`, `configs/`, `docs/design/`, `docs/guides/`, `docs/robots/`, `docs/README.md`, `firmware/common/`, `firmware/ik_demo/`, `firmware/servo_tester/`, `host/`, `notebooks/`, `studies/`, `tests/`, `tools/` (except `tools/origin_check.py`), `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE` | rot3u-robots (Tico's development repository) | f5adcfe, 2026-12-14 |
+| `bringup/`, `configs/`, `docs/design/`, `docs/guides/`, `docs/robots/`, `docs/README.md`, `firmware/common/`, `firmware/ik_demo/`, `firmware/servo_tester/`, `host/`, `notebooks/`, `studies/`, `tests/`, `tools/` (except `tools/origin_check.py`), `CHANGELOG.md`, `CONTRIBUTING.md`, `LICENSE` | rot3u-robots (Tico's development repository until 2026-12-14; now developed here and copied back) | f5adcfe, 2026-12-14 |
 | `parts/` (STEP, STL, 3MF made from the specs), `solidworks/parts/` | sw-parts (Tico's CAD workspace): `specs/`, `drafts/`, `results/` | 15a8594, 2026-12-14 |
 | `tools/origin_check.py` | Tico's CAD tooling | 9c77071, 2026-12-06 |
 | `vision/camera-color-picker/` | [ticohannan/camera-color-picker](https://github.com/ticohannan/camera-color-picker) | 049873f, 2026-11-15 |

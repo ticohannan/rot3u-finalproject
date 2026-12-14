@@ -133,6 +133,8 @@ class MagnetPickPlace(pickplace.PickPlace):
         self.check_pick, self.measure_place = bool(check_pick), bool(measure_place)
         self.look_clear = 10.0                    # magnet face over a king at the look pose, mm
         self.travel_clear = 9.2                   # the hanging magnet (or what it holds) this far over a king when it moves
+        self.bump_cross = 3.0                     # the magnet's looks come from more pitches than the gripper's: the arm
+                                                  # model differs more between them (10 mm in the simulator's quick tour)
         self.S.envelope.hang = None               # set by _hang_check below
         self._Cb = None
         self.enough_tags = 8                      # more tags than this add nothing to a pitch's score
@@ -406,31 +408,57 @@ class MagnetPickPlace(pickplace.PickPlace):
     def _goto(self, q, us, slow=False, pre=False, guard=None):
         """As the gripper's, but the approach from below (pre) is left out where it would take the hanging magnet
         under its travel height: every joint backed off a little can swing the magnet 20 mm lower."""
+        from .safety import Blocked, us_to_q
         if pre:
-            from .safety import us_to_q
             target = robot.pose_us(list(q), us)
             p = [min(robot.MAX_US[c], max(robot.MIN_US[c], u - self.approach_us)) if c < 5 else u for c, u in enumerate(target)]
             if self.S.envelope.problems(us_to_q(p)):
                 pre = False
-        from .safety import Blocked
         try:
             return super()._goto(q, us, slow=slow, pre=pre, guard=guard)
         except Blocked as e:
             if "of the way" not in str(e) or self.last_target is None:
                 raise                                  # the target itself is refused: nothing to route around
             self.log("route_up", why=str(e))
-        # the straight move would swing the hanging magnet low over the pieces: up first, over, then down
-        qa = us_to_q(self.last_target)
-        ups = [self._lifted(qa), self._lifted(q)]
-        for path in ([ups[0]], [ups[0], ups[1]], [ups[1]]):
-            if any(x is None for x in path):
-                continue
-            hops, a = path + [np.asarray(q, float)], qa
-            if all(self.S.envelope.path_problem(a_, b_, slack=1.5) is None for a_, b_ in zip([a] + hops[:-1], hops)):
-                for x in hops[:-1]:
-                    super()._goto(x, us)
-                return super()._goto(q, us, slow=slow, pre=False, guard=guard)
-        return super()._goto(q, us, slow=slow, pre=pre, guard=guard)   # (raises the guard's reason)
+        # the straight move would swing the hanging magnet low over the pieces: up first, over, then down, as a line of
+        # poses 10 mm apart (straight in space, not in joint angles: those dip between two high poses)
+        path = self._route(us_to_q(self.last_target), np.asarray(q, float))
+        if path is None:
+            return super()._goto(q, us, slow=slow, pre=pre, guard=guard)   # (raises the guard's reason)
+        for x in path[:-1]:
+            super()._goto(x, us)
+        return super()._goto(q, us, slow=slow, pre=False, guard=guard)
+
+    def _point(self, q):
+        from rot3u_demo4 import geometry
+        F = geometry.frames(list(np.asarray(q, float)[:5] + self.S.envelope.offsets))
+        return (F[5] @ np.r_[self.v5, 1.0])[:3]
+
+    def _route(self, qa, qb, step_mm=10.0):
+        """Poses from qa to qb that keep the hanging magnet clear: straight up from qa, across at one height, straight
+        down to qb. None if no height works."""
+        A, B = self._point(qa), self._point(qb)
+        env = self.S.envelope
+        for dz in range(0, 90, 10):
+            z = max(A[2], B[2]) + dz
+            pts = []
+            for P0, P1 in ((A, np.r_[A[:2], z]), (np.r_[A[:2], z], np.r_[B[:2], z]), (np.r_[B[:2], z], B)):
+                n = max(1, int(np.ceil(np.linalg.norm(P1 - P0) / step_mm)))
+                pts += [P0 + (P1 - P0) * (i / n) for i in range(1, n + 1)]
+            path, prev, ok = [], np.asarray(qa, float), True
+            for P in pts[:-1]:
+                x = None
+                for ph in sorted(PITCHES_M, key=lambda p_: abs(p_ - getattr(self, "_route_phi", 0.0))):
+                    c = self.pose_at(P, ph, self.v5)
+                    if c is not None and not env.problems(c, 1.5) and env.path_problem(prev, c, slack=1.5) is None:
+                        x = np.asarray(c, float); self._route_phi = ph; break
+                if x is None:
+                    ok = False; break
+                path.append(x); prev = x
+            if ok and env.path_problem(prev, qb, slack=1.5) is None:
+                self.log("route", height_mm=float(z), poses=len(path) + 1)
+                return path + [np.asarray(qb, float)]
+        return None
 
     def _try_goto(self, q):
         """To a look or board-view pose; False (nothing moved) where every way there would take the magnet low over
@@ -443,19 +471,6 @@ class MagnetPickPlace(pickplace.PickPlace):
             self.log("view_skipped", why=str(e))
             return False
 
-    def _lifted(self, q, rises=(15.0, 30.0, 45.0, 60.0, 80.0)):
-        """A pose with the magnet straight above where it is at q, high enough to clear the pieces (any pitch)."""
-        from rot3u_demo4 import geometry
-        F = geometry.frames(list(np.asarray(q, float)[:5] + self.S.envelope.offsets))
-        A = (F[5] @ np.r_[self.v5, 1.0])[:3]
-        for dz in rises:
-            for p in PITCHES_M:
-                x = self.pose_at(A + np.array([0.0, 0.0, dz]), p, self.v5)
-                if x is not None and self.S.envelope.ok(x):
-                    return np.asarray(x, float)
-        return None
-
-    # ================================================================== the hanging magnet in the safety envelope
     def _hang_check(self):
         """The envelope's hanging part: the cup's rim, or the bottom of the stack the magnet holds."""
         h = self.tool.hang(self.face + self.head_top(0, 2) + self.travel_clear)
