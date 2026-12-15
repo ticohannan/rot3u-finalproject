@@ -434,7 +434,7 @@ class MagnetPickPlace(pickplace.PickPlace):
         F = geometry.frames(list(np.asarray(q, float)[:5] + self.S.envelope.offsets))
         return (F[5] @ np.r_[self.v5, 1.0])[:3]
 
-    def _route(self, qa, qb, step_mm=10.0):
+    def _route(self, qa, qb, step_mm=10.0, hub=True):
         """Poses from qa to qb that keep the hanging magnet clear: straight up from qa, across at one height, straight
         down to qb. None if no height works."""
         A, B = self._point(qa), self._point(qb)
@@ -458,7 +458,49 @@ class MagnetPickPlace(pickplace.PickPlace):
             if ok and env.path_problem(prev, qb, slack=1.5) is None:
                 self.log("route", height_mm=float(z), poses=len(path) + 1)
                 return path + [np.asarray(qb, float)]
+        if hub:                                        # by way of poses known to be clear (high over the middle of
+            nodes = self._hubs() + [np.asarray(v, float) for v in (getattr(self, "_views", None) or [[]])[0]]
+            seen, queue = set(), [(np.asarray(qa, float), [])]   # the mat, the board views): from the folded-back
+            for _ in range(40):                        # views no straight line is in reach
+                if not queue:
+                    break
+                at, path = queue.pop(0)
+                if path and self._can(at, qb):
+                    self.log("route", by=[[float(v) for v in x] for x in path])
+                    return path + [np.asarray(qb, float)]
+                if len(path) >= 3:
+                    continue
+                for i, h in enumerate(nodes):
+                    if i not in seen and self._can(at, h):
+                        seen.add(i); queue.append((h, path + [h]))
         return None
+
+    def _can(self, qa, qb):
+        """The guard would let the arm go from qa to qb (directly, by its via pose or one joint at a time)."""
+        from .safety import Blocked, q_to_us
+        g = self.S.guard
+        say, n = g.say, len(g.refused)
+        g.say = lambda *a, **k: None
+        try:
+            g.plan(q_to_us(qa, self.tool.jaw_us), q_to_us(qb, self.tool.jaw_us))
+            return True
+        except Blocked:
+            del g.refused[n:]
+            return False
+        finally:
+            g.say = say
+
+    def _hubs(self):
+        if getattr(self, "_hub_poses", None) is None:
+            c = np.zeros(2)                            # the middle of the board (xy() is measured from it)
+            out = []
+            for dz in (70.0, 90.0, 110.0, 130.0):
+                for ph in PITCHES_M:
+                    x = self.pose_at(self.magnet_target(np.asarray(c, float), self.face, dz), ph, self.v5)
+                    if x is not None and self.S.envelope.ok(x):
+                        out.append(np.asarray(x, float)); break
+            self._hub_poses = out
+        return self._hub_poses
 
     def _try_goto(self, q):
         """To a look or board-view pose; False (nothing moved) where every way there would take the magnet low over
@@ -725,15 +767,16 @@ class MagnetPickPlace(pickplace.PickPlace):
         both outline fits (rms px) and the saved picture. The check before trusting kings to the board."""
         XY = self.xy(where)
         q = self.look_pose(self.base(XY, self.piece["band"] / 2.0))
-        if q is None:                                  # the board view that reads this place
-            views, at, _ = self.board_views()
-            q = views[at[where]] if where in at else None
+        if q is None or where not in boardcheck.visible(self, q, names=[where]):
+            views, at, _ = self.board_views()          # the board view that reads this place (its own look pose
+            q = views[at[where]] if where in at else q   # would hide it behind the jaws or leave it out of the picture)
         if q is None:
             return {"where": where, "kind": "unseen", "why": "no pose sees it with the magnet clear"}
         tries = []
         for d in self.sweep_deg:                       # straight on, then the base turned a little each way: a piece
             qd = np.array(q, float); qd[0] += d          # behind the magnet or the jaws comes out from behind them
-            if d and (self.S.envelope.problems(qd) or not boardcheck.magnet_clear(self, qd)):
+            if d and (self.S.envelope.problems(qd) or not boardcheck.magnet_clear(self, qd)
+                      or where not in boardcheck.visible(self, qd, names=[where])):
                 continue
             if not self._try_goto(qd):
                 continue
@@ -749,18 +792,18 @@ class MagnetPickPlace(pickplace.PickPlace):
                 r = boardcheck.read(f, res, self.spec, self.K, self.dist, self.piece, names=None)   # outline fits
                 st = r.get(where, ("out", 0.0))         # missed 6 of 6 red and white pieces among a full set)
                 if st[0] == "empty":
-                    kind = "nothing"
-                elif st[0] == "occupied":
+                    kind = "nothing" if res.n_tags >= self.enough_tags else "unread"   # few tags: the mat's place
+                elif st[0] == "occupied":                                              # in the picture is a guess
                     kk = boardcheck.kinds(f, res, self.spec, self.K, self.dist, self.piece, names=[where], readings=r)
                     kind = {"king": "king", "single": "single"}.get(kk.get(where, ("hidden",))[0], "nothing")
                     k = dict(k, up_share=kk.get(where, (None, None))[1]); s = dict(s, up_share=k["up_share"])
                 else:
-                    kind = "nothing"
+                    kind = "unread"                    # out of the picture, hidden or unclear: not "nothing"
                 k["place"] = s["place"] = st
             best = k if kind == "king" else s
-            tries.append((kind != "nothing", -min(np.nan_to_num(k.get("rms_px"), nan=99), np.nan_to_num(s.get("rms_px"), nan=99)),
+            tries.append((kind in ("king", "single"), -min(np.nan_to_num(k.get("rms_px"), nan=99), np.nan_to_num(s.get("rms_px"), nan=99)),
                           d, kind, k, s, best, f, res))
-            if kind != "nothing":
+            if kind in ("king", "single") or (kind == "nothing" and self.finder == "mat"):
                 break
         if not tries:
             return {"where": where, "kind": "unseen", "why": "no tags"}

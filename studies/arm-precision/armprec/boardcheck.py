@@ -39,6 +39,9 @@ def places(spec, slots=True):
 def _poly_mask(polys, shape):
     m = np.zeros(shape[:2], np.uint8)
     for p in polys:
+        p = np.asarray(p, float)
+        if not np.isfinite(p).all() or np.abs(p).max() > 1e5:      # behind or beside the camera: not in the picture
+            continue
         cv2.fillConvexPoly(m, np.round(np.asarray(p) * 16).astype(np.int32), 255, lineType=cv2.LINE_8, shift=4)
     return m
 
@@ -179,7 +182,7 @@ def magnet_clear(pp, q, clear_mm=10.0, reach_mm=26.0):
     return (not near) or face >= pp.head_top(0, 2) + clear_mm
 
 
-def plan_views(pp, max_views=6, aways=(170.0, 190.0, 210.0, 230.0, 250.0), heights=(60.0, 80.0, 110.0, 140.0, 170.0),
+def plan_views(pp, max_views=8, aways=(170.0, 190.0, 210.0, 230.0, 250.0), heights=(60.0, 80.0, 110.0, 140.0, 170.0),
                clear_mm=10.0):
     """Board-view poses (joint angles), fewest first, that together see every square and usable slot by the arm
     model, each with the hanging magnet at least clear_mm above a king (pp.magnet_face_mm). Returns
@@ -207,6 +210,21 @@ def plan_views(pp, max_views=6, aways=(170.0, 190.0, 210.0, 230.0, 250.0), heigh
                 v = visible(pp, q)
                 if v:
                     cands.append((q, v))
+    # and the arm folded back over its own base, camera looking down the mat: the only poses that show the row
+    # nearest the base above the jaws with the magnet off the mat (2026-12-14: squares 26-32 were read from no view)
+    for b in range(-60, 61, 10):
+        for sh in range(130, 156, 5):
+            for el in range(-115, -94, 5):
+                for wr in range(-95, -74, 5):
+                    q = np.array([b, sh, el, wr, 0.0], float)
+                    try:
+                        if pp.S.envelope.problems(q) or not magnet_clear(pp, q, clear_mm):
+                            continue
+                    except ValueError:                        # outside a joint's limits
+                        continue
+                    v = visible(pp, q)
+                    if v:
+                        cands.append((q, v))
     allp = {n for n, _ in places(pp.spec)}
     left, views, where = set(allp), [], {}
     while left and len(views) < max_views and cands:
