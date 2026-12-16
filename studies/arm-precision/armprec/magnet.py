@@ -322,7 +322,8 @@ class MagnetPickPlace(pickplace.PickPlace):
     def board_views(self):
         """Board-view poses (planned once, by the arm model) and which place each one reads."""
         if self._views is None:
-            self._views = boardcheck.plan_views(self)
+            self.say("planning the board views (about 20 s)...")
+            self._views = boardcheck.plan_views(self, reach=self._reach)
             v, where, unseen = self._views
             self.log("board_views", n=len(v), unseen=[str(u) for u in unseen])
             if unseen:
@@ -420,9 +421,13 @@ class MagnetPickPlace(pickplace.PickPlace):
             if "of the way" not in str(e) or self.last_target is None:
                 raise                                  # the target itself is refused: nothing to route around
             self.log("route_up", why=str(e))
-        # the straight move would swing the hanging magnet low over the pieces: up first, over, then down, as a line of
-        # poses 10 mm apart (straight in space, not in joint angles: those dip between two high poses)
-        path = self._route(us_to_q(self.last_target), np.asarray(q, float))
+        # the straight move would swing the hanging magnet low over the pieces: by way of a pose high over the middle of
+        # the mat (quick), else up, across and down through poses 10 mm apart
+        qa, qb = us_to_q(self.last_target), np.asarray(q, float)
+        path = self._by_hub(qa, qb)
+        if path is None:
+            self.say("routing the magnet over the pieces (up to 10 s)...")
+            path = self._route(qa, qb)
         if path is None:
             return super()._goto(q, us, slow=slow, pre=pre, guard=guard)   # (raises the guard's reason)
         for x in path[:-1]:
@@ -434,12 +439,20 @@ class MagnetPickPlace(pickplace.PickPlace):
         F = geometry.frames(list(np.asarray(q, float)[:5] + self.S.envelope.offsets))
         return (F[5] @ np.r_[self.v5, 1.0])[:3]
 
-    def _route(self, qa, qb, step_mm=10.0, hub=True):
+    def _route(self, qa, qb, step_mm=10.0):
         """Poses from qa to qb that keep the hanging magnet clear: straight up from qa, across at one height, straight
         down to qb. None if no height works."""
+        import time
+        key = (tuple(np.round(qa, 1)), tuple(np.round(qb, 1)), "line")
+        bad = self.__dict__.setdefault("_no_way", set())
+        if key in bad:
+            return None
+        t_end = time.time() + 10.0
         A, B = self._point(qa), self._point(qb)
         env = self.S.envelope
         for dz in range(0, 90, 10):
+            if time.time() > t_end:
+                break
             z = max(A[2], B[2]) + dz
             pts = []
             for P0, P1 in ((A, np.r_[A[:2], z]), (np.r_[A[:2], z], np.r_[B[:2], z]), (np.r_[B[:2], z], B)):
@@ -458,22 +471,34 @@ class MagnetPickPlace(pickplace.PickPlace):
             if ok and env.path_problem(prev, qb, slack=1.5) is None:
                 self.log("route", height_mm=float(z), poses=len(path) + 1)
                 return path + [np.asarray(qb, float)]
-        if hub:                                        # by way of poses known to be clear (high over the middle of
-            nodes = self._hubs() + [np.asarray(v, float) for v in (getattr(self, "_views", None) or [[]])[0]]
-            seen, queue = set(), [(np.asarray(qa, float), [])]   # the mat, the board views): from the folded-back
-            for _ in range(40):                        # views no straight line is in reach
-                if not queue:
-                    break
-                at, path = queue.pop(0)
-                if path and self._can(at, qb):
-                    self.log("route", by=[[float(v) for v in x] for x in path])
-                    return path + [np.asarray(qb, float)]
-                if len(path) >= 3:
-                    continue
-                for i, h in enumerate(nodes):
-                    if i not in seen and self._can(at, h):
-                        seen.add(i); queue.append((h, path + [h]))
+        bad.add(key)
         return None
+
+    def _by_hub(self, qa, qb):
+        """qa -> a high pose over the middle of the mat -> qb (or through two of them), or None. Failures are kept, so a
+        pair that does not work is not searched again."""
+        key = (tuple(np.round(qa, 1)), tuple(np.round(qb, 1)))
+        bad = self.__dict__.setdefault("_no_way", set())
+        if key in bad:
+            return None
+        hubs = self._hubs()
+        for h in hubs:
+            if self._can(qa, h) and self._can(h, qb):
+                self.log("route", by="hub", hub=[float(v) for v in h])
+                return [h, np.asarray(qb, float)]
+        for h1 in hubs:
+            if not self._can(qa, h1):
+                continue
+            for h2 in hubs:
+                if h2 is not h1 and self._can(h1, h2) and self._can(h2, qb):
+                    self.log("route", by="hubs")
+                    return [h1, h2, np.asarray(qb, float)]
+        bad.add(key)
+        return None
+
+    def _reach(self, q):
+        """The arm can go from the high pose over the mat to q and back with the magnet clear."""
+        return any(self._can(h, q) and self._can(q, h) for h in self._hubs())
 
     def _can(self, qa, qb):
         """The guard would let the arm go from qa to qb (directly, by its via pose or one joint at a time)."""
@@ -795,7 +820,8 @@ class MagnetPickPlace(pickplace.PickPlace):
                     kind = "nothing" if res.n_tags >= self.enough_tags else "unread"   # few tags: the mat's place
                 elif st[0] == "occupied":                                              # in the picture is a guess
                     kk = boardcheck.kinds(f, res, self.spec, self.K, self.dist, self.piece, names=[where], readings=r)
-                    kind = {"king": "king", "single": "single"}.get(kk.get(where, ("hidden",))[0], "nothing")
+                    kind = {"king": "king", "single": "single"}.get(kk.get(where, ("hidden",))[0], "unread")   # a piece,
+                    # its height not seen (2026-12-15: square 25 was reported "nothing" with its place 0.78 occupied)
                     k = dict(k, up_share=kk.get(where, (None, None))[1]); s = dict(s, up_share=k["up_share"])
                 else:
                     kind = "unread"                    # out of the picture, hidden or unclear: not "nothing"

@@ -183,7 +183,7 @@ def magnet_clear(pp, q, clear_mm=10.0, reach_mm=26.0):
 
 
 def plan_views(pp, max_views=8, aways=(170.0, 190.0, 210.0, 230.0, 250.0), heights=(60.0, 80.0, 110.0, 140.0, 170.0),
-               clear_mm=10.0):
+               clear_mm=10.0, reach=None):
     """Board-view poses (joint angles), fewest first, that together see every square and usable slot by the arm
     model, each with the hanging magnet at least clear_mm above a king (pp.magnet_face_mm). Returns
     (views, {place: index of the first view that sees it}, places seen by none)."""
@@ -228,9 +228,13 @@ def plan_views(pp, max_views=8, aways=(170.0, 190.0, 210.0, 230.0, 250.0), heigh
     allp = {n for n, _ in places(pp.spec)}
     left, views, where = set(allp), [], {}
     while left and len(views) < max_views and cands:
-        q, v = max(cands, key=lambda c: len(c[1] & left))
+        i = max(range(len(cands)), key=lambda k: len(cands[k][1] & left))
+        q, v = cands[i]
         if not v & left:
             break
+        if reach is not None and not reach(q):        # the arm cannot get there and back with the magnet clear
+            cands.pop(i)
+            continue
         views.append(q)
         for n in v & left:
             where[n] = len(views) - 1
