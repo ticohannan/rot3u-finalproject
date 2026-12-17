@@ -152,18 +152,43 @@ def _model_view(pp, q):
     return np.linalg.inv(T0c) @ pp.T0b
 
 
+def _place_points(pp):
+    """Every place's single-piece outline points in the mat's target frame, stacked (cached: the planner projects them
+    for thousands of poses)."""
+    key = (id(pp.spec), id(pp.piece))
+    c = getattr(pp, "_place_pts", None)
+    if c is None or c[0] != key:
+        P = np.vstack(piecevision.parts("single", pp.piece))
+        P = np.c_[P, np.ones(len(P))]
+        names, pts = [], []
+        for name, XY in places(pp.spec):
+            names.append(name)
+            pts.append((piecevision._T_board_piece(pp.spec, XY, 0.0) @ P.T)[:3].T)
+        c = (key, names, np.stack(pts))                      # (places, points, 3)
+        pp._place_pts = c
+    return c[1], c[2]
+
+
 def visible(pp, q, names=None, jaw_frac=JAW_FRAC, margin_px=8):
-    """The places whose whole single-piece outline is in the usable picture at q, by the arm model."""
+    """The places whose whole single-piece outline is in the usable picture at q, by the arm model (all places
+    projected in one call: 2026-12-17, the planning took 20-35 s with one projection per place and part)."""
     w, h = pp.intr.size
     Tcb = _model_view(pp, q)
+    allnames, pts = _place_points(pp)
+    n, m, _ = pts.shape
+    pc = pts.reshape(-1, 3) @ Tcb[:3, :3].T + Tcb[:3, 3]
+    front = (pc[:, 2] >= 12.0).reshape(n, m).all(axis=1)
+    if not front.any():
+        return set()
+    uv, _ = cv2.projectPoints(pc.reshape(-1, 1, 3), np.zeros(3), np.zeros(3), pp.K, pp.dist)
+    uv = uv.reshape(n, m, 2)
     out = set()
-    for name, XY in places(pp.spec):
-        if names is not None and name not in names:
+    for i, name in enumerate(allnames):
+        if not front[i] or (names is not None and name not in names):
             continue
-        _, polys = _outline(Tcb, pp.spec, pp.K, pp.dist, XY, pp.piece)
-        if not polys:
+        P = uv[i]
+        if not np.isfinite(P).all():
             continue
-        P = np.vstack(polys)
         c = P.mean(0)
         if (P[:, 0].min() > margin_px and P[:, 0].max() < w - margin_px and P[:, 1].min() > margin_px
                 and c[1] < h * (1 - jaw_frac) - 0.25 * (P[:, 1].max() - P[:, 1].min())):    # 3/4 of it above the jaws

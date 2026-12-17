@@ -118,6 +118,9 @@ class Trays:
 PITCHES_M = tuple(range(-90, -9, 5))
 
 
+_VIEWS = {}   # board views planned in this kernel, by mat place, arm offsets and travel height
+
+
 class MagnetPickPlace(pickplace.PickPlace):
     def __init__(self, session, spec, meter, intr, mount, jaw, color, face_z_mm, tool: MagnetTool = None, trays: Trays = None,
                  hover_mm=30.0, carry_clear_mm=10.0, swing_s=2.0, magnet_dwell_s=0.4, prefer_pitch=-50.0,
@@ -323,13 +326,23 @@ class MagnetPickPlace(pickplace.PickPlace):
     def board_views(self):
         """Board-view poses (planned once, by the arm model) and which place each one reads."""
         if self._views is None:
-            self.say("planning the board views (about 20 s)...")
-            self._views = boardcheck.plan_views(self, reach=self._reach)
+            key = self._views_key()
+            if key in _VIEWS:                          # planned already in this kernel for this mat place and arm
+                self._views = _VIEWS[key]
+                return self._views
+            self.say("planning the board views (about 10 s, once per mat place)...")
+            self._views = _VIEWS[key] = boardcheck.plan_views(self, reach=self._reach)
             v, where, unseen = self._views
             self.log("board_views", n=len(v), unseen=[str(u) for u in unseen])
             if unseen:
                 self.say(f"board check: {len(v)} views; not seen from any (not checked): {', '.join(map(str, unseen))}")
         return self._views
+
+    def _views_key(self):
+        env = self.S.envelope
+        return (tuple(np.round(np.asarray(self.T0b, float)[:3, :], 2).ravel()),
+                tuple(np.round(np.asarray(env.offsets, float), 2)), repr(sorted((env.hang or {}).items())),
+                float(self.look_clear), id(self.spec))
 
     def read_board(self, names=None, expected=None):
         """{place: (state, share)} for `names` (default: every place), from the board views that see them."""
