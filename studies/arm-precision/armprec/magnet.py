@@ -136,6 +136,8 @@ class MagnetPickPlace(pickplace.PickPlace):
         self.check_pick, self.measure_place = bool(check_pick), bool(measure_place)
         self.look_clear = 10.0                    # magnet face over a king at the look pose, mm
         self.travel_clear = 9.2                   # the hanging magnet (or what it holds) this far over a king when it moves
+        self.step_mm = 3.0                        # vertical moves over a place in steps this long (mm)
+        self.recheck_mm = 10.0                    # the tags read again this high over a place (None: not)
         self.found_ok_mm = 12.0                   # a place measured within this of its target counts as there
         self.bump_cross = 3.0                     # the magnet's looks come from more pitches than the gripper's: the arm
                                                   # model differs more between them (10 mm in the simulator's quick tour)
@@ -649,10 +651,21 @@ class MagnetPickPlace(pickplace.PickPlace):
         self.log("hover", XY=list(map(float, XY)), face_h=face_h, phi=phi, corr=None if corr is None else corr.tolist())
         return q, (np.zeros(3) if corr is None else corr), corr is not None
 
+    def _steps(self, from_dz, to_dz):
+        """Heights for a straight vertical move between two heights: step_mm apart (each a short move of all joints
+        together, so the magnet stays over the place; one long move swings it sideways along an arc: 2026-12-17)."""
+        n = max(1, int(np.ceil(abs(from_dz - to_dz) / self.step_mm)))
+        return tuple(float(from_dz + (to_dz - from_dz) * k / n) for k in range(1, n + 1))
+
     def _lift_from(self, XY_now, face_h_now, phi, corr, to_dz):
         """Straight up from where the magnet is to `to_dz` above face_h_now (less, down to 10 mm, where the arm cannot
-        reach that high at this pitch)."""
+        reach that high at this pitch), in step_mm steps."""
         q = None
+        for dz in self._steps(-self.tool.overtravel_mm, min(to_dz, 15.0))[:-1]:   # the first 15 mm: off the piece
+            qs = self.pose_at(self.magnet_target(XY_now, face_h_now, dz) + corr, phi, self.v5)
+            if qs is not None and not self.S.envelope.problems(qs):
+                with self._near_target():
+                    self._goto(qs, self.tool.jaw_us, slow=True)
         with self._near_target():
             for dz in np.arange(to_dz, 9.9, -5.0):
                 q = self.pose_at(self.magnet_target(XY_now, face_h_now, dz) + corr, phi, self.v5)
@@ -697,7 +710,8 @@ class MagnetPickPlace(pickplace.PickPlace):
         self._swing()
         P = self.magnet_target(XY, top)
         with self._landing():
-            q, corr = self._descend(P, phi, self.tool.jaw_us, (10.0, 3.0, -self.tool.overtravel_mm), v5=self.v5, corr=corr)
+            q, corr = self._descend(P, phi, self.tool.jaw_us, self._steps(hover, -self.tool.overtravel_mm), v5=self.v5,
+                                    corr=corr, recheck_mm=self.recheck_mm)
         self._magnet(True)
         self._sleep(self.magnet_dwell)
         self.held = dict(kind="king" if checkers == 2 else "single", checkers=checkers, color=None, **{"from": where},
@@ -726,7 +740,8 @@ class MagnetPickPlace(pickplace.PickPlace):
         self._swing()
         P = self.magnet_target(XY, face_h)
         with self._landing():
-            q, corr = self._descend(P, phi, self.tool.jaw_us, (10.0, 3.0, -self.tool.overtravel_mm), v5=self.v5, corr=corr)
+            q, corr = self._descend(P, phi, self.tool.jaw_us, self._steps(hover, -self.tool.overtravel_mm), v5=self.v5,
+                                    corr=corr, recheck_mm=self.recheck_mm)
         self._magnet(False)
         self._sleep(self.magnet_dwell)
         held, self.held = self.held, None

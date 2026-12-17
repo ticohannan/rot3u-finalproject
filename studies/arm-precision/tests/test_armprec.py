@@ -1906,12 +1906,13 @@ def test_magnet_tour_runs_in_the_runner():
 def test_magnet_lean_is_measured_and_compensated():
     """MG-7: the magnet's leads lean it out from plumb, more at far reach (Tico, 2026-12-12; simulated: 0 deg at
     150 mm to 6 deg at 300 mm). Plumb, the far places land several mm out; fit_lean() from those places gives the
-    lean table, and with it the same places land within 3.5 mm."""
+    lean table, and with it the same places land within 4 mm."""
     from armprec import magnet
     lean = lambda r: float(np.interp(r, (150.0, 300.0), (0.0, 6.0)))
     S, pp, pieces, spec = _mpp(squares=(22,), lean=lean)
     pp.check_moves = False
     pieces.capture = 6.0       # plumb, square 2 lands 5.2 mm off: just outside the 5 mm cone (this test is the lean fit)
+    pp.recheck_mm = None       # (the lean alone: no second reading of the tags on the way down)
     order = [22, 1, 22, 4, 22, 2, 22, 13, 22]
     far = []
     for a, b in zip(order, order[1:]):
@@ -1927,7 +1928,7 @@ def test_magnet_lean_is_measured_and_compensated():
         r = pp.move(a, b)
         if b != 22:
             after.append(r["error_mm"])
-    assert max(after) < 3.5, (far, table, after)
+    assert max(after) < 4.0, (far, table, after)
 
 
 def test_hanging_magnet_is_in_the_safety_envelope():

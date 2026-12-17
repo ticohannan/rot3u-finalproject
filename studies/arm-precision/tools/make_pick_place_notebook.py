@@ -96,6 +96,8 @@ MAGNET_LEAN = ()                  # section M: ((reach mm, deg), ...) the magnet
 MAGNET_LOOK = True                # section M: the camera's look at a piece before a pick and after a place. False for
                                   # pieces the camera cannot see (grey): picks go to the square's center
 MAGNET_SWEEP_DEG = (0, -8, 8, -15, 15)   # section M: base turns tried when a place is hidden behind the magnet or jaws
+MAGNET_STEP_MM = 3.0              # section M: up and down over a place in steps this long (one long move swings sideways)
+MAGNET_RECHECK_MM = 10.0          # section M: the tags read again this high over a place, to correct the last bit (None: not)
 MAGNET_SWING_S = 2.0              # section M: the wait over a place for the hanging magnet to stop swinging (s)
 MAGNET_CHECK = True               # section M: the board check after every move. False for pieces the camera cannot tell
                                   # from the mat (grey on black squares): then watch each move yourself
@@ -386,6 +388,8 @@ def make_mp():
     mp.finder, mp.max_rms_px = PIECE_FINDER, STANDING_RMS_PX
     mp.check_moves = bool(MAGNET_CHECK)
     mp.swing_s = float(MAGNET_SWING_S)
+    mp.step_mm = float(MAGNET_STEP_MM)
+    mp.recheck_mm = MAGNET_RECHECK_MM
     mp.look_enabled = bool(MAGNET_LOOK)
     mp.travel_clear = float(MAGNET_TRAVEL_MM) - 36.8          # over a king (rev B, 36.8 mm with its screw)
     mp.sweep_deg = tuple(float(d) for d in MAGNET_SWEEP_DEG)
