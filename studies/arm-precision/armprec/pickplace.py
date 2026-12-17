@@ -354,9 +354,10 @@ class PickPlace:
         self._sleep(self.dwell)
         return t
 
-    def _settle(self):
+    def _settle(self, look=True):
+        """After a move: the settle time, then (before a picture) until the camera stops swaying."""
         self._sleep(self.S.settle_s)
-        if self.still:
+        if self.still and look:
             return trials.wait_still(self.S.cam, self.meter, **self.still)
         return 0.0, None
 

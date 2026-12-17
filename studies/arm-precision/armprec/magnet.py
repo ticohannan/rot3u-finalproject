@@ -133,6 +133,7 @@ class MagnetPickPlace(pickplace.PickPlace):
         self.check_pick, self.measure_place = bool(check_pick), bool(measure_place)
         self.look_clear = 10.0                    # magnet face over a king at the look pose, mm
         self.travel_clear = 9.2                   # the hanging magnet (or what it holds) this far over a king when it moves
+        self.found_ok_mm = 12.0                   # a place measured within this of its target counts as there
         self.bump_cross = 3.0                     # the magnet's looks come from more pitches than the gripper's: the arm
                                                   # model differs more between them (10 mm in the simulator's quick tour)
         self.S.envelope.hang = None               # set by _hang_check below
@@ -691,7 +692,7 @@ class MagnetPickPlace(pickplace.PickPlace):
         with self._landing():
             self._lift_from(XY, top, phi, corr, hover)
         self._hang_check()
-        self._settle()
+        self._settle(look=False)                      # (no picture here: no wait for the camera)
         rec = dict(what="pick", where=where, XY=XY.tolist(), level=level, checkers=checkers, phi=phi, tags=tagged,
                    corr=corr.tolist(), look=None if m is None else {k: m.get(k) for k in ("XY", "n_tags", "picture")})
         self.records.append(self.log(**rec))
@@ -741,7 +742,9 @@ class MagnetPickPlace(pickplace.PickPlace):
             if not check:
                 break
             bad = self.verify(empty=[a] if level == 0 else [], full=[b] if level == 0 else [a, b])
-            rec["check"] = bad
+            if r2.get("error_mm") is not None and r2["error_mm"] < self.found_ok_mm:   # the place's own picture found it
+                bad = [x for x in bad if not (x[0] == b and x[2] == "unclear")]       # (off center, the board read
+            rec["check"] = bad                                                        # is only "unclear": 2026-12-17)
             if not bad:
                 break
             if level > 0 and any(n == a and why == "should hold a piece" for n, why, _ in bad):
