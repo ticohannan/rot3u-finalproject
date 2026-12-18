@@ -554,7 +554,10 @@ class PickPlace:
         if not ts:
             return None
         d = np.median(ts, axis=0)
-        return None if (np.hypot(*d[:2]) > 25.0 or abs(d[2]) > 12.0) else d
+        if np.hypot(*d[:2]) > 25.0 or abs(d[2]) > getattr(self, "tag_max_dz", 12.0):
+            self.log("tag_shift_rejected", shift=d.tolist())
+            return None
+        return d
 
     def _look_shift(self, m, XY, z, P):
         """The same shift from the look pose: the piece as the camera saw it there, through the arm model at that

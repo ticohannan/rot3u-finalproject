@@ -138,6 +138,8 @@ class MagnetPickPlace(pickplace.PickPlace):
         self.travel_clear = 9.2                   # the hanging magnet (or what it holds) this far over a king when it moves
         self.step_mm = 3.0                        # vertical moves over a place in steps this long (mm)
         self.recheck_mm = 10.0                    # the tags read again this high over a place (None: not)
+        self.tag_max_dz = 20.0                    # the tags' height correction is 8-12 mm on Tico's arm (2026-12-17): at the
+                                                  # places the old 12 mm limit threw it away, and they landed 6-12 mm off
         self.found_ok_mm = 12.0                   # a place measured within this of its target counts as there
         self.bump_cross = 3.0                     # the magnet's looks come from more pitches than the gripper's: the arm
                                                   # model differs more between them (10 mm in the simulator's quick tour)
